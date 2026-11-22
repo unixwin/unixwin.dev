@@ -79,7 +79,7 @@ const productJsonLd = {
     <div class="badge-row">
       <Badge text="C++23" tone="accent" />
       <Badge text="Windows x64 · ARM64" tone="info" />
-      <Badge text={latest || 'v1.2.1'} tone="warn" />
+      <Badge text={latest || 'v1.2.2'} tone="warn" />
       <Badge text="MIT" tone="muted" />
     </div>
     <p class="repo-line">
@@ -236,6 +236,14 @@ const productJsonLd = {
     </p>
     <ul class="changelog-list">
       <li>
+        <strong>1.2.2 (2026-11-22)</strong>
+        <span>
+          28 changes and fixes, headlined by the locale value-model rework (#1549: locale and
+          date formats now project POSIX semantics from the Win32 NLS database); the 127 issues
+          closed in the window are listed in full, grouped by command, in the changelog.
+        </span>
+      </li>
+      <li>
         <strong>1.2.1 (2026-11-02)</strong>
         <span>
           29 fixes, headlined by the root fix for the sed nested-quantifier hang (#1495,
@@ -248,14 +256,6 @@ const productJsonLd = {
           Edition split (#1438): the default edition no longer creates entry links for
           <code>[</code> / env / false / kill / test / time / true (semantics belong to the host's
           builtins); the release payload drops the PCRE2 SDK tree (~7.8 MB); 11 changes + 5 removals.
-        </span>
-      </li>
-      <li>
-        <strong>1.1.20 (2026-10-22)</strong>
-        <span>
-          Bare drive-root operands (<code>ls /e</code> and friends) resolve across the applet
-          surface via the shared argv boundary (#1274 family); every applet's <code>--help</code>
-          ends with a unixwin.dev portal link (#1273); 25 fixes + 4 additions.
         </span>
       </li>
     </ul>

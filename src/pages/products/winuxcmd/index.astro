@@ -173,7 +173,7 @@ const productJsonLd = {
     <div class="badge-row">
       <Badge text="C++23" tone="accent" />
       <Badge text="Windows x64 · ARM64" tone="info" />
-      <Badge text={latest || 'v1.2.1'} tone="warn" />
+      <Badge text={latest || 'v1.2.2'} tone="warn" />
       <Badge text="MIT" tone="muted" />
     </div>
     <p class="repo-line">
@@ -354,24 +354,24 @@ const productJsonLd = {
     </p>
     <ul class="changelog-list">
       <li>
-        <strong>{wcVersions[0]?.version ?? '1.2.1'}（{wcVersions[0]?.date ?? '2026-11-02'}）</strong>
+        <strong>{wcVersions[0]?.version ?? '1.2.2'}（{wcVersions[0]?.date ?? '2026-11-22'}）</strong>
+        <span>
+          28 条变更与修复：以 locale 值模型重构为首（#1549，locale 与日期格式改由 Win32 NLS 数据库投影 POSIX 语义）；
+          窗口内关闭 127 单按命令分组全录，完整条目见更新日志。
+        </span>
+      </li>
+      <li>
+        <strong>{wcVersions[1]?.version ?? '1.2.1'}（{wcVersions[1]?.date ?? '2026-11-02'}）</strong>
         <span>
           29 条修复收口：以 sed 嵌套量词挂死根修为首（#1495，portable_regex 重复收集指数爆炸）；
           完整条目见更新日志。
         </span>
       </li>
       <li>
-        <strong>{wcVersions[1]?.version ?? '1.2.0'}（{wcVersions[1]?.date ?? '2026-11-01'}）</strong>
+        <strong>{wcVersions[2]?.version ?? '1.2.0'}（{wcVersions[2]?.date ?? '2026-11-01'}）</strong>
         <span>
           版本拆分（#1438）：default 版不再为 <code>[</code> / env / false / kill / test / time / true
           生成入口链接（语义归宿主内建）；发布载荷移除 PCRE2 SDK 树（约 7.8 MB）；共 11 改 + 5 删。
-        </span>
-      </li>
-      <li>
-        <strong>{wcVersions[2]?.version ?? '1.1.20'}（{wcVersions[2]?.date ?? '2026-10-22'}）</strong>
-        <span>
-          裸盘根操作数（<code>ls /e</code> 等）在 applet 面经共享 argv 边界解析（#1274 家族）；
-          每个 applet 的 <code>--help</code> 结尾带 unixwin.dev 门户链接（#1273）；25 修复 + 4 新增。
         </span>
       </li>
     </ul>

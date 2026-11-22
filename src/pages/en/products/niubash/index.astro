@@ -102,7 +102,7 @@ const news = [
 
 // Build-time dynamic meta (issue #10: versions come from GitHub Releases)
 const nbMeta = (repoMeta.repos as Record<string, { stars: number; latest: string | null }>).niubash;
-const latestV = nbMeta?.latest ?? 'v1.5.0';
+const latestV = nbMeta?.latest ?? 'v1.5.1';
 const starsN = nbMeta?.stars ?? 212;
 const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';
 const productFaq = faqByIds(['gitbash-diff', 'no-wsl-msys', 'what-is-83', 'switch-agent', 'free-platforms', 'perf', 'naming']);
@@ -212,7 +212,7 @@ const productJsonLd = {
 
   <section>
     <h2 id="install">Install &amp; quick start</h2>
-    <p>Two Windows install routes: winget (the official Microsoft source; the manifest carries an InstallerSha256 check; 1.5.0 went live on the winget channel with the 2026-11-03 release wave) and the PowerShell installer / GitHub Releases below — all serving 1.5.0:</p>
+    <p>Two Windows install routes: winget (the official Microsoft source; the manifest carries an InstallerSha256 check; 1.5.0 went live on the winget channel with the 2026-11-03 release wave) and the PowerShell installer / GitHub Releases below — all serving 1.5.1:</p>
     <div class="cmd">
       <pre><code>{installWinget}</code></pre>
       <CopyButton copy={installWinget} label="Copy" title="Copy to clipboard" />

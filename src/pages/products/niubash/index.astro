@@ -178,7 +178,7 @@ const news: News[] = [
 
 // 构建期动态元数据（issue #10：版本号以 GitHub Releases 为单一事实源）
 const nbMeta = (repoMeta.repos as Record<string, { stars: number; latest: string | null }>).niubash;
-const latestV = nbMeta?.latest ?? 'v1.5.0';
+const latestV = nbMeta?.latest ?? 'v1.5.1';
 const starsN = nbMeta?.stars ?? 212;
 const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';
 const productFaq = faqByIds(['gitbash-diff', 'no-wsl-msys', 'what-is-83', 'switch-agent', 'free-platforms', 'perf', 'naming']);
@@ -266,7 +266,7 @@ const productJsonLd = {
 
   <section>
     <h2 id="install">安装与快速上手</h2>
-    <p>Windows 两条安装路：winget（微软官方源，清单自带 InstallerSha256 校验；1.5.0 已于 2026-11-03 随发布波上架 winget 渠道）与下方 PowerShell 安装器 / GitHub Releases，均为 1.5.0：</p>
+    <p>Windows 两条安装路：winget（微软官方源，清单自带 InstallerSha256 校验；1.5.0 已于 2026-11-03 随发布波上架 winget 渠道）与下方 PowerShell 安装器 / GitHub Releases，均为 1.5.1：</p>
     <div class="cmd">
       <pre><code>{installWinget}</code></pre>
       <CopyButton copy={installWinget} />

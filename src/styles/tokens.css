@@ -41,14 +41,24 @@
   --radius: 12px;                           /* 介于 archify 按钮 10 / 卡片 16 之间 */
   --shadow: inset 0 0 0 1px rgba(18, 20, 23, 0.1);   /* 描边式阴影（archify 主用） */
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, 'SF Mono', Menlo, monospace;
-  /* display 衬线（Fraunces 自托管，latin 子集）；中文回落系统衬线 */
-  --font-display: 'Fraunces', Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', SimSun, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace;
+  /* display：Fraunces 自托管（latin 子集）；中文走现代无衬线堆叠，避免回落宋体 */
+  --font-display: 'Fraunces', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
   /* day：无衬线正文 + 等宽代码 */
   --font-body: var(--font-sans);
   /* 吸顶导航玻璃条：暖纸底微透 + 轻模糊（archify --plate 基底） */
   --glass-bg: rgba(251, 251, 249, 0.85);
   --glass-blur: 6px;
+  /* ---- 高对比度暗色终端槽位（day/night 下统一保持深底高对比） ---- */
+  --term-bg: #111318;
+  --term-bar: #181b22;
+  --term-text: #eef0f4;
+  --term-muted: rgba(238, 240, 244, 0.7);
+  --term-border: rgba(238, 240, 244, 0.14);
+  --term-accent: #ff783c;
+  --term-accent-2: #2dd4bf;
+  --term-danger: #f87171;
+  --term-warn: #fbbf24;
   /* ---- archify 基因扩展（day/night 各自全量定义） ---- */
   --btn-bg: #121417;                        /* 主按钮：黑底白字（archify --btn-bg） */
   --btn-fg: #ffffff;
@@ -78,12 +88,22 @@
   --radius: 12px;
   --shadow: inset 0 0 0 1px rgba(236, 236, 234, 0.12);
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, 'SF Mono', Menlo, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace;
   /* night：与 day 相同的字体系，仅配色变化 */
-  --font-display: 'Fraunces', Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', SimSun, serif;
+  --font-display: 'Fraunces', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: var(--font-sans);
   --glass-bg: rgba(19, 20, 23, 0.8);
   --glass-blur: 10px;
+  /* ---- 高对比度暗色终端槽位（比 night --bg 更深一档，确保层次分离） ---- */
+  --term-bg: #0d0f13;
+  --term-bar: #14171d;
+  --term-text: #eef0f4;
+  --term-muted: rgba(238, 240, 244, 0.7);
+  --term-border: rgba(238, 240, 244, 0.14);
+  --term-accent: #ff783c;
+  --term-accent-2: #2dd4bf;
+  --term-danger: #f87171;
+  --term-warn: #fbbf24;
   /* ---- archify 基因扩展：night 主按钮 accent 底 + 深字（对比 6.4:1） ---- */
   --btn-bg: var(--accent);
   --btn-fg: #131417;

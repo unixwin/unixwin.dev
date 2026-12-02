@@ -16,12 +16,13 @@
 import nav from '../data/nav.json';
 import LangSwitch from './LangSwitch.astro';
 import ToggleTheme from './ToggleTheme.astro';
-import { resolveSwitchPair, toEnHref } from '../i18n/lang';
+import { normalizePath, resolveSwitchPair, toEnHref } from '../i18n/lang';
 
 const { items } = nav;
 
 const pair = resolveSwitchPair(Astro.url.pathname);
 const isEn = pair.lang === 'en';
+const currentPath = normalizePath(Astro.url.pathname);
 
 // en 页导航标签对照（zh 页不查此表）
 const NAV_EN: Record<string, string> = {
@@ -33,29 +34,92 @@ const NAV_EN: Record<string, string> = {
   '/changelog/': 'Changelog',
 };
 
-// LangSwitch 仅在存在对应语言页时于模板内渲染（见 nav 尾部）
+const isNavActive = (rawHref: string): boolean => {
+  if (rawHref.includes('#')) return false;
+  const target = normalizePath(isEn ? toEnHref(rawHref) : rawHref);
+  if (target === '/' || target === '/en/') return currentPath === target;
+  return currentPath === target || currentPath.startsWith(target);
+};
+
+// LangSwitch 仅在存在对应语言页时于模板内渲染（见 header-actions）
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="container header-inner">
     <a class="brand" href={isEn ? '/en/' : '/'} title={isEn ? 'UNIXWIN home' : 'UNIXWIN 首页'}>
       <span class="brand-mark">$</span>
       <span class="brand-name">UNIXWIN</span>
     </a>
-    <nav class="site-nav" aria-label={isEn ? 'Main navigation' : '主导航'}>
-      {
-        items.map((item) => (
-          <a href={isEn ? toEnHref(item.href) : item.href}>
-            {isEn ? (NAV_EN[item.href] ?? item.label) : item.label}
-          </a>
-        ))
-      }
-      <a class="github" href="https://github.com/unixwin" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+    <div class="header-actions">
       {pair.otherPath && <LangSwitch lang={pair.lang} otherPath={pair.otherPath} />}
       <ToggleTheme />
+      <button
+        class="nav-toggle"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="site-nav-drawer"
+        aria-label={isEn ? 'Toggle navigation menu' : '展开或收起导航菜单'}
+        hidden
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="site-nav" id="site-nav-drawer" data-site-nav aria-label={isEn ? 'Main navigation' : '主导航'}>
+      {
+        items.map((item) => {
+          const href = isEn ? toEnHref(item.href) : item.href;
+          const active = isNavActive(item.href);
+          return (
+            <a href={href} aria-current={active ? 'page' : undefined}>
+              {isEn ? (NAV_EN[item.href] ?? item.label) : item.label}
+            </a>
+          );
+        })
+      }
+      <a class="github" href="https://github.com/unixwin" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const nav = header?.querySelector<HTMLElement>('[data-site-nav]');
+
+  if (header && toggle && nav) {
+    header.classList.add('has-nav-drawer');
+    toggle.hidden = false;
+
+    const setOpen = (open: boolean): void => {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(!nav.classList.contains('is-open'));
+    });
+
+    nav.addEventListener('click', (event) => {
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      if (link) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
 
 <style>
   .site-header {
@@ -96,22 +160,50 @@ const NAV_EN: Record<string, string> = {
     font-size: 1.2em;
   }
 
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    order: 2;
+  }
+
   .site-nav {
     display: flex;
     align-items: center;
     gap: 1.1rem;
     flex-wrap: wrap;
     font-size: 0.92rem;
+    order: 1;
+    margin-left: auto;
   }
 
   .site-nav a {
+    position: relative;
     color: var(--muted);
     text-decoration: none;
+    padding: 0.15rem 0;
+    transition: color 0.15s;
   }
 
   .site-nav a:hover {
     color: var(--text);
     text-decoration: none;
+  }
+
+  .site-nav a[aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .site-nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.15rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--accent);
   }
 
   .site-nav .github {
@@ -123,5 +215,94 @@ const NAV_EN: Record<string, string> = {
 
   .site-nav .github:hover {
     border-color: var(--accent);
+  }
+
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .nav-toggle[hidden] {
+    display: none;
+  }
+
+  .nav-toggle:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  .nav-toggle .icon-close {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded='true'] {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .nav-toggle[aria-expanded='true'] .icon-menu {
+    display: none;
+  }
+
+  .nav-toggle[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  @media (max-width: 767px) {
+    .header-actions {
+      order: 1;
+      margin-left: auto;
+    }
+
+    .site-header.has-nav-drawer .nav-toggle:not([hidden]) {
+      display: inline-flex;
+    }
+
+    .site-nav {
+      order: 2;
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+
+    .site-header.has-nav-drawer .site-nav {
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
+      padding: 0.6rem 0 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .site-header.has-nav-drawer .site-nav.is-open {
+      display: flex;
+    }
+
+    .site-header.has-nav-drawer .site-nav a {
+      padding: 0.5rem 0.6rem;
+      border-radius: calc(var(--radius) * 0.66);
+    }
+
+    .site-header.has-nav-drawer .site-nav a[aria-current='page'] {
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+
+    .site-header.has-nav-drawer .site-nav a[aria-current='page']::after {
+      display: none;
+    }
+
+    .site-header.has-nav-drawer .site-nav .github {
+      margin-top: 0.25rem;
+      text-align: center;
+      padding: 0.45rem 0.7rem;
+    }
   }
 </style>

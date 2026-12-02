@@ -29,7 +29,11 @@ const productHref = (id: string) => (isEn ? `/en/#${id}` : `/#${id}`);
   <div class="container footer-grid">
     <div class="footer-col about">
       <p class="brand">UNIXWIN</p>
-      <p class="blurb">AI-native bash 家族 —— 真 bash 语法、真 Unix 命令、原生 Windows / Linux / macOS。</p>
+      <p class="blurb">
+        {isEn
+          ? 'AI-native bash family — real bash syntax, real Unix commands, native Windows / Linux / macOS.'
+          : 'AI-native bash 家族 —— 真 bash 语法、真 Unix 命令、原生 Windows / Linux / macOS。'}
+      </p>
       {pair.otherPath && (
         <p class="lang-line">
           <span class="lang-label">{isEn ? 'Language' : '语言'}</span>
@@ -37,15 +41,15 @@ const productHref = (id: string) => (isEn ? `/en/#${id}` : `/#${id}`);
         </p>
       )}
     </div>
-    <nav class="footer-col" aria-label="产品">
-      <h3>产品</h3>
+    <nav class="footer-col" aria-label={isEn ? 'Products' : '产品'}>
+      <h3>{isEn ? 'Products' : '产品'}</h3>
       {ordered.map((p) => <a href={productHref(p.id)}>{p.name}</a>)}
     </nav>
-    <nav class="footer-col" aria-label="资源">
-      <h3>资源</h3>
-      <a href={nav.github} target="_blank" rel="noopener noreferrer">GitHub 组织</a>
-      <a href={nav.docs} target="_blank" rel="noopener noreferrer">文档</a>
-      <a href="/changelog/">更新日志</a>
+    <nav class="footer-col" aria-label={isEn ? 'Resources' : '资源'}>
+      <h3>{isEn ? 'Resources' : '资源'}</h3>
+      <a href={nav.github} target="_blank" rel="noopener noreferrer">{isEn ? 'GitHub org' : 'GitHub 组织'}</a>
+      <a href={nav.docs} target="_blank" rel="noopener noreferrer">{isEn ? 'Docs' : '文档'}</a>
+      <a href={isEn ? '/en/changelog/' : '/changelog/'}>{isEn ? 'Changelog' : '更新日志'}</a>
       <a href="/llms.txt">llms.txt</a>
       <a href={isEn ? '/en/privacy/' : '/privacy/'}>{isEn ? 'Privacy Policy' : '隐私政策'}</a>
     </nav>
@@ -53,7 +57,7 @@ const productHref = (id: string) => (isEn ? `/en/#${id}` : `/#${id}`);
   <div class="container footer-bottom">
     <span>© {year} UNIXWIN · MIT License</span>
     <span class="divider">·</span>
-    <a href="https://github.com/unixwin/unixwin.dev" target="_blank" rel="noopener noreferrer">本站源码</a>
+    <a href="https://github.com/unixwin/unixwin.dev" target="_blank" rel="noopener noreferrer">{isEn ? 'Source' : '本站源码'}</a>
   </div>
 </footer>
 

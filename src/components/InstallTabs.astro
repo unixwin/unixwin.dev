@@ -22,14 +22,16 @@ interface Tab {
 interface Props {
   tabs: Tab[];
   id?: string;
+  lang?: 'zh' | 'en';
 }
 
-const { tabs, id = 'install' } = Astro.props;
+const { tabs, id = 'install', lang = 'zh' } = Astro.props;
 const first = 0;
+const isEn = lang === 'en';
 ---
 
 <div class="install-tabs" data-tabs-root>
-  <div class="tab-list" role="tablist" aria-label="安装方式">
+  <div class="tab-list" role="tablist" aria-label={isEn ? 'Install methods' : '安装方式'}>
     {tabs.map((tab, i) => (
       <button
         type="button"
@@ -56,7 +58,11 @@ const first = 0;
     >
       <div class="codeblock panel-inner">
         <pre><code>{tab.code}</code></pre>
-        <CopyButton copy={tab.code} />
+        <CopyButton
+          copy={tab.code}
+          label={isEn ? 'copy' : '复制'}
+          title={isEn ? 'Copy to clipboard' : '复制到剪贴板'}
+        />
       </div>
     </div>
   ))}
@@ -116,5 +122,25 @@ const first = 0;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    background: var(--term-bg);
+    color: var(--term-text);
+    border-color: var(--term-border);
+  }
+
+  .panel-inner :global(.copy-btn) {
+    flex-shrink: 0;
+    background: var(--term-bar);
+    color: var(--term-muted);
+    border-color: var(--term-border);
+  }
+
+  .panel-inner :global(.copy-btn:hover) {
+    color: var(--term-text);
+    border-color: var(--term-accent);
+  }
+
+  .panel-inner :global(.copy-btn.is-copied) {
+    color: var(--term-accent);
+    border-color: var(--term-accent);
   }
 </style>

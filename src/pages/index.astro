@@ -40,7 +40,8 @@ const stats = [
 // Linux/macOS 直装包版本跟 repo-meta.json 的 niubash latest 走（与下方 JSON-LD
 // softwareVersion 同源、随 fetch:github 刷新），不再手写钉版——曾钉死 v1.4.3
 // 而实际最新已是 v1.4.4。fallback 仅为 repo-meta 缺值时的保底。
-const niuLatest = repoMeta.repos?.niubash?.latest ?? 'v1.5.1';
+const niuLatest = repoMeta.repos?.niubash?.latest ?? 'v1.5.3';
+const niuVer = niuLatest.replace(/^v/, '');
 const installTabs = [
   { label: 'winget', code: 'winget install --id Unixwin.Niubash --source winget' },
   { label: 'PowerShell', code: 'irm https://unixwin.dev/install.ps1 | iex' },
@@ -161,7 +162,7 @@ const softwareAppJsonLd = {
               GitHub ↗
             </a>
           </div>
-          <p class="hero-trust">83/83 GNU 套件 · 82 套逐字节一致 · 176+ Unix 命令 · ~14 ms git 启动（Windows 同机）</p>
+          <p class="hero-trust">{facts.bashSuites} GNU 套件 · {facts.commands} 命令 · {facts.gitStartup} git（Windows 同机）· {facts.aiAgents} AI agents</p>
         </div>
 
         <div class="hero-term">
@@ -179,16 +180,16 @@ const softwareAppJsonLd = {
                     <p class="sl sl-cmt"># 安装 · session 1/3</p>
                     <p class="sl"><span class="p-user">PS C:\&gt;</span> irm https://unixwin.dev/install.ps1 | iex</p>
                     <p class="sl"><span class="spin" aria-hidden="true">⠿</span> downloading niubash-win-x64-setup.exe …</p>
-                    <p class="sl"><span class="ok">✓</span> Niubash 1.5.1 installed</p>
+                    <p class="sl"><span class="ok">✓</span> Niubash {niuVer} installed</p>
                     <p class="sl"><span class="p-user">PS C:\&gt;</span> niu --version</p>
-                    <p class="sl sl-out">Niubash 1.5.1 — bash-compatible shell for Windows</p>
+                    <p class="sl sl-out">Niubash {niuVer} — bash-compatible shell for Windows</p>
                   </div>
                   <div class="session">
-                    <p class="sl sl-cmt"># agent 接管 · session 2/3</p>
+                    <p class="sl sl-cmt"># agent 接管 · 从 niu 会话启动 · session 2/3</p>
                     <p class="sl"><span class="p-user">cmx@unixwin:~$</span> claude</p>
-                    <p class="sl"><span class="ok">✓</span> shell: niubash (rubash engine) — $SHELL 自动识别</p>
+                    <p class="sl"><span class="ok">✓</span> shell: niubash (rubash engine) — 继承 niu 会话 $SHELL</p>
                     <p class="sl"><span class="p-agent">agent&gt;</span> niu -c 'git log --oneline -1'</p>
-                    <p class="sl sl-out">f0c0ffe niubash 1.5.1 — 真语法，真命令，原生三平台</p>
+                    <p class="sl sl-out">f0c0ffe niubash {niuVer} — 真语法，真命令，原生三平台</p>
                     <p class="sl"><span class="p-agent">agent&gt;</span> <span class="cursor" aria-hidden="true">▊</span></p>
                   </div>
                   <div class="session">
@@ -200,17 +201,18 @@ const softwareAppJsonLd = {
                     <p class="sl sl-cmt"># Git Bash 同机对照：real 0.045s – 0.103s（3–7× 慢）</p>
                   </div>
                 </div>
-                <div class="term-dots">
-                  <button class="tdot-btn" type="button" aria-label="会话 1：安装"></button>
-                  <button class="tdot-btn" type="button" aria-label="会话 2：Agent 接管"></button>
-                  <button class="tdot-btn" type="button" aria-label="会话 3：速度"></button>
+                <div class="term-tabs" role="tablist" aria-label="终端会话切换">
+                  <button class="term-tab" type="button" role="tab" aria-label="会话 1：安装">
+                    <span class="tab-idx" aria-hidden="true">01</span> Install
+                  </button>
+                  <button class="term-tab" type="button" role="tab" aria-label="会话 2：Agent 接管">
+                    <span class="tab-idx" aria-hidden="true">02</span> Agent
+                  </button>
+                  <button class="term-tab" type="button" role="tab" aria-label="会话 3：速度">
+                    <span class="tab-idx" aria-hidden="true">03</span> Speed
+                  </button>
                 </div>
               </div>
-
-              <p class="t-cmd">
-                <span class="t-user">cmx@unixwin:~$</span>
-                <span class="cursor" aria-hidden="true">▊</span>
-              </p>
             </div>
           </div>
         </div>
@@ -242,7 +244,7 @@ const softwareAppJsonLd = {
           return (
             <div class="product-cell">
               <a class="cell-cover" href={`/products/${p.id}/`} aria-label={`查看 ${p.name} 文档`}></a>
-              <ProductCard product={p} stars={repoMeta.repos?.[p.id]?.stars} hideStars={bar?.hideStars} />
+              <ProductCard product={p} lang="zh" stars={repoMeta.repos?.[p.id]?.stars} hideStars={bar?.hideStars} />
               <a class="cell-docs" href={`/products/${p.id}/`}>文档 →</a>
               {bar && (
                 <div class="cell-install">
@@ -452,7 +454,7 @@ const softwareAppJsonLd = {
         <p class="al">
           <span class="p-agent">agent&gt;</span> niu -c 'git log --oneline -1'
         </p>
-        <p class="al al-out">f0c0ffe niubash 1.5.1 — 真语法，真命令，原生三平台</p>
+        <p class="al al-out">f0c0ffe niubash {niuVer} — 真语法，真命令，原生三平台</p>
         <p class="al">
           <span class="p-agent">agent&gt;</span> <span class="cursor" aria-hidden="true">▊</span>
         </p>
@@ -657,8 +659,9 @@ const softwareAppJsonLd = {
   }
 
   .terminal {
-    background: var(--bg-code);
-    border: 1px solid var(--border);
+    background: var(--term-bg);
+    color: var(--term-text);
+    border: 1px solid var(--term-border);
     border-radius: var(--radius);
     overflow: hidden;
     /* 浮起件才允许大阴影：inset 描边 + 远投大模糊（archify 浮起式） */
@@ -670,8 +673,8 @@ const softwareAppJsonLd = {
     align-items: center;
     gap: 0.45rem;
     padding: 0.55rem 0.9rem;
-    border-bottom: 1px solid var(--border);
-    background: var(--bg-elev);
+    border-bottom: 1px solid var(--term-border);
+    background: var(--term-bar);
   }
 
   .tdot {
@@ -681,27 +684,29 @@ const softwareAppJsonLd = {
   }
 
   .td-r {
-    background: var(--danger);
+    background: var(--term-danger);
   }
 
   .td-y {
-    background: var(--warn);
+    background: var(--term-warn);
   }
 
   .td-g {
-    background: var(--accent-2); /* teal：day 下替代 accent 橙读作“绿”点 */
+    background: var(--term-accent-2);
   }
 
   .term-title {
     margin-left: auto;
-    color: var(--muted);
+    color: var(--term-muted);
+    font-family: var(--font-mono);
     font-size: 0.78rem;
     letter-spacing: 0.05em;
   }
 
   .term-body {
     position: relative;
-    padding: 1.3rem 1.5rem 1.5rem;
+    padding: 1.3rem 1.5rem 1.35rem;
+    font-family: var(--font-mono);
   }
 
   /* CRT 细扫描线（1px 线 / 3px 周期）：两层 token 色混合，不引入新颜色 */
@@ -711,8 +716,8 @@ const softwareAppJsonLd = {
     inset: 0;
     background: repeating-linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--bg) 60%, var(--bg-code)) 0 1px,
-      var(--bg-code) 1px 3px
+      color-mix(in srgb, var(--term-text) 3%, transparent) 0 1px,
+      transparent 1px 3px
     );
     pointer-events: none;
   }
@@ -722,27 +727,9 @@ const softwareAppJsonLd = {
     z-index: 1;
   }
 
-  .t-cmd {
-    margin: 0 0 0.9rem;
-    font-size: 0.95rem;
-  }
-
-  .term-body > .t-cmd:last-child {
-    margin: 1.3rem 0 0;
-  }
-
-  .t-user {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .t-cmd .cursor {
-    color: var(--accent);
-  }
-
   /* ---------- Hero 三段会话轮播 ---------- */
   .term-carousel {
-    margin: 0 0 1.4rem;
+    margin: 0;
   }
 
   .term-sessions {
@@ -767,21 +754,21 @@ const softwareAppJsonLd = {
   }
 
   .sl-cmt {
-    color: var(--muted);
+    color: var(--term-muted);
     font-size: 0.78rem;
   }
 
   .sl-out {
-    color: var(--muted);
+    color: var(--term-muted);
   }
 
   .spin {
-    color: var(--accent-2);
+    color: var(--term-accent-2);
     animation: blink 1.1s steps(1) infinite;
   }
 
   .ok {
-    color: var(--accent);
+    color: var(--term-accent);
     font-weight: 700;
     white-space: nowrap;
   }
@@ -820,56 +807,66 @@ const softwareAppJsonLd = {
     }
   }
 
-  /* 圆点指示器：无 JS 时没有可切换目标，隐藏 */
-  .term-dots {
+  /* Pill 标签指示器：无 JS 时没有可切换目标，隐藏 */
+  .term-tabs {
     display: none;
   }
 
-  .term-carousel.is-live .term-dots {
+  .term-carousel.is-live .term-tabs {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    margin: 0.95rem 0 0;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1.15rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--term-border);
   }
 
-  .tdot-btn {
+  .term-tab {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 1.15rem;
-    height: 1.15rem;
-    padding: 0;
+    gap: 0.35rem;
+    padding: 0.24rem 0.7rem;
     background: transparent;
-    border: 1px solid transparent;
-    border-radius: 50%;
+    color: var(--term-muted);
+    border: 1px solid var(--term-border);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    line-height: 1.3;
     cursor: pointer;
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   }
 
-  .tdot-btn::before {
-    content: '';
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--border);
-    transition: background 0.2s, box-shadow 0.2s;
+  .term-tab .tab-idx {
+    color: var(--term-muted);
+    font-weight: 700;
+    transition: color 0.18s ease;
   }
 
-  .tdot-btn:hover::before {
-    background: var(--muted);
+  .term-tab:hover {
+    color: var(--term-text);
+    border-color: color-mix(in srgb, var(--term-accent) 55%, var(--term-border));
   }
 
-  .tdot-btn:focus-visible {
-    border-color: var(--accent);
+  .term-tab:focus-visible {
+    border-color: var(--term-accent);
     outline: none;
   }
 
-  .tdot-btn.is-on::before {
-    background: var(--accent);
-    box-shadow: 0 0 0.45rem color-mix(in srgb, var(--accent) 55%, transparent);
+  .term-tab.is-on {
+    color: var(--term-text);
+    background: color-mix(in srgb, var(--term-accent) 16%, var(--term-bar));
+    border-color: var(--term-accent);
+  }
+
+  .term-tab.is-on .tab-idx {
+    color: var(--term-accent);
   }
 
   .cursor {
+    color: var(--term-accent-2);
     animation: blink 1.1s steps(1) infinite;
   }
 
@@ -1044,13 +1041,6 @@ const softwareAppJsonLd = {
     overflow: hidden;
     line-height: 1.5;
     min-height: 3em;
-  }
-
-  .product-cell :global(.card-tagline-en) {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-    overflow: hidden;
   }
 
   .product-cell :global(.card-cmd) {
@@ -1273,6 +1263,9 @@ const softwareAppJsonLd = {
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 880 / 460;
+    object-fit: contain;
+    background: var(--term-bg);
     border: 1px solid var(--border);
     border-radius: calc(var(--radius) * 0.8);
   }
@@ -1370,10 +1363,18 @@ const softwareAppJsonLd = {
     color: var(--text);
   }
 
-  /* ---------- Agent 一瞥 ---------- */
+  /* ---------- Agent 一瞥（统一使用高对比度暗色终端槽位） ---------- */
   .agent-block {
+    background: var(--term-bg);
+    color: var(--term-text);
+    border-color: var(--term-border);
+    font-family: var(--font-mono);
     font-size: 0.92rem;
     line-height: 1.7;
+  }
+
+  .agent-block + .agent-block {
+    margin-top: 0.9rem;
   }
 
   .al {
@@ -1383,30 +1384,30 @@ const softwareAppJsonLd = {
   }
 
   .al-out {
-    color: var(--muted);
+    color: var(--term-muted);
   }
 
   .p-user {
-    color: var(--accent);
+    color: var(--term-accent);
     font-weight: 700;
   }
 
   .p-agent {
-    color: var(--accent-2);
+    color: var(--term-accent-2);
     font-weight: 700;
   }
 
   .c-ok {
-    color: var(--accent);
+    color: var(--term-accent);
     font-weight: 700;
   }
 
   .c-mute {
-    color: var(--muted);
+    color: var(--term-muted);
   }
 
   .agent-block .cursor {
-    color: var(--accent-2);
+    color: var(--term-accent-2);
   }
 
   .agent-note {
@@ -1564,7 +1565,8 @@ const softwareAppJsonLd = {
       animation: none;
     }
 
-    .tdot-btn::before {
+    .term-tab,
+    .term-tab .tab-idx {
       transition: none;
     }
   }
@@ -1573,12 +1575,12 @@ const softwareAppJsonLd = {
 <script>
   // Hero 终端轮播（最少原生 JS）：加 .is-live 启用同格叠放 + 定时切换；
   // 无 JS 时三段会话保持纵向静态全读（渐进增强，不留死按钮）。
-  // prefers-reduced-motion: reduce 时不自动轮播，仅保留圆点手动切换。
+  // prefers-reduced-motion: reduce 时不自动轮播，仅保留标签手动切换。
   const root = document.querySelector<HTMLElement>('[data-term-carousel]');
   if (root) {
     const sessions = Array.from(root.querySelectorAll<HTMLElement>('.session'));
-    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('.tdot-btn'));
-    if (sessions.length > 1 && dots.length === sessions.length) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.term-tab'));
+    if (sessions.length > 1 && tabs.length === sessions.length) {
       const DWELL_MS = 6000;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let index = 0;
@@ -1594,10 +1596,11 @@ const softwareAppJsonLd = {
       const show = (next: number): void => {
         index = ((next % sessions.length) + sessions.length) % sessions.length;
         sessions.forEach((session, i) => session.classList.toggle('is-active', i === index));
-        dots.forEach((dot, i) => {
-          dot.classList.toggle('is-on', i === index);
-          if (i === index) dot.setAttribute('aria-current', 'true');
-          else dot.removeAttribute('aria-current');
+        tabs.forEach((tab, i) => {
+          tab.classList.toggle('is-on', i === index);
+          tab.setAttribute('aria-selected', i === index ? 'true' : 'false');
+          if (i === index) tab.setAttribute('aria-current', 'true');
+          else tab.removeAttribute('aria-current');
         });
       };
 
@@ -1606,7 +1609,7 @@ const softwareAppJsonLd = {
         if (!reducedMotion) timer = window.setInterval(() => show(index + 1), DWELL_MS);
       };
 
-      dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); play(); }));
+      tabs.forEach((tab, i) => tab.addEventListener('click', () => { show(i); play(); }));
       // 悬停 / 键盘聚焦时暂停，移开再续播
       root.addEventListener('mouseenter', stop);
       root.addEventListener('mouseleave', play);

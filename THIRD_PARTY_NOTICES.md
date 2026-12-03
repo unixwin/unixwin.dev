@@ -33,6 +33,15 @@
   自托管，作为 day/night 主题 `--font-display` 衬线展示字体。
   设计基因参考站：archify.si（其 `/fonts/fonts.css` 同源分发文件）。
 
+## JetBrains Mono
+
+- 项目：<https://www.jetbrains.com/lp/mono/>（仓库：
+  <https://github.com/JetBrains/JetBrainsMono>）
+- 许可：SIL Open Font License 1.1
+- 用途：`public/fonts/jetbrains-mono-latin-{400,500,700}-normal.woff2`——latin
+  子集静态 woff2 字体（未修改），经 `@font-face`（`src/styles/global.css`）
+  自托管，作为全站 `--font-mono` 等宽字体（命令、终端窗口、徽章、实测数字）。
+
 ## Agent 图标（public/assets/agents/，2026-10-21 扩编时加入）
 
 `/agents/` 与 `/en/agents/` 目录卡片使用下列第三方图标，全部**本地化存储、不热链**，

@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import repoMeta from '../data/repo-meta.json';
 import facts from '../data/facts.json';
 
-const niuLatest = (repoMeta.repos.niubash?.latest ?? 'v1.5.2').replace(/^v/, '');
+const niuLatest = (repoMeta.repos.niubash?.latest ?? 'v1.5.3').replace(/^v/, '');
 
 /**
  * /agents.md — 构建期生成的 text/markdown 端点。

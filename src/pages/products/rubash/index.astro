@@ -33,7 +33,7 @@ interface News {
 
 const cargoAdd = 'cargo add rubash';
 const rbMeta = (repoMeta.repos as any)?.rubash;
-const latestV = rbMeta?.latest ?? 'v1.5.2';
+const latestV = rbMeta?.latest ?? 'v1.5.3';
 const latestNum = latestV.replace(/^v/, '');
 const starsN = rbMeta?.stars ?? 31;
 const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';
@@ -123,7 +123,7 @@ const bench: Row[] = [
 
 const news: News[] = [
   {
-    version: '1.5.3（预发布）',
+    version: '1.5.3',
     date: rbDate('1.5.3', '2026-12-02'),
     summary:
       '40 单 GNU Bash 5.3.20 差分修复波（fd/重定向 10、procsub 4 等，79 张 PR）：退出路径 detached procsub 收尾（#4296/#4298，niubash#1132 接线）；重定向行走算术错误与动态 fd 变量绑定修复（#4300–#4317）；wait 信号死亡收割对齐（#4288）；API 台账补齐 HistoryProvider 拼写（#4318，niubash#1130/#1134 Session 迁移）。',
@@ -348,7 +348,7 @@ const productJsonLd = {
     <ul>
       <li><a href="https://github.com/unixwin/rubash" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a> · <a href="https://github.com/unixwin/rubash/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a></li>
       <li><a href="https://crates.io/crates/rubash" target="_blank" rel="noopener noreferrer">crates.io/crates/rubash ↗</a></li>
-      <li><a href="https://github.com/unixwin/rubash/blob/main/docs/design/1.5.0-workspace-and-engine-api.md" target="_blank" rel="noopener noreferrer">1.5.0 workspace 与嵌入 API 设计稿 ↗</a> · <a href="https://github.com/unixwin/rubash/blob/main/docs/builtins.md" target="_blank" rel="noopener noreferrer">内建清单（单一事实来源）↗</a> · <a href="https://github.com/unixwin/rubash/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE ↗</a></li>
+      <li><a href="https://github.com/unixwin/rubash/blob/master/docs/design/1.5.0-workspace-and-engine-api.md" target="_blank" rel="noopener noreferrer">1.5.0 workspace 与嵌入 API 设计稿 ↗</a> · <a href="https://github.com/unixwin/rubash/blob/master/docs/builtins.md" target="_blank" rel="noopener noreferrer">内建清单（单一事实来源）↗</a> · <a href="https://github.com/unixwin/rubash/blob/master/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE ↗</a></li>
     </ul>
   </section>
   <FaqSection items={productFaq} lang="zh" />

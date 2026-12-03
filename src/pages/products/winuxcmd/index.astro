@@ -173,7 +173,7 @@ const productJsonLd = {
     <div class="badge-row">
       <Badge text="C++23" tone="accent" />
       <Badge text="Windows x64 · ARM64" tone="info" />
-      <Badge text={latest || 'v1.2.3'} tone="warn" />
+      <Badge text={latest || 'v1.2.4'} tone="warn" />
       <Badge text="MIT" tone="muted" />
     </div>
     <p class="repo-line">
@@ -354,7 +354,7 @@ const productJsonLd = {
     </p>
     <ul class="changelog-list">
       <li>
-        <strong>1.2.4（{wcDate('1.2.4', '2026-12-02')}，预发布）</strong>
+        <strong>1.2.4（{wcDate('1.2.4', '2026-12-02')}）</strong>
         <span>
           新增 <code>wpm expose</code> / <code>wpm unexpose</code>（#1835，事后暴露/收回 <code>winuxcmd\bin</code> 入口链接），且 <code>install</code>/<code>expose</code> 默认确保 <code>winuxcmd\bin</code> 在用户 PATH 上（#2013，<code>--no-path</code> 退出）；<code>cat</code> 与 <code>uniq</code> 接入 rust2 库（#1488）；修复 <code>mkdir -p</code> 盘符绝对路径（#1870）、<code>..</code> 与字面冒号操作数（#1872/#1874）、<code>cp -n</code> GNU 诊断（#1879）、<code>ls</code> Unicode 与 <code>$'...'</code> 合并（#1883/#1890）、<code>realpath -m</code>（#1908）、正则多区间 <code>[A-Za-z]</code>（#1911）与 <code>od -w</code>（#1943）。
         </span>

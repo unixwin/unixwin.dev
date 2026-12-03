@@ -241,7 +241,7 @@ const productJsonLd = {
     </p>
     <ul class="changelog-list">
       <li>
-        <strong>WinuxCmd 1.2.4 ({wcDate('1.2.4', '2026-12-02')}, pre-release)</strong>
+        <strong>WinuxCmd 1.2.4 ({wcDate('1.2.4', '2026-12-02')})</strong>
         <span>
           Added <code>wpm expose</code> / <code>wpm unexpose</code> (#1835, PR #2012): build or revoke <code>winuxcmd\bin</code> entry hardlinks for already-installed packages without reinstalling (with ownership guard so foreign files are skipped, plus <code>--force</code>/<code>--dry-run</code>/<code>--json</code>); <code>install</code> and <code>expose</code> now ensure <code>winuxcmd\bin</code> is on the user <code>PATH</code> by default (#2013, PR #2014, <code>--no-path</code> opts out).
         </span>

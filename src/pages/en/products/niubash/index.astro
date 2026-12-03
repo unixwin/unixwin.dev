@@ -61,7 +61,7 @@ const nbDate = (ver: string, fallback: string) => nbRepo?.versions?.find((v) => 
 
 const news = [
   {
-    version: '1.5.3 (pre-release)',
+    version: '1.5.3',
     date: nbDate('1.5.3', '2026-12-02'),
     summary:
       'Engine bumped to rubash 1.5.3 (40-issue GNU 5.3.20 differential wave) and WinuxCmd 1.2.4; runtime migrated to rubash::api::Session and HistoryProvider (#1130/#1134); wired detached procsub finish (#1132); niugit credential seed now evaluates effective PATH and probes ucrt64 GCM (#1112); installer adds {app}\\winuxcmd\\bin to user PATH (#1141); deleted process-stdin bridge fixing IDE grep-pipe hang (#1138).',
@@ -124,7 +124,7 @@ const news = [
 
 // Build-time dynamic meta (issue #10: versions come from GitHub Releases)
 const nbMeta = (repoMeta.repos as Record<string, { stars: number; latest: string | null }>).niubash;
-const latestV = nbMeta?.latest ?? 'v1.5.2';
+const latestV = nbMeta?.latest ?? 'v1.5.3';
 const latestNum = latestV.replace(/^v/, '');
 const starsN = nbMeta?.stars ?? 323;
 const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';

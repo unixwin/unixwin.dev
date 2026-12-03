@@ -13,7 +13,7 @@ import repoMeta from '../../../../data/repo-meta.json';
 import changelogs from '../../../../data/changelogs.json';
 
 const rbMeta = (repoMeta.repos as any)?.rubash;
-const latestV = rbMeta?.latest ?? 'v1.5.2';
+const latestV = rbMeta?.latest ?? 'v1.5.3';
 const latestNum = latestV.replace(/^v/, '');
 const starsN = rbMeta?.stars ?? 31;
 const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';
@@ -105,7 +105,7 @@ const bench = [
 
 const news = [
   {
-    version: '1.5.3 (pre-release)',
+    version: '1.5.3',
     date: rbDate('1.5.3', '2026-12-02'),
     summary:
       '40-issue GNU Bash 5.3.20 differential wave (10 fd/redirect, 4 procsub, 79 PRs merged): detached procsub body finish on exit (#4296/#4298, wired in niubash#1132); redirect-walk arithmetic errors & dynamic fd-var binding fixes (#4300–#4317); wait signal-death reap alignment (#4288); HistoryProvider API ledger sync (#4318, paired with niubash#1130/#1134 Session migration).',
@@ -345,7 +345,7 @@ const productJsonLd = {
     <ul>
       <li><a href="https://github.com/unixwin/rubash" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a> · <a href="https://github.com/unixwin/rubash/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a></li>
       <li><a href="https://crates.io/crates/rubash" target="_blank" rel="noopener noreferrer">crates.io/crates/rubash ↗</a></li>
-      <li><a href="https://github.com/unixwin/rubash/blob/main/docs/design/1.5.0-workspace-and-engine-api.md" target="_blank" rel="noopener noreferrer">1.5.0 workspace &amp; embedding API design ↗</a> · <a href="https://github.com/unixwin/rubash/blob/main/docs/builtins.md" target="_blank" rel="noopener noreferrer">Builtin roster (single source of truth) ↗</a> · <a href="https://github.com/unixwin/rubash/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE ↗</a></li>
+      <li><a href="https://github.com/unixwin/rubash/blob/master/docs/design/1.5.0-workspace-and-engine-api.md" target="_blank" rel="noopener noreferrer">1.5.0 workspace &amp; embedding API design ↗</a> · <a href="https://github.com/unixwin/rubash/blob/master/docs/builtins.md" target="_blank" rel="noopener noreferrer">Builtin roster (single source of truth) ↗</a> · <a href="https://github.com/unixwin/rubash/blob/master/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE ↗</a></li>
       <li><a href="/products/rubash/" hreflang="zh-CN" lang="zh-CN">Chinese edition of this page</a></li>
     </ul>
   </section>

@@ -137,7 +137,7 @@ const nbDate = (ver: string, fallback: string) => nbRepo?.versions?.find((v) => 
 
 const news: News[] = [
   {
-    version: '1.5.3（预发布）',
+    version: '1.5.3',
     date: nbDate('1.5.3', '2026-12-02'),
     summary:
       '引擎升至 rubash 1.5.3（40 单 GNU 5.3.20 差分波）、WinuxCmd 1.2.4；runtime 迁至 rubash::api::Session 与 HistoryProvider（#1130/#1134）；接入 detached procsub 收尾（#1132）；niugit 凭据播种改按有效 PATH 判定并探测 ucrt64 GCM（#1112）；安装器同步把 {app}\\winuxcmd\\bin 写入用户 PATH（#1141）；删除过程 stdin 桥解决 IDE 下 grep 管道挂死（#1138）。',
@@ -200,7 +200,7 @@ const news: News[] = [
 
 // 构建期动态元数据（issue #10：版本号以 GitHub Releases 为单一事实源）
 const nbMeta = (repoMeta.repos as Record<string, { stars: number; latest: string | null }>).niubash;
-const latestV = nbMeta?.latest ?? 'v1.5.2';
+const latestV = nbMeta?.latest ?? 'v1.5.3';
 const latestNum = latestV.replace(/^v/, '');
 const starsN = nbMeta?.stars ?? 323;
 const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';

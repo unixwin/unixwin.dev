@@ -1,23 +1,74 @@
 ---
 /**
  * /en/products/rubash/ — English edition of the rubash product page (embedders).
- * Skeleton English; prose-heavy Chinese folded into <details>; bench/news tables
- * fully translated. Facts mirror the zh page (rubash README/docs, crates.io rubash 1.5.0, measured 2026-11-03).
+ * Fully translated English prose matching the zh page (rubash README/docs,
+ * crates.io rubash, repo-meta & changelogs.json).
+ * Framing: nvm 720x→8x is an engineering-progress gap-closing metric, not "8x faster".
  */
 import DocsLayout from '../../../../components/DocsLayout.astro';
 import CopyButton from '../../../../components/CopyButton.astro';
 import FaqSection from '../../../../components/FaqSection.astro';
 import { PRODUCT_FAQ_IDS, faqByIds, faqJsonLd } from '../../../../data/faq';
 import repoMeta from '../../../../data/repo-meta.json';
+import changelogs from '../../../../data/changelogs.json';
 
 const rbMeta = (repoMeta.repos as any)?.rubash;
-const latestV = rbMeta?.latest ?? 'v1.5.1';
-const starsN = rbMeta?.stars ?? 17;
+const latestV = rbMeta?.latest ?? 'v1.5.3';
+const latestNum = latestV.replace(/^v/, '');
+const starsN = rbMeta?.stars ?? 31;
 const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';
+const rbRepo = ((changelogs as { repos: { repo: string; versions?: { version: string; date?: string }[] }[] }).repos ?? []).find((r) => r.repo === 'rubash');
+const rbDate = (ver: string, fallback: string) => rbRepo?.versions?.find((v) => v.version === ver)?.date || fallback;
 
 const cargoAdd = 'cargo add rubash';
 const buildFromSource = 'git clone https://github.com/unixwin/rubash.git && cd rubash && cargo build';
 const runScript = 'target/debug/rubash path/to/script.sh';
+
+const whyCards = [
+  {
+    title: 'rubash itself is not a shell product',
+    body: 'It is a GNU Bash semantic engine written from scratch in Rust — lexer, parser, expansion, execution and builtins all in-process and headless. It ships a reference CLI for the compatibility harness and tooling; interactive shells build on top of the engine: niubash embeds rubash for all bash semantics while owning line editing, prompt rendering and completion.',
+  },
+  {
+    title: 'Why not port bash',
+    body: '"Bash on Windows" (Git Bash, MSYS2) ships a ported bash riding on the POSIX emulation layer msys-2.0.dll, where fork emulation and path-translation quirks leak into every script. rubash has no such layer: a self-contained binary speaks Win32 directly, and semantic alignment comes from black-box differential testing rather than copying GNU code — zero GPL code copying is a hard written rule.',
+  },
+  {
+    title: 'Compatibility is a ledger, not a slogan',
+    body: 'True-baseline bidirectional measurements against GNU Bash\'s own 83 upstream corpora: 83/83 suites pass, 82 byte-identical, and the single residual (1 line in nameref) is proven byte-for-byte to be GNU Bash\'s own coproc reap race. modernish 166/166, bash-completion 452/452, oh-my-bash 252/252 function environments match — all pinned as CI regression fixtures.',
+  },
+  {
+    title: 'Platform-neutral semantic model',
+    body: 'In-process subshells, fd-table semantics and the three-tier process boundary are deliberately platform-independent: the same ledger carries from Windows to Linux and macOS. It builds and runs natively on Linux (19/24 suites byte-identical inside WSL and converging), macOS CI builds green, and both Android targets run cross-checks in CI.',
+  },
+];
+
+const features = [
+  {
+    title: '62 real builtins — full GNU Bash 5.3 coverage',
+    body: 'All 61 GNU Bash 5.3 builtins are covered with none missing, plus env as the sole extension (and Windows-only sudo as a hidden host builtin, uncounted). Three-tier dispatch (real builtin / hidden fast-path / external command) is guarded by in-repo doc-sync tests — changing the whitelist without updating docs fails cargo test.',
+  },
+  {
+    title: 'Three-tier execution with zero forks',
+    body: '( list ) and $( ) never spawn a process: ShellState::clone copies variables/aliases/functions/traps/history; the real-handle fd table shares the same kernel file object via DuplicateHandle (equivalent to POSIX dup sharing an open file description); real processes only appear at real process boundaries — external commands and pipeline stages via CreateProcess + os_pipe, job control via Job Objects.',
+  },
+  {
+    title: '12 inlined file commands + pipeline-inline arms',
+    body: 'pwd, printf, mkdir, touch, chmod, cp, rm, rmdir, cat, sed, mkfifo and tty execute in-process inside the engine, so pipelines like echo | cat run with zero forks — zero process-creation cost for subshells and command substitutions while preserving everything observable by scripts.',
+  },
+  {
+    title: 'Selectable platform identity',
+    body: 'On Windows the default is an MSYS2-compatible persona (uname -s → MSYS_NT-…, OSTYPE=msys — so ecosystem scripts take their best-tested branch), while RUBASH_IDENTITY=native switches to an honest native identity (Windows_NT / OSTYPE=windows). The persona is disclosed in --help, --identity and the README, never silent.',
+  },
+  {
+    title: 'Engineering surface for agents and debugging',
+    body: 'Script-level and function-level profiler (deterministic instrumentation, non-sampling) merged; DAP-first debugger design finalized (--debugger, 11 stop seams anchored on existing DEBUG-trap dispatch points, plus a gdb-style CLI REPL dual frontend); the engine runs bashdb\'s core debugging loop.',
+  },
+  {
+    title: 'Hard cross-platform CI gates',
+    body: 'Three real runners (ubuntu / macOS / Windows x64) run tests, with four cross-targets (linux-gnu, aarch64-apple-darwin, aarch64-linux-android, armv7-linux-androideabi) checked in the same CI; lib unit tests: 1031 passed / 0 failed (1.5.0 frozen tree, 2026-11-03). Cross-platform gaps live in an open ledger (docs/cross-platform-gap-ledger.md) instead of being swept under the rug.',
+  },
+];
 
 const bench = [
   {
@@ -54,8 +105,26 @@ const bench = [
 
 const news = [
   {
+    version: '1.5.3',
+    date: rbDate('1.5.3', '2026-12-02'),
+    summary:
+      '40-issue GNU Bash 5.3.20 differential wave (10 fd/redirect, 4 procsub, 79 PRs merged): detached procsub body finish on exit (#4296/#4298, wired in niubash#1132); redirect-walk arithmetic errors & dynamic fd-var binding fixes (#4300–#4317); wait signal-death reap alignment (#4288); HistoryProvider API ledger sync (#4318, paired with niubash#1130/#1134 Session migration).',
+  },
+  {
+    version: '1.5.2',
+    date: rbDate('1.5.2', '2026-11-24'),
+    summary:
+      '40-issue GNU Bash 5.3.20 differential wave (91 PRs merged): ConsoleLineDiscipline shared into in-process simulated cat (#4149); eval input redirections wired through normal redirect plans (#4158); stopped /dev/tty and /dev/stdin from creating literal CON files (#4151); DISCARD redirect arithmetic latch handling (#4159).',
+  },
+  {
+    version: '1.5.1',
+    date: rbDate('1.5.1', '2026-11-22'),
+    summary:
+      'Deep-audit fix wave + 703-issue GNU Bash 5.3.20 differential wave (80 fd/redirect, 68 parser/diagnostics, 59 exec/subprocess); API ledger and host/engine boundary alignment.',
+  },
+  {
     version: '1.5.0',
-    date: '2026-11-03',
+    date: rbDate('1.5.0', '2026-11-03'),
     summary:
       'Public Session embedding contract (rubash::api) shipped; function-level profiler (#815); fd-mechanism family audit closed; scalar-assignment fast-path slicing (#609); set -E ERR-trap nesting semantics and active-console read three-way alignment (#720/#806); multiple hot-path de-allocation optimizations.',
   },
@@ -89,13 +158,12 @@ const productJsonLd = {
 
 <DocsLayout
   title="rubash — the embeddable GNU Bash 5.3-compatible engine"
-  description="rubash: an embeddable bash engine in Rust — zero-fork execution, full builtin coverage, 83/83 GNU ledger and the public Session embedding contract shipped in 1.5.0. cargo add rubash."
+  description={`rubash: an embeddable bash engine in Rust — crates.io ${latestNum} (cargo add rubash), zero-fork execution, full builtin coverage, 83/83 GNU ledger and the public Session embedding contract.`}
   path="/en/products/rubash/"
   lang="en"
   enPath="/products/rubash/"
   jsonLdExtra={[productJsonLd, faqJsonLd(productFaq, 'en')]}
   ogImage="/og/rubash.png"
-  zhBanner
 >
   <header class="doc-head">
     <h1>rubash</h1>
@@ -108,8 +176,8 @@ const productJsonLd = {
     <div class="badges">
       <span class="p-badge">Rust</span>
       <span class="p-badge">Windows · Linux · macOS</span>
-      <span class="p-badge">public Session contract · 1.5.0</span>
-      <span class="p-badge">crates.io 1.5.1</span>
+      <span class="p-badge">public Session contract · 1.5.0+</span>
+      <span class="p-badge">crates.io {latestNum}</span>
     </div>
     <p class="meta-line">
       <a href="https://github.com/unixwin/rubash" target="_blank" rel="noopener noreferrer">github.com/unixwin/rubash ↗</a>
@@ -128,45 +196,35 @@ const productJsonLd = {
       against 83 GNU upstream corpora — installed as a dependency in your project, not as an
       emulation layer in your users' systems.
     </p>
-    <details class="zh-fold">
-      <summary>中文原文 · Chinese original（4 张卡片全文）</summary>
-      <div lang="zh-CN">
-        <ul>
-          <li><strong>Rubash 本身不是 shell 产品</strong>——从零用 Rust 写的 GNU Bash 语义引擎：词法、解析、展开、执行、内建全部进程内、headless；交互式 shell 建在引擎之上：niubash 内嵌 rubash 承担全部 bash 语义。</li>
-          <li><strong>为什么不是移植 bash</strong>——Git Bash/MSYS2 装的是骑在 msys-2.0.dll 上的移植 bash；rubash 没有这一层：一个自包含二进制直接说 Win32；GPL 代码零拷贝是成文红线。</li>
-          <li><strong>兼容是台账，不是口号</strong>——83 套上游语料 true-baseline 双向测量：83/83 通过、82 套逐字节一致；modernish 166/166、bash-completion 452/452、oh-my-bash 252/252——全部钉成 CI 回归夹具。</li>
-          <li><strong>语义模型平台中立</strong>——三层模型刻意与平台无关；Linux 原生构建并运行（WSL 内实测 19/24 套逐字节一致且在收敛），macOS CI 编译绿；Android 双目标进 CI 交叉检查。</li>
-        </ul>
-      </div>
-    </details>
+    <div class="card-grid">
+      {
+        whyCards.map((c) => (
+          <div class="p-card">
+            <h3>{c.title}</h3>
+            <p>{c.body}</p>
+          </div>
+        ))
+      }
+    </div>
   </section>
 
   <section>
     <h2 id="features">Core features</h2>
-    <p>
-      62 real builtins with full GNU Bash 5.3 coverage; the zero-fork three-tier execution; 12 inlined
-      file commands plus pipeline-inline arms; a selectable platform identity (MSYS-compatible persona
-      vs honest native); an engineering surface for agents and debugging (function-level profiler,
-      DAP-first debugger design); and a hard cross-platform CI gate. Full list (Chinese):
-    </p>
-    <details class="zh-fold">
-      <summary>中文原文 · Chinese original（六条特性全文）</summary>
-      <div lang="zh-CN">
-        <ul>
-          <li><strong>62 个真内建，全覆盖 GNU Bash 5.3</strong>——61 个内建全覆盖、无缺失，唯一扩展是 env；三层分发由仓内文档同步测试守护——改白名单不更新文档，cargo test 直接失败。</li>
-          <li><strong>零 fork 的三层执行</strong>——（ list ）与 $( ) 从不产生进程；真句柄 fd 表以 DuplicateHandle 共享同一内核文件对象；真进程只在真进程边界。</li>
-          <li><strong>12 个内联文件命令 + 管道内联臂</strong>——pwd、printf、mkdir、touch、chmod、cp、rm、rmdir、cat、sed、mkfifo、tty 引擎内联执行，echo | cat 这类管道一整个零 fork。</li>
-          <li><strong>可选择的平台身份</strong>——Windows 默认 MSYS2 兼容 persona，RUBASH_IDENTITY=native 切到诚实原生身份；persona 在 --help、--identity 与 README 处处披露，永不静默。</li>
-          <li><strong>为 agent 与调试准备的工程面</strong>——脚本级函数级 profiler（确定性插桩）已合并；DAP-first 调试器设计定稿；引擎跑得动 bashdb 核心调试循环。</li>
-          <li><strong>跨平台 CI 硬门</strong>——ubuntu / macOS / Windows x64 三个真 runner，四目标交叉检查；lib 单测 1031 通过 / 0 失败（1.5.0 冻结树，2026-11-03）；跨平台缺口有公开台账。</li>
-        </ul>
-      </div>
-    </details>
+    <div class="feature-list">
+      {
+        features.map((f) => (
+          <div class="feature">
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </div>
+        ))
+      }
+    </div>
   </section>
 
   <section>
     <h2 id="install">Install &amp; quick start</h2>
-    <p>Embed as a dependency (the engine is a library; rubash itself is at 1.5.1; the niubash / niubash-runtime crates' 1.5.0 publishes rode along with the 1.5.0 niubash release):</p>
+    <p>Embed as a dependency (the engine is a library; latest published release on crates.io is {latestNum}; the niubash / niubash-runtime crates advance alongside the niubash release line):</p>
     <div class="cmd">
       <pre><code>{cargoAdd}</code></pre>
       <CopyButton copy={cargoAdd} label="Copy" title="Copy to clipboard" />
@@ -190,14 +248,42 @@ const productJsonLd = {
 
   <section>
     <h2 id="deep">Deep dive: embedding, execution model and the compatibility ledger</h2>
-    <details class="zh-fold">
-      <summary>中文原文 · Chinese original（嵌入 / 执行模型 / 兼容台账 三节全文）</summary>
-      <div lang="zh-CN">
-        <p><strong>嵌入方式：公开 Session 契约（1.5.0 已落地）</strong>：今天的 1.5.0 已经把引擎当依赖用——niubash 是第一个完整消费者，driver 级 API 已在生产。公开 Session 契约落在 rubash::api（Session、complete_detailed 等公开面；候选标记由引擎产出、宿主只消费，设计稿 PR rubash#814）。仍在后续演进：四层 workspace 拆分（rubash-core / rubash-driver / rubash-interactive / facade）、846 处 env-IPC 形态逐族替换为 typed bridges；niubash 宿主侧接线按 niubash#863 在 1.5.1 周期迁往新 API。验收标准：外部编辑器能嵌入引擎而不需要知道 Windows 的存在。</p>
-        <p><strong>三层执行模型</strong>：POSIX fork() 在 Win32 没有等价物；rubash 复刻 fork 的语义而非机制——进程内子壳复制变量与 fd 表、真句柄 fd 表实现 POSIX dup 语义、真进程只在真进程边界出现。细读见 <a href="/en/docs/execution-model/">执行模型：零 fork 三层</a>；性能见 <a href="/en/docs/performance-model/">性能特征</a>与 <a href="/en/benchmarks/">基准页</a>。</p>
-        <p><strong>兼容台账与 vendored 源码方法论</strong>：语义判定的一手依据是仓内 vendored 的 GNU bash-5.3 源码（third_party/bash）：每个行为主张必须给 file:line 坐标；GPL 代码零拷贝红线成文于 docs/PROVENANCE.md；发布包不携带 third_party。台账见 <a href="/en/docs/compatibility/">兼容总览</a>；超出 GNU 套件的部分同样钉成 CI 夹具。</p>
-      </div>
-    </details>
+    <h3>Embedding: the public Session contract (landed in 1.5.0, migrating across 1.5.x)</h3>
+    <p>
+      Today, <code>{latestNum}</code> from <code>cargo add rubash</code> already serves as an embeddable
+      library — niubash is its first full consumer, with driver-level APIs (<code>run_stdin_script</code>, etc.)
+      in production. 1.5.0 formalized the embedding surface (design PR rubash#814): the public Session
+      contract lives under <code>rubash::api</code> — <code>Session</code>, <code>HistoryProvider</code>,
+      <code>complete_detailed</code> and sibling faces, where candidate markers are produced by the engine
+      and consumed by the host. Across 1.5.1–1.5.3, the niubash host migrated aliases, interactive batch
+      drains, bind variables, REPL hangup probes and <code>HistoryProvider</code> onto
+      <code>rubash::api::Session</code> (niubash#1130/#1134, rubash#4318) and wired
+      <code>enable_detached_procsub_finish()</code> (rubash#4298, niubash#1132); the four-crate workspace
+      split and remaining env-IPC boundaries continue converging. The acceptance criterion in one sentence:
+      an external editor (oh-my-pi, Zed) can embed the engine without knowing Windows exists.
+    </p>
+    <h3>Three-tier execution model</h3>
+    <p>
+      POSIX <code>fork()</code> has no equivalent on Win32. MSYS2/Cygwin emulate it at the syscall layer —
+      expensive, fragile and notorious for quirks. rubash replicates the semantics of fork rather than its
+      mechanism: in-process subshells clone variables and fd tables (the memory side of fork), a real-handle
+      fd table implements POSIX <code>dup</code> semantics (sharing the underlying kernel file object and
+      file offset), and real OS processes appear only at true process boundaries. As a result, subshells and
+      command substitutions incur zero process-creation cost while exit codes, fd inheritance, shared offsets
+      and signal dispositions all match GNU. See <a href="/en/docs/execution-model/">Execution model: three tiers, zero forks</a>,
+      <a href="/en/docs/performance-model/">Performance profile</a> and <a href="/en/benchmarks/">Benchmarks</a>.
+    </p>
+    <h3>Compatibility ledger and vendored-source methodology</h3>
+    <p>
+      Primary evidence for semantic rulings is the in-repo vendored GNU bash-5.3 source tree
+      (<code>third_party/bash</code>): every behavioral claim must cite a <code>file:line</code> coordinate,
+      while GNU 5.3.0 in WSL serves strictly as a behavioral oracle. The zero-GPL-copying red line and
+      contributor rules are written down in <code>docs/PROVENANCE.md</code>, and release crates exclude
+      <code>third_party</code> (trimming the crates.io package from 15.6 MB to 8.9 MB). See the ledger at
+      <a href="/en/docs/compatibility/">Compatibility overview: what 83/83 means</a>; beyond the GNU suites,
+      modernish 166/166, ble.sh 29,601 lines rc=0, and git's <code>t/test-lib.sh</code> end-to-end are all
+      pinned as CI fixtures.
+    </p>
   </section>
 
   <section>
@@ -259,7 +345,7 @@ const productJsonLd = {
     <ul>
       <li><a href="https://github.com/unixwin/rubash" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a> · <a href="https://github.com/unixwin/rubash/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a></li>
       <li><a href="https://crates.io/crates/rubash" target="_blank" rel="noopener noreferrer">crates.io/crates/rubash ↗</a></li>
-      <li><a href="https://github.com/unixwin/rubash/blob/main/docs/design/1.5.0-workspace-and-engine-api.md" target="_blank" rel="noopener noreferrer">1.5.0 workspace &amp; embedding API design ↗</a> · <a href="https://github.com/unixwin/rubash/blob/main/docs/builtins.md" target="_blank" rel="noopener noreferrer">Builtin roster (single source of truth) ↗</a> · <a href="https://github.com/unixwin/rubash/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE ↗</a></li>
+      <li><a href="https://github.com/unixwin/rubash/blob/master/docs/design/1.5.0-workspace-and-engine-api.md" target="_blank" rel="noopener noreferrer">1.5.0 workspace &amp; embedding API design ↗</a> · <a href="https://github.com/unixwin/rubash/blob/master/docs/builtins.md" target="_blank" rel="noopener noreferrer">Builtin roster (single source of truth) ↗</a> · <a href="https://github.com/unixwin/rubash/blob/master/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE ↗</a></li>
       <li><a href="/products/rubash/" hreflang="zh-CN" lang="zh-CN">Chinese edition of this page</a></li>
     </ul>
   </section>
@@ -317,41 +403,45 @@ const productJsonLd = {
     border-bottom: 1px solid var(--border);
   }
 
-  .zh-fold {
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.9rem;
     margin: 1.2rem 0;
+  }
+
+  .p-card {
     border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
     border-radius: var(--radius);
     background: var(--bg-elev);
-    padding: 0.55rem 1rem;
+    padding: 0.95rem 1.05rem;
   }
 
-  .zh-fold summary {
-    cursor: pointer;
+  .p-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 0.98rem;
+  }
+
+  .p-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
     color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    user-select: none;
   }
 
-  .zh-fold[open] summary {
-    margin-bottom: 0.6rem;
-    color: var(--text);
+  .feature-list {
+    display: grid;
+    gap: 0.4rem;
   }
 
-  .zh-fold p,
-  .zh-fold li {
-    color: var(--muted);
-    font-size: 0.92rem;
+  .feature h3 {
+    margin: 1.1rem 0 0.3rem;
+    color: #d99e22;
   }
 
-  .zh-fold ul {
-    padding-left: 1.3rem;
-  }
-
-  .zh-fold li {
-    margin-bottom: 0.45rem;
-    line-height: 1.7;
+  .feature p {
+    margin-bottom: 0.3rem;
   }
 
   .cmd {

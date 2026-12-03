@@ -10,6 +10,7 @@ import CopyButton from '../../../components/CopyButton.astro';
 import FaqSection from '../../../components/FaqSection.astro';
 import { faqByIds, faqJsonLd } from '../../../data/faq';
 import repoMeta from '../../../data/repo-meta.json';
+import changelogs from '../../../data/changelogs.json';
 
 interface Row {
   a: string;
@@ -60,7 +61,7 @@ const features: Feature[] = [
   },
   {
     title: '为 agent 而设的旗标面',
-    body: 'niu --encoded-command <base64> 给 agent/CI 一条免引号通道（RFC 4648 载荷走与 -c 完全相同的一次性路径，可选 v1: 前缀防 MSYS 路径改写）；niu --cwd-state <file> 让链式一次性调用共享目录记忆——表现为同一个 shell，不加旗标字节级零变化。',
+    body: 'niu --encoded-command / -EncodedCommand / --ec <base64> 给 agent/CI 一条免引号通道（可选 v1: 前缀防 MSYS 路径改写，语义与 -c 一致）；niu --cwd-state <file> 让链式一次性调用共享目录记忆；另有 --debug / --dap 脚本调试与 DAP 协议入口。',
   },
   {
     title: 'AI agent 接入：$SHELL 即机制',
@@ -131,10 +132,31 @@ const bench: Row[] = [
   },
 ];
 
+const nbRepo = ((changelogs as { repos: { repo: string; versions?: { version: string; date?: string }[] }[] }).repos ?? []).find((r) => r.repo === 'niubash');
+const nbDate = (ver: string, fallback: string) => nbRepo?.versions?.find((v) => v.version === ver)?.date || fallback;
+
 const news: News[] = [
   {
+    version: '1.5.3',
+    date: nbDate('1.5.3', '2026-12-02'),
+    summary:
+      '引擎升至 rubash 1.5.3（40 单 GNU 5.3.20 差分波）、WinuxCmd 1.2.4；runtime 迁至 rubash::api::Session 与 HistoryProvider（#1130/#1134）；接入 detached procsub 收尾（#1132）；niugit 凭据播种改按有效 PATH 判定并探测 ucrt64 GCM（#1112）；安装器同步把 {app}\\winuxcmd\\bin 写入用户 PATH（#1141）；删除过程 stdin 桥解决 IDE 下 grep 管道挂死（#1138）。',
+  },
+  {
+    version: '1.5.2',
+    date: nbDate('1.5.2', '2026-11-24'),
+    summary:
+      '引擎升至 rubash 1.5.2、WinuxCmd 1.2.3；PATH 恢复随包目录优先并新增 NIU_USER_PATH_FIRST=1 整体切换开关（#1050）；随包 niugit 自动继承宿主 GCM 或回落 wincred（#1067/#1069）；盘根 ls、skill 路径与 procsub 管道噪音等现场问题收口；ruline / readline-abi 重命名链合入。',
+  },
+  {
+    version: '1.5.1',
+    date: nbDate('1.5.1', '2026-11-22'),
+    summary:
+      '引擎升至 rubash 1.5.1（窗口内 703 单 GNU 5.3.20 差分波）、WinuxCmd 1.2.2；窗口内关闭 72 单：深度审计宿主 7 项修复（#886/#887/#891）、Windows --login 恢复读取 ~/.niubashrc（#1057）、conhost bind -x 与 READLINE_POINT 恢复（#1065）、env.exe 分发补齐（#1062）。',
+  },
+  {
     version: '1.5.0',
-    date: '2026-11-03',
+    date: nbDate('1.5.0', '2026-11-03'),
     summary:
       '引擎换 rubash 1.5.0；行编辑器切换至 ruline（以 GNU readline 8.3 兼容为目标，一致性由门禁校验）；默认键位改为 GNU 映射；插件状态全面 JSON 化（plugins.json / setup-journal.json），产品 TOML 配置删除（niu config migrate 一次性迁移）；FFI 移除；随附 WinuxCmd 1.2.1 与 niu-git 2.56.0.3；六个发布目标 + Android 双架构发布档。',
   },
@@ -178,8 +200,9 @@ const news: News[] = [
 
 // 构建期动态元数据（issue #10：版本号以 GitHub Releases 为单一事实源）
 const nbMeta = (repoMeta.repos as Record<string, { stars: number; latest: string | null }>).niubash;
-const latestV = nbMeta?.latest ?? 'v1.5.1';
-const starsN = nbMeta?.stars ?? 212;
+const latestV = nbMeta?.latest ?? 'v1.5.3';
+const latestNum = latestV.replace(/^v/, '');
+const starsN = nbMeta?.stars ?? 323;
 const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';
 const productFaq = faqByIds(['gitbash-diff', 'no-wsl-msys', 'what-is-83', 'switch-agent', 'free-platforms', 'perf', 'naming']);
 
@@ -266,7 +289,7 @@ const productJsonLd = {
 
   <section>
     <h2 id="install">安装与快速上手</h2>
-    <p>Windows 两条安装路：winget（微软官方源，清单自带 InstallerSha256 校验；1.5.0 已于 2026-11-03 随发布波上架 winget 渠道）与下方 PowerShell 安装器 / GitHub Releases，均为 1.5.1：</p>
+    <p>Windows 两条安装路：winget（微软官方源，清单自带 InstallerSha256 校验；1.5.0 起已上架 winget 渠道）与下方 PowerShell 安装器 / GitHub Releases（当前最新正式版 {latestNum}）：</p>
     <div class="cmd">
       <pre><code>{installWinget}</code></pre>
       <CopyButton copy={installWinget} />
@@ -451,7 +474,7 @@ const productJsonLd = {
       </table>
     </div>
     <p class="src-line">
-      取自 changelogs.json（niubash 仓 CHANGELOG.md）最新 3 个已发布版本；完整流水见
+      取自 changelogs.json（niubash 仓 CHANGELOG.md）最新里程碑；完整流水见
       <a href="/changelog/">更新日志</a>。
     </p>
   </section>

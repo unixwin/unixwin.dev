@@ -8,6 +8,10 @@
  * src/main.rs, wpm-source/docs/index-schema.md). Each row cites its source file.
  */
 import DocsLayout from '../../../../components/DocsLayout.astro';
+import repoMeta from '../../../../data/repo-meta.json';
+
+const niuLatest = (repoMeta.repos.niubash?.latest ?? 'v1.5.3').replace(/^v/, '');
+const helpSrc = `niu --help, live binary (${niuLatest})`;
 
 interface Row {
   cmd: string;
@@ -36,15 +40,21 @@ const basics: Row[] = [
     src: 'advanced-usage.md',
   },
   {
-    cmd: 'niu --encoded-command <b64>',
+    cmd: 'niu --encoded-command <b64> · -EncodedCommand <b64> · --ec <b64>',
     purpose: 'Execute a base64-encoded command',
-    note: 'A quote-free channel for agents/CI; optional v1: prefix guards against MSYS path rewriting — semantics identical to -c.',
+    note: 'A quote-free channel for agents/CI; -EncodedCommand is case-insensitive and --ec is the short alias; optional v1: prefix guards against MSYS path rewriting — semantics identical to -c.',
     src: 'niu --help (src/main.rs)',
   },
   {
     cmd: 'niu --cwd-state <file> [-c ...]',
     purpose: 'Directory memory across invocations',
     note: 'Restores the recorded directory at startup, writes the final directory back at exit; one file per workspace isolates agents.',
+    src: 'niu --help (src/main.rs)',
+  },
+  {
+    cmd: 'niu --debug <script> · niu --dap [<script>] · niu --debugger <script>',
+    purpose: 'Native script debugger & DAP server',
+    note: '--debug opens the interactive CLI debugger (--debug -c/-s/-i keeps extdebug arming); --dap serves DAP on stdio (pure server when no script is passed); --debugger sources GNU bashdb.',
     src: 'niu --help (src/main.rs)',
   },
   {
@@ -57,31 +67,37 @@ const basics: Row[] = [
     cmd: 'niu <script> [args]',
     purpose: 'Run a script file',
     note: 'Runs the script from a file argument, passing arguments through.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
-    cmd: 'niu setup',
+    cmd: 'niu setup [--preset <name> | --rc-policy <policy>]',
     purpose: 'Re-run the prompt / plugin setup',
-    note: 'Wizard-style reconfiguration; safe to run repeatedly.',
-    src: 'niu --help, live binary (1.4.0)',
+    note: 'Wizard-style reconfiguration (create-only on existing rc); --preset recommended|minimal applies non-interactively; --rc-policy prints NIU_RC_POLICY export.',
+    src: helpSrc,
   },
   {
-    cmd: 'niu font',
-    purpose: 'Nerd Font detection and install advice',
-    note: 'Detects font gaps and recommends installs.',
-    src: 'niu --help, live binary (1.4.0)',
+    cmd: 'niu config [list | get <key> | migrate]',
+    purpose: 'Read-only effective config & one-shot migration',
+    note: 'Since 1.5.0 config.toml and `niu config set` are removed; config/list/get shows env/inputrc/default source; `config migrate` converts legacy ~/.niubash/config.toml.',
+    src: 'niu config (src/main.rs)',
+  },
+  {
+    cmd: 'niu doctor · niu font · niu help [topic]',
+    purpose: 'Health check, font detection & help topics',
+    note: 'doctor checks links/core/rc/bundle/skill; font detects Nerd Font gaps; `help keymap` prints keybinding state.',
+    src: helpSrc,
   },
   {
     cmd: 'niu -h · niu --help',
     purpose: 'Show help',
     note: 'The source this page is built from.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu --completion-probe <line> [cursor]',
     purpose: 'Debug: print completion candidates',
     note: 'Given an input line (optionally a cursor position), prints the candidates the completion engine would produce — for writing completion plugins or debugging completion.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
 ];
 
@@ -90,31 +106,31 @@ const wt: Row[] = [
     cmd: 'niu --install-wt-profile',
     purpose: 'Add/update the Windows Terminal profile',
     note: "Writes Niubash's WT profile.",
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu --install-wt-profile --set-default',
     purpose: 'Also set it as the WT default profile',
     note: 'Use together with the previous flag.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu --install-wt-shortcuts',
     purpose: 'Rewrite desktop / Start-menu shortcuts',
     note: 'When WT is detected, rewrites them as wt.exe -p Niubash.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu --install-wt-shortcuts --update-only',
     purpose: 'Only update existing shortcuts',
     note: 'Creates nothing new; edits existing files only.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: '--quiet',
     purpose: 'Suppress non-error output',
     note: 'The profile and shortcuts flag groups each carry a same-named quiet flag.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
 ];
 
@@ -122,32 +138,32 @@ const selfupdate: Row[] = [
   {
     cmd: 'niu --self-update',
     purpose: 'Download and run the latest release installer',
-    note: 'WinHTTP follows GitHub releases/latest.',
-    src: 'installer.md · niu --help, live binary (1.4.0)',
+    note: 'WinHTTP follows GitHub releases/latest and verifies the .sha256 sidecar before running.',
+    src: `installer.md · ${helpSrc}`,
   },
   {
     cmd: 'niu --self-update --check',
     purpose: 'Report the latest version only',
     note: 'Does not update.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu --self-update --dry-run',
     purpose: 'Download the installer without running it',
     note: 'For verifying the download chain.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'self-update (REPL command)',
     purpose: 'Update Niubash and exit the shell',
     note: 'The in-session equivalent verb.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'update-niubash',
     purpose: 'Alias of self-update',
     note: 'Synonymous entry point.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
 ];
 
@@ -156,61 +172,67 @@ const plugin: Row[] = [
     cmd: 'niu plugin add <id|owner/repo|url|path>',
     purpose: 'Install an external plugin source',
     note: 'Four locator forms supported.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin list [--json]',
     purpose: 'List sources, assets and activation state',
     note: '--json is machine-readable.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin enable|disable <target>',
     purpose: 'Activate / deactivate a source or asset',
     note: 'Granular down to asset level.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin update · sync · restore · rollback · clean',
     purpose: 'The lockfile verb family',
     note: 'vim-plug / lazy.nvim-style lock and restore semantics.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
+  },
+  {
+    cmd: 'niu plugin migrate-rc [--diff] · niu plugin migrate',
+    purpose: 'Migration diagnostics & TOML→JSON conversion',
+    note: 'migrate-rc inspects legacy managed rc blocks read-only (never edits rc); migrate converts pre-1.5.0 TOML plugin data to JSON.',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin discover [--verbose]',
     purpose: 'Read-only overview of external plugin sources',
     note: 'Changes no state.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin source <command>',
     purpose: 'The full source protocol',
     note: 'add / remove / update / rollback / list.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin recipe <command>',
     purpose: 'Recipe index',
     note: 'list / show / add.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin distro <command>',
     purpose: 'Bundle distribution',
     note: 'list / import / remove / apply.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin mirror <command>',
     purpose: 'Git-fetch mirrors',
     note: 'list / show / set — friendly to networks behind GitHub throttling.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
-    cmd: 'niu plugin ui',
-    purpose: 'Menu-driven UI',
-    note: 'Sections by state; verbs match the command line.',
-    src: 'niu --help, live binary (1.4.0)',
+    cmd: 'niu plugin ui · niu plugin tui',
+    purpose: 'Menu UI / full-screen TUI',
+    note: 'ui groups by state; tui adds a live preview pane and single-key drive, sharing the same verbs.',
+    src: helpSrc,
   },
 ];
 
@@ -218,26 +240,38 @@ const env: Row[] = [
   {
     cmd: '~/.niubashrc',
     purpose: 'Interactive startup config file',
-    note: 'Pure bash syntax; loaded by the interactive REPL and -C, not by -c.',
-    src: 'niu --help, live binary (1.4.0)',
+    note: 'Pure bash syntax; loaded by the interactive REPL and -C, not by -c (on Windows, --login/-l also sources it).',
+    src: helpSrc,
+  },
+  {
+    cmd: 'NIU_USER_PATH_FIRST=1',
+    purpose: 'Let inherited PATH order win wholesale',
+    note: 'By default bundled dirs prepend ahead of PATH to prevent shadowing (1.5.2 #1050); setting 1 appends bundled dirs behind as fallback so your own git/bash/grep win.',
+    src: 'winuxcmd.rs · docs/src/using-git.md',
   },
   {
     cmd: 'NIU_ENV=<file>',
     purpose: 'Non-interactive one-shot init file',
     note: 'Sourced before -c / script / stdin startup; takes priority over BASH_ENV; unset by default to keep -c fast.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'BASH_ENV=<file>',
     purpose: 'The GNU bash-compatible synonym',
     note: 'Same semantics; lower priority than NIU_ENV.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
   },
   {
     cmd: 'NIU_LANG=<zh|en>',
     purpose: 'Setup-wizard language',
     note: 'Fallback order: Windows UI language → LC_ALL / LANG.',
-    src: 'niu --help, live binary (1.4.0)',
+    src: helpSrc,
+  },
+  {
+    cmd: 'NIU_COMPLETION_STYLE · NIU_COMPLETION_INTERACTION · NIU_COMMAND_NOT_FOUND_HINT · NIU_RC_POLICY · NIU_PLUGIN_LOADER',
+    purpose: '1.5.0+ environment / rc knobs',
+    note: 'Exported in env or ~/.niubashrc, replacing the retired config.toml; NIU_PLUGIN_LOADER=off disables the generated plugin loader.',
+    src: 'src/main.rs · docs/src/plugins.md',
   },
 ];
 
@@ -249,6 +283,12 @@ const skills: Row[] = [
     src: 'advanced-usage.md',
   },
   {
+    cmd: 'niu skill install --target codex',
+    purpose: 'Install for Codex',
+    note: 'Writes into ~/.codex/skills/niubash/.',
+    src: 'src/skill.rs',
+  },
+  {
     cmd: 'niu skill install --target claude',
     purpose: 'Install for Claude only',
     note: 'Same as the default target; byte-exact on disk.',
@@ -257,29 +297,29 @@ const skills: Row[] = [
   {
     cmd: 'niu skill install --target zcode',
     purpose: 'Install for ZCode',
-    note: "Writes into ZCode's skills directory.",
+    note: "Writes into ~/.zcode/skills/niubash/.",
     src: 'niu --help (src/main.rs)',
   },
   {
     cmd: 'niu skill install --target cursor',
     purpose: 'Install for Cursor',
-    note: "Writes into Cursor's skills directory.",
+    note: "Writes into ~/.cursor/skills/niubash/.",
     src: 'niu --help (src/main.rs)',
   },
   {
     cmd: 'niu skill install --target all',
-    purpose: 'Install to claude + zcode + cursor',
-    note: 'Covers all three agent hosts at once.',
-    src: 'advanced-usage.md',
+    purpose: 'Install to codex + claude + zcode + cursor',
+    note: 'Covers all four named agent hosts at once.',
+    src: 'src/skill.rs',
   },
   {
     cmd: 'niu skill install --target C:/agents/skills',
     purpose: 'Install to any directory (universal form)',
-    note: 'Lands as <dir>/niubash/ for any agent host to pick up.',
-    src: 'advanced-usage.md',
+    note: 'Lands as <dir>/niubash/; use dir:<path> for bare directory names.',
+    src: 'src/skill.rs · advanced-usage.md',
   },
   {
-    cmd: 'niu skill status',
+    cmd: 'niu skill status [--target ...]',
     purpose: 'Check bundle status per target',
     note: 'current / outdated = byte comparison + sha256; niu doctor carries an advisory line.',
     src: 'advanced-usage.md',
@@ -290,14 +330,14 @@ const plugins: Row[] = [
   {
     cmd: 'niu plugin add <id|owner/repo|url|path>',
     purpose: 'Install an external plugin source',
-    note: 'Clones into ~/.niubash/sources/<id> and registers the registry; add executes nothing and assets stay inactive until enable. The optional --checksum <sha256> verifies the whole source tree once, at install time, and refuses on mismatch — the only integrity check remaining.',
-    src: 'getting-started.md',
+    note: 'Clones into ~/.niubash/sources/<id> and registers ~/.niubash/plugins.json; add executes nothing and assets stay inactive until enable. Optional --checksum <sha256> verifies the whole source tree once at install time.',
+    src: 'getting-started.md · plugins.md',
   },
   {
     cmd: 'niu plugin enable <target> · disable <target>',
     purpose: 'Activate / deactivate sources or theme assets',
-    note: 'Maintains the # >>> niu source <id> managed block at the tail of ~/.niubashrc; content outside the block is never rewritten. After disable, the builtin prompt (floor) returns.',
-    src: 'getting-started.md',
+    note: 'Regenerates the deterministic loader ~/.niubash/generated/plugins.niu sourced read-only before ~/.niubashrc (your rc is never rewritten and always wins); after disable, the builtin prompt returns.',
+    src: 'plugins.md (niubash#359)',
   },
   {
     cmd: 'niu plugin sync [--prune | --adopt]',
@@ -333,10 +373,16 @@ const wpm: Row[] = [
     src: 'skills/wpm.md · index-schema.md',
   },
   {
-    cmd: 'wpm install <pkg>',
-    purpose: 'Install a command package',
-    note: 'The first channel for the Unix tool layer on Windows (rg / fd / bat / jq / node …).',
-    src: 'skills/wpm.md',
+    cmd: 'wpm install <pkg> [--no-path]',
+    purpose: 'Install a command package and ensure bin/ is on PATH',
+    note: 'The first channel for the Unix tool layer on Windows (rg / fd / bat / jq / node …); since WinuxCmd 1.2.4, ensures winuxcmd\\bin is on user PATH by default (--no-path opts out).',
+    src: 'skills/wpm.md · WinuxCmd PR #2014',
+  },
+  {
+    cmd: 'wpm expose <pkg>... · wpm unexpose <pkg>...',
+    purpose: 'Expose / revoke bin/ entry hardlinks post-hoc',
+    note: 'Added in WinuxCmd 1.2.4 (#1835): builds or revokes winuxcmd\\bin entry links without reinstalling (--force / --dry-run / --json supported); payload and usr\\bin stay intact.',
+    src: 'WinuxCmd PR #2012',
   },
   {
     cmd: 'wpm update winuxcmd',
@@ -549,7 +595,7 @@ const doctor: Row[] = [
     <h2 id="skill">skill subcommands</h2>
     <p>
       Installing and checking the AI agent skill bundle (capability surface + dialect contract).
-      Every <code>--target</code> value: <code>claude</code> (default), <code>zcode</code>,
+      Every <code>--target</code> value: <code>codex</code>, <code>claude</code> (default), <code>zcode</code>,
       <code>cursor</code>, <code>all</code>, and any directory.
     </p>
     <div class="table-scroll">

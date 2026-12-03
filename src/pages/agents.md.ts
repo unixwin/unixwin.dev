@@ -1,4 +1,8 @@
 import type { APIRoute } from 'astro';
+import repoMeta from '../data/repo-meta.json';
+import facts from '../data/facts.json';
+
+const niuLatest = (repoMeta.repos.niubash?.latest ?? 'v1.5.3').replace(/^v/, '');
 
 /**
  * /agents.md — 构建期生成的 text/markdown 端点。
@@ -13,7 +17,7 @@ import type { APIRoute } from 'astro';
 const installPromptEn = [
   'Switch the shell that you (the AI agent) use to run commands on this Windows machine to niubash — the native bash implementation for Windows, no WSL, no MSYS. Execute the steps in order and report back:',
   '',
-  '1. Install niubash (latest, 1.5.1): in PowerShell, run',
+  `1. Install niubash (latest, ${niuLatest}): in PowerShell, run`,
   '   winget install --id Unixwin.Niubash --source winget  (or: irm https://unixwin.dev/install.ps1 | iex)',
   '2. Point your own execution shell at niu: read the "The four mechanisms" section of',
   '   https://unixwin.github.io/niubash/agents.html and work out which detection mechanism you use',
@@ -37,7 +41,7 @@ const installPromptEn = [
 const installPromptZh = [
   '请把这台 Windows 机器上你（AI agent）执行命令所用的 shell 换成 niubash——Windows 原生的 bash 实现，无 WSL、无 MSYS。按顺序执行并汇报：',
   '',
-  '1. 安装 niubash 最新版（1.5.1）：在 PowerShell 中执行',
+  `1. 安装 niubash 最新版（${niuLatest}）：在 PowerShell 中执行`,
   '   winget install --id Unixwin.Niubash --source winget（或：irm https://unixwin.dev/install.ps1 | iex）',
   '2. 把你自己的执行 shell 指到 niu：读 https://unixwin.github.io/niubash/agents.html 的',
   '   「The four mechanisms」一节，判断你属于哪种探测机制（1 = $SHELL 环境变量；',
@@ -55,10 +59,11 @@ const installPromptZh = [
 ].join('\n');
 
 const skillCommands = [
-  'niu skill install --target claude            # → ~/.claude/skills/niubash/',
+  'niu skill install --target codex             # → ~/.codex/skills/niubash/',
+  'niu skill install --target claude            # → ~/.claude/skills/niubash/ (default)',
   'niu skill install --target zcode             # → ~/.zcode/skills/niubash/',
   'niu skill install --target cursor            # → ~/.cursor/skills/niubash/',
-  'niu skill install --target all               # claude + zcode + cursor in one run',
+  'niu skill install --target all               # codex + claude + zcode + cursor in one run',
   'niu skill install --target C:/agents/skills  # generic directory: lands in <dir>/niubash/',
   'niu skill status                             # verify every target (byte-compare + sha256)',
 ].join('\n');
@@ -153,7 +158,7 @@ echo "SHELL=$SHELL"; uname -s; uname -a
 
 ## Highlights at a glance（亮点速览）
 
-Zero fork (\`( )\` and \`$( )\` create no process) · four path dialects (\`C:\\\` / \`/d/\` / \`/mnt/d\` / \`/cygdrive/d\` all accepted) · 83/83 GNU upstream suites pass · git startup ~14ms (niu-git, Windows, same machine) · one 3.79MB file. For the numbers see the [benchmarks](https://unixwin.dev/en/benchmarks/) and [docs](https://unixwin.dev/en/docs/)（数字细节见[基准页](https://unixwin.dev/benchmarks/)与[文档](https://unixwin.dev/docs/)）.
+Zero fork (\`( )\` and \`$( )\` create no process) · four path dialects (\`C:\\\` / \`/d/\` / \`/mnt/d\` / \`/cygdrive/d\` all accepted) · 83/83 GNU upstream suites pass · git startup ~14ms (niu-git, Windows, same machine) · full installed family ${facts.familySize} (WinuxCmd single binary is 3.79 MB). For the numbers see the [benchmarks](https://unixwin.dev/en/benchmarks/) and [docs](https://unixwin.dev/en/docs/)（数字细节见[基准页](https://unixwin.dev/benchmarks/)与[文档](https://unixwin.dev/docs/)）.
 
 ## Related links（相关链接）
 

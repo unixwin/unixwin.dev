@@ -6,6 +6,10 @@
  *  wpm-source/docs/index-schema.md 的 --json 契约）。每行备注标注来源文件。
  */
 import DocsLayout from '../../../components/DocsLayout.astro';
+import repoMeta from '../../../data/repo-meta.json';
+
+const niuLatest = (repoMeta.repos.niubash?.latest ?? 'v1.5.3').replace(/^v/, '');
+const helpSrc = `niu --help 实机（${niuLatest}）`;
 
 interface Row {
   cmd: string;
@@ -34,15 +38,21 @@ const basics: Row[] = [
     src: 'advanced-usage.md',
   },
   {
-    cmd: 'niu --encoded-command <b64>',
+    cmd: 'niu --encoded-command <b64> · -EncodedCommand <b64> · --ec <b64>',
     purpose: '执行 base64 编码的命令',
-    note: 'agent/CI 免引号转义通道；可选 v1: 前缀防 MSYS 路径改写，语义与 -c 完全一致。',
+    note: 'agent/CI 免引号转义通道；-EncodedCommand 大小写不敏感，--ec 为短别名；可选 v1: 前缀防 MSYS 路径改写，语义与 -c 完全一致。',
     src: 'niu --help（src/main.rs）',
   },
   {
     cmd: 'niu --cwd-state <file> [-c ...]',
     purpose: '跨调用目录记忆',
     note: '启动时恢复文件记录的目录、退出时写回最终目录；agent 按工作区各配一个文件即可隔离。',
+    src: 'niu --help（src/main.rs）',
+  },
+  {
+    cmd: 'niu --debug <script> · niu --dap [<script>] · niu --debugger <script>',
+    purpose: '原生脚本调试器与 DAP 服务',
+    note: '--debug 打开交互式 CLI 调试器（--debug -c/-s/-i 保持 extdebug 行为）；--dap 在 stdio 上提供 DAP 协议（可不带脚本由客户端 launch）；--debugger 走 GNU bashdb。',
     src: 'niu --help（src/main.rs）',
   },
   {
@@ -55,31 +65,37 @@ const basics: Row[] = [
     cmd: 'niu <script> [args]',
     purpose: '运行脚本文件',
     note: '以文件参数运行脚本并透传参数。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
-    cmd: 'niu setup',
+    cmd: 'niu setup [--preset <name> | --rc-policy <policy>]',
     purpose: '重跑 prompt / 插件设置',
-    note: '向导式重配置，可重复执行。',
-    src: 'niu --help 实机（1.4.0）',
+    note: '向导式重配置，create-only 不改写已有 rc；--preset recommended|minimal 非交互应用预设，--rc-policy 输出 NIU_RC_POLICY 导出行。',
+    src: helpSrc,
   },
   {
-    cmd: 'niu font',
-    purpose: 'Nerd Font 检测与安装建议',
-    note: '检测字体缺口并给安装推荐。',
-    src: 'niu --help 实机（1.4.0）',
+    cmd: 'niu config [list | get <key> | migrate]',
+    purpose: '只读查看有效配置与一次性迁移',
+    note: '自 1.5.0 起移除 config.toml 与 config set；config/list/get 查看 env/inputrc/default 来源；config migrate 一次性迁移旧 ~/.niubash/config.toml。',
+    src: 'niu config（src/main.rs）',
+  },
+  {
+    cmd: 'niu doctor · niu font · niu help [topic]',
+    purpose: '健康检查、字体检测与内建主题帮助',
+    note: 'doctor 检查链接/core/rc/bundle/skill；font 检测 Nerd Font 缺口；help keymap 查看键位状态。',
+    src: helpSrc,
   },
   {
     cmd: 'niu -h · niu --help',
     purpose: '显示帮助',
     note: '即本页主干的来源。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu --completion-probe <line> [cursor]',
     purpose: '调试：打印补全候选',
     note: '给定输入行（可带光标位），输出补全引擎将产生的候选——写补全插件/排查补全问题时用。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
 ];
 
@@ -88,31 +104,31 @@ const wt: Row[] = [
     cmd: 'niu --install-wt-profile',
     purpose: '添加/更新 Windows Terminal 配置档',
     note: '写入 Niubash 的 WT profile。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu --install-wt-profile --set-default',
     purpose: '同时设为 WT 默认 profile',
     note: '与上一条同用。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu --install-wt-shortcuts',
     purpose: '重写桌面 / 开始菜单快捷方式',
     note: '检测到 WT 时改写为 wt.exe -p Niubash 形态。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu --install-wt-shortcuts --update-only',
     purpose: '只更新已存在的快捷方式',
     note: '不新建，只改已有文件。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: '--quiet',
     purpose: '抑制非错误输出',
     note: 'profile 与 shortcuts 两组各自带一个同名静音旗标。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
 ];
 
@@ -120,32 +136,32 @@ const selfupdate: Row[] = [
   {
     cmd: 'niu --self-update',
     purpose: '下载并运行最新 release 安装器',
-    note: 'WinHTTP 跟随 GitHub releases/latest。',
-    src: 'installer.md · niu --help 实机（1.4.0）',
+    note: 'WinHTTP 跟随 GitHub releases/latest，运行前校验 .sha256 sidecar。',
+    src: `installer.md · ${helpSrc}`,
   },
   {
     cmd: 'niu --self-update --check',
     purpose: '只报告最新版本',
     note: '不执行更新。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu --self-update --dry-run',
     purpose: '只下载安装器不运行',
     note: '验证下载链路用。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'self-update（REPL 内命令）',
     purpose: '更新 Niubash 并退出当前 shell',
     note: '会话内的等价动词。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'update-niubash',
     purpose: 'self-update 的别名',
     note: '同义入口。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
 ];
 
@@ -154,61 +170,67 @@ const plugin: Row[] = [
     cmd: 'niu plugin add <id|owner/repo|url|path>',
     purpose: '安装外部插件源',
     note: '支持四种定位形式。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin list [--json]',
     purpose: '列出源、资产与激活状态',
     note: '--json 机器可读。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin enable|disable <target>',
     purpose: '激活 / 停用一个源或资产',
     note: '粒度到资产级。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin update · sync · restore · rollback · clean',
     purpose: '锁文件动词族',
     note: 'vim-plug / lazy.nvim 风格的锁定与恢复语义。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
+  },
+  {
+    cmd: 'niu plugin migrate-rc [--diff] · niu plugin migrate',
+    purpose: '迁移诊断与 TOML→JSON 一次性转换',
+    note: 'migrate-rc 只读诊断旧 rc 托管块（绝不改写 rc）；migrate 将 1.5.0 前 TOML 数据转为 JSON。',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin discover [--verbose]',
     purpose: '外部插件源总览（只读）',
     note: '不改任何状态。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin source <command>',
     purpose: '源协议全集',
     note: 'add / remove / update / rollback / list。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin recipe <command>',
     purpose: '配方索引',
     note: 'list / show / add。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin distro <command>',
     purpose: '集合分发',
     note: 'list / import / remove / apply。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'niu plugin mirror <command>',
     purpose: 'Git 拉取镜像',
     note: 'list / show / set——国内网络友好。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
-    cmd: 'niu plugin ui',
-    purpose: '菜单式 UI',
-    note: '按状态分节，动词与命令行一致。',
-    src: 'niu --help 实机（1.4.0）',
+    cmd: 'niu plugin ui · niu plugin tui',
+    purpose: '菜单式 UI / 全屏 TUI',
+    note: 'ui 按状态分节；tui 提供全屏预览与单键驱动，动词均与命令行一致。',
+    src: helpSrc,
   },
 ];
 
@@ -216,26 +238,38 @@ const env: Row[] = [
   {
     cmd: '~/.niubashrc',
     purpose: '交互启动配置文件',
-    note: '纯 bash 语法；交互 REPL 与 -C 加载，-c 不加载。',
-    src: 'niu --help 实机（1.4.0）',
+    note: '纯 bash 语法；交互 REPL 与 -C 加载，-c 不加载（--login/-l 在 Windows 下同样读取它）。',
+    src: helpSrc,
+  },
+  {
+    cmd: 'NIU_USER_PATH_FIRST=1',
+    purpose: '令继承的 PATH 顺序整体优先',
+    note: '默认随包目录注入在 PATH 最前以防外部工具遮蔽（1.5.2 #1050）；设为 1 后改将随包目录追加到尾部作回退，你自己的 git/bash/grep 整体优先。',
+    src: 'winuxcmd.rs · docs/src/using-git.md',
   },
   {
     cmd: 'NIU_ENV=<file>',
     purpose: '非交互一次性 init 文件',
     note: '-c / 脚本 / stdin 启动前 source；优先于 BASH_ENV；默认不设，保持 -c 快。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'BASH_ENV=<file>',
     purpose: 'GNU bash 兼容的同义变量',
     note: '语义相同，优先级低于 NIU_ENV。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
   },
   {
     cmd: 'NIU_LANG=<zh|en>',
     purpose: '设置向导语言',
     note: '回落顺序：Windows UI 语言 → LC_ALL / LANG。',
-    src: 'niu --help 实机（1.4.0）',
+    src: helpSrc,
+  },
+  {
+    cmd: 'NIU_COMPLETION_STYLE · NIU_COMPLETION_INTERACTION · NIU_COMMAND_NOT_FOUND_HINT · NIU_RC_POLICY · NIU_PLUGIN_LOADER',
+    purpose: '1.5.0+ 环境 / rc 开关',
+    note: '在环境变量或 ~/.niubashrc 中 export，替代已移除的 config.toml；NIU_PLUGIN_LOADER=off 可关闭生成式插件加载器。',
+    src: 'src/main.rs · docs/src/plugins.md',
   },
 ];
 
@@ -247,6 +281,12 @@ const skills: Row[] = [
     src: 'advanced-usage.md',
   },
   {
+    cmd: 'niu skill install --target codex',
+    purpose: '装到 Codex',
+    note: '写入 ~/.codex/skills/niubash/。',
+    src: 'src/skill.rs',
+  },
+  {
     cmd: 'niu skill install --target claude',
     purpose: '只装到 Claude',
     note: '等价默认目标；字节级落盘。',
@@ -255,29 +295,29 @@ const skills: Row[] = [
   {
     cmd: 'niu skill install --target zcode',
     purpose: '装到 ZCode',
-    note: '写入 ZCode 的 skills 目录。',
+    note: '写入 ~/.zcode/skills/niubash/。',
     src: 'niu --help（src/main.rs）',
   },
   {
     cmd: 'niu skill install --target cursor',
     purpose: '装到 Cursor',
-    note: '写入 Cursor 的 skills 目录。',
+    note: '写入 ~/.cursor/skills/niubash/。',
     src: 'niu --help（src/main.rs）',
   },
   {
     cmd: 'niu skill install --target all',
-    purpose: 'claude + zcode + cursor 三处安装',
-    note: '一次覆盖三个 agent 宿主。',
-    src: 'advanced-usage.md',
+    purpose: 'codex + claude + zcode + cursor 四处安装',
+    note: '一次覆盖全部具名 agent 宿主。',
+    src: 'src/skill.rs',
   },
   {
     cmd: 'niu skill install --target C:/agents/skills',
     purpose: '装入任意目录（通用形态）',
-    note: '落地为 <dir>/niubash/，供任意 agent 宿主自取。',
-    src: 'advanced-usage.md',
+    note: '落地为 <dir>/niubash/；裸目录名用 dir:<path> 前缀。',
+    src: 'src/skill.rs · advanced-usage.md',
   },
   {
-    cmd: 'niu skill status',
+    cmd: 'niu skill status [--target ...]',
     purpose: '逐目标检查 bundle 状态',
     note: 'current / outdated 判定 = 字节比较 + sha256；niu doctor 会带一条建议行。',
     src: 'advanced-usage.md',
@@ -288,14 +328,14 @@ const plugins: Row[] = [
   {
     cmd: 'niu plugin add <id|owner/repo|url|path>',
     purpose: '安装外部插件源',
-    note: '克隆到 ~/.niubash/sources/<id> 并登记 registry；add 本身不执行任何内容，enable 前资产不生效。可选 --checksum <sha256> 在安装时对整棵源树做一次性校验，不匹配即拒绝——这是目前唯一的完整性检查。',
-    src: 'getting-started.md',
+    note: '克隆到 ~/.niubash/sources/<id> 并登记 ~/.niubash/plugins.json；add 本身不执行任何内容，enable 前资产不生效。可选 --checksum <sha256> 在安装时对整棵源树做一次性校验，不匹配即拒绝。',
+    src: 'getting-started.md · plugins.md',
   },
   {
     cmd: 'niu plugin enable <target> · disable <target>',
     purpose: '激活 / 停用源或主题资产',
-    note: '在 ~/.niubashrc 尾部维护 # >>> niu source <id> 托管块；块外内容永不改写。disable 后内置提示符（floor）回归。',
-    src: 'getting-started.md',
+    note: '重新生成确定性加载器 ~/.niubash/generated/plugins.niu（宿主在 ~/.niubashrc 之前只读 source，用户 rc 永不被改写、始终优先）；disable 后内置提示符回归。',
+    src: 'plugins.md（niubash#359）',
   },
   {
     cmd: 'niu plugin sync [--prune | --adopt]',
@@ -331,10 +371,16 @@ const wpm: Row[] = [
     src: 'skills/wpm.md · index-schema.md',
   },
   {
-    cmd: 'wpm install <pkg>',
-    purpose: '安装命令包',
-    note: 'Windows 上 Unix 工具层的第一通道（rg / fd / bat / jq / node …）。',
-    src: 'skills/wpm.md',
+    cmd: 'wpm install <pkg> [--no-path]',
+    purpose: '安装命令包并确保 bin/ 在 PATH 上',
+    note: 'Windows 上 Unix 工具层的第一通道（rg / fd / bat / jq / node …）；自 WinuxCmd 1.2.4 起默认确保 winuxcmd\\bin 在用户 PATH 上（--no-path 退出）。',
+    src: 'skills/wpm.md · WinuxCmd PR #2014',
+  },
+  {
+    cmd: 'wpm expose <pkg>... · wpm unexpose <pkg>...',
+    purpose: '事后暴露 / 收回 bin/ 入口硬链接',
+    note: 'WinuxCmd 1.2.4 新增（#1835）：无需重装即可补建或撤销 winuxcmd\\bin 入口链接（支持 --force / --dry-run / --json）；不删载荷与 usr\\bin。',
+    src: 'WinuxCmd PR #2012',
   },
   {
     cmd: 'wpm update winuxcmd',
@@ -543,7 +589,7 @@ const doctor: Row[] = [
     <h2 id="skill">skill 子命令</h2>
     <p>
       AI agent skill bundle（能力面 + 方言契约）的安装与检查。<code>--target</code>
-      的全部取值：<code>claude</code>（默认）、<code>zcode</code>、<code>cursor</code>、
+      的全部取值：<code>codex</code>、<code>claude</code>（默认）、<code>zcode</code>、<code>cursor</code>、
       <code>all</code> 与任意目录。
     </p>
     <div class="table-scroll">
@@ -570,7 +616,7 @@ const doctor: Row[] = [
   </section>
 
   <section>
-    <h2 id="plugin">plugin 子命令</h2>
+    <h2 id="plugins">plugin 子命令（工作流）</h2>
     <p>
       外部 bash 生态（oh-my-bash、bash-it、任意 git 源）的安装与激活——
       声明式 spec 是唯一事实源。已无信任体系：唯一的完整性检查是安装时

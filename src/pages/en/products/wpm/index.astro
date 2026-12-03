@@ -11,11 +11,15 @@ import CopyButton from '../../../../components/CopyButton.astro';
 import FaqSection from '../../../../components/FaqSection.astro';
 import { PRODUCT_FAQ_IDS, faqByIds, faqJsonLd } from '../../../../data/faq';
 import repoMeta from '../../../../data/repo-meta.json';
+import changelogs from '../../../../data/changelogs.json';
 
 const meta = repoMeta.repos.wpm;
 const stars = typeof meta?.stars === 'number' ? meta.stars : null;
 const winuxLatest =
   typeof repoMeta.repos.winuxcmd?.latest === 'string' ? repoMeta.repos.winuxcmd.latest : '';
+const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';
+const wcRepo = ((changelogs as { repos: { repo: string; versions?: { version: string; date?: string }[] }[] }).repos ?? []).find((r) => r.repo === 'WinuxCmd');
+const wcDate = (ver: string, fallback: string) => wcRepo?.versions?.find((v) => v.version === ver)?.date || fallback;
 
 const quickStart = [
   'wpm index update                 # refresh the official index',
@@ -83,7 +87,7 @@ const productJsonLd = {
       <a href="https://github.com/unixwin/wpm-source" target="_blank" rel="noopener noreferrer">
         github.com/unixwin/wpm-source ↗
       </a>
-      <span class="src">(the official index repo; stars per repo-meta.json, measured 2026-10-19:
+      <span class="src">(the official index repo; stars per repo-meta.json{metaDate ? `, measured ${metaDate}` : ''}:
         {stars !== null ? ` ${stars} stars` : ' —'})</span>
     </p>
   </header>
@@ -233,20 +237,17 @@ const productJsonLd = {
     <h2>Release feed</h2>
     <p class="src-line">
       wpm has no version of its own — <strong>it ships with winuxcmd.exe</strong>, and its entries are
-      recorded in WinuxCmd's changelog. The wpm-related content of the newest three versions
-      (changelogs.json, fetched 2026-10-19; the full feed lives on the <a href="/en/changelog/">changelog</a>):
+      recorded in WinuxCmd's changelog. Key wpm milestones (changelogs.json{metaDate ? `, fetched ${metaDate}` : ''}; the full feed lives on the <a href="/en/changelog/">changelog</a>):
     </p>
     <ul class="changelog-list">
       <li>
-        <strong>Unreleased (the WinuxCmd release line)</strong>
+        <strong>WinuxCmd 1.2.4 ({wcDate('1.2.4', '2026-12-02')})</strong>
         <span>
-          WSL interop paths: <code>/mnt/X/…</code> operands fold in the same shape as <code>/X/…</code>
-          and <code>X:\…</code> (#1172) — every tool crossing the shared argument boundary
-          (ls/du/sed/cp…) benefits at once, including toolchains installed via wpm.
+          Added <code>wpm expose</code> / <code>wpm unexpose</code> (#1835, PR #2012): build or revoke <code>winuxcmd\bin</code> entry hardlinks for already-installed packages without reinstalling (with ownership guard so foreign files are skipped, plus <code>--force</code>/<code>--dry-run</code>/<code>--json</code>); <code>install</code> and <code>expose</code> now ensure <code>winuxcmd\bin</code> is on the user <code>PATH</code> by default (#2013, PR #2014, <code>--no-path</code> opts out).
         </span>
       </li>
       <li>
-        <strong>v1.1.14 (2026-10-17)</strong>
+        <strong>WinuxCmd v1.1.14 (2026-10-17)</strong>
         <span>
           New <code>wpm links verify</code> (per-path report of links not running the current
           winuxcmd.exe) and the <code>winuxcmd-shim.exe</code> forwarder (24.5 ms → 12.1 ms; older
@@ -257,7 +258,7 @@ const productJsonLd = {
         </span>
       </li>
       <li>
-        <strong>v1.1.13 (2026-10-17)</strong>
+        <strong>WinuxCmd v1.1.13 (2026-10-17)</strong>
         <span>
           Files held by running processes upgrade via rename-aside: <code>wpm install --force</code>
           succeeded on a real install with 28 fsmonitor--daemon payload holders, packages intact;

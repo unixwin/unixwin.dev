@@ -40,7 +40,7 @@ const stats = [
 // Linux/macOS 直装包版本跟 repo-meta.json 的 niubash latest 走（与下方 JSON-LD
 // softwareVersion 同源、随 fetch:github 刷新），不再手写钉版——曾钉死 v1.4.3
 // 而实际最新已是 v1.4.4。fallback 仅为 repo-meta 缺值时的保底。
-const niuLatest = repoMeta.repos?.niubash?.latest ?? 'v1.5.1';
+const niuLatest = repoMeta.repos?.niubash?.latest ?? 'v1.5.3';
 const niuVer = niuLatest.replace(/^v/, '');
 const installTabs = [
   { label: 'winget', code: 'winget install --id Unixwin.Niubash --source winget' },

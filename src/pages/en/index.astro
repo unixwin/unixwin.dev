@@ -58,6 +58,16 @@ const installTabs = [
   },
 ];
 
+const windowsPortableDownloads = [
+  { arch: 'x64', ext: 'tar.gz', recommended: true },
+  { arch: 'arm64', ext: 'tar.gz', recommended: true },
+  { arch: 'x64', ext: 'zip', recommended: false },
+  { arch: 'arm64', ext: 'zip', recommended: false },
+].map((item) => ({
+  ...item,
+  url: `https://github.com/unixwin/niubash/releases/latest/download/niubash-win-${item.arch}.${item.ext}`,
+}));
+
 // ---- Per-card install command bar + maturity badge (same as zh home) ----
 interface InstallBar {
   cmd?: string;
@@ -451,6 +461,23 @@ const softwareAppJsonLd = {
     <!-- ============ Install ============ -->
     <Section id="install" title="Quick Install" kicker="quick start · one line">
       <InstallTabs id="install" tabs={installTabs} />
+      <div class="portable-downloads">
+        <div class="portable-head">
+          <strong>Windows portable</strong>
+          <span>.tar.gz preserves NTFS hard links and is a smaller download</span>
+        </div>
+        <div class="portable-grid">
+          {windowsPortableDownloads.map((item) => (
+            <a class="portable-card" href={item.url} target="_blank" rel="noopener noreferrer">
+              <span class="portable-name">Windows {item.arch} <code>.{item.ext}</code></span>
+              {item.recommended ? <Badge tone="accent">Recommended</Badge> : <span class="portable-compat">Compatibility option</span>}
+            </a>
+          ))}
+        </div>
+        <p class="portable-extract">
+          Extract with <code>tar -xf niubash-win-x64.tar.gz</code> (use <code>niubash-win-arm64.tar.gz</code> on ARM64).
+        </p>
+      </div>
       <ul class="install-notes">
         <li>
           <strong>Linux / macOS</strong>: grab the portable bundle from GitHub Releases and unpack
@@ -1430,6 +1457,68 @@ const softwareAppJsonLd = {
   }
 
   /* ---------- Install ---------- */
+  .portable-downloads {
+    margin-top: 1rem;
+    padding: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .portable-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-bottom: 0.7rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .portable-head strong {
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+
+  .portable-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.55rem;
+  }
+
+  .portable-card {
+    display: flex;
+    min-height: 3.1rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.82rem;
+  }
+
+  .portable-card:hover {
+    border-color: var(--accent);
+  }
+
+  .portable-name code {
+    font-size: 0.78rem;
+  }
+
+  .portable-compat {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .portable-extract {
+    margin: 0.7rem 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
   .install-notes {
     list-style: none;
     margin: 1.1rem 0 0;

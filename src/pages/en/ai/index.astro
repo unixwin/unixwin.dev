@@ -18,6 +18,10 @@ import Badge from '../../../components/Badge.astro';
 import CopyButton from '../../../components/CopyButton.astro';
 import FaqSection from '../../../components/FaqSection.astro';
 import { faqByIds, faqJsonLd } from '../../../data/faq';
+import repoMeta from '../../../data/repo-meta.json';
+import facts from '../../../data/facts.json';
+
+const niuLatest = (repoMeta.repos.niubash?.latest ?? 'v1.5.3').replace(/^v/, '');
 
 const pageFaq = faqByIds(['switch-agent', 'no-wsl-msys', 'naming', 'free-platforms', 'perf']);
 
@@ -27,7 +31,7 @@ const installPrompt = [
   'niubash — a bash implementation native to Windows, with no WSL and no MSYS. Work',
   'through the steps below in order, then report back:',
   '',
-  '1. Install the latest niubash (1.5.1) — prefer winget (`winget install --id Unixwin.Niubash --source winget`), or in PowerShell run the one-liner below:',
+  `1. Install the latest niubash (${niuLatest}) — prefer winget (\`winget install --id Unixwin.Niubash --source winget\`), or in PowerShell run the one-liner below:`,
   '   irm https://unixwin.dev/install.ps1 | iex',
   '2. Point your own command shell at niu. Read the "The four mechanisms" section of',
   '   https://unixwin.github.io/niubash/agents.html and work out which detection',
@@ -84,10 +88,11 @@ const agentTemplate = [
 
 // ---- Official skill install commands (English comments) ----
 const skillCommands = [
-  'niu skill install --target claude            # → ~/.claude/skills/niubash/',
+  'niu skill install --target codex             # → ~/.codex/skills/niubash/',
+  'niu skill install --target claude            # → ~/.claude/skills/niubash/ (default)',
   'niu skill install --target zcode             # → ~/.zcode/skills/niubash/',
   'niu skill install --target cursor            # → ~/.cursor/skills/niubash/',
-  'niu skill install --target all               # claude + zcode + cursor in one shot',
+  'niu skill install --target all               # codex + claude + zcode + cursor in one shot',
   'niu skill install --target C:/agents/skills  # custom directory: installs to <dir>/niubash/',
   'niu skill status                             # verify every target (byte-compare + sha256)',
 ].join('\n');
@@ -155,7 +160,7 @@ const skillSummary = [
     lines: [
       'Tells the agent: this session is Niubash — run bash syntax directly; never wrap commands in pwsh / wsl / bash.',
       'Core rule: probe before you use (command -v, niu doctor, wpm installed); install missing Unix commands with wpm install.',
-      'Surface area: 77 shell builtins (the full GNU bash 5.3 table), 180 winuxcmd applets, launcher verbs and the plugin system.',
+      'Surface area: 77 shell builtins (the full GNU bash 5.3 table), 178 winuxcmd applets, launcher verbs and the plugin system.',
       "Ships a niu vs cmd vs powershell vs WSL decision table, plus contract points like MSYS path and byte-verbatim argv.",
     ],
   },
@@ -172,7 +177,7 @@ const skillSummary = [
     title: 'Where it installs',
     lines: [
       'niu skill install --target claude → ~/.claude/skills/niubash/ (the default target; omitting the flag does the same).',
-      'zcode / cursor each land under ~/.zcode/skills and ~/.cursor/skills, inside niubash/.',
+      'codex / zcode / cursor each land under ~/.codex/skills, ~/.zcode/skills and ~/.cursor/skills, inside niubash/.',
       '--target <dir> is the generic escape hatch: installs to <dir>/niubash/, so any host with a skills-directory layout can consume it.',
       "niu skill status verifies each target's version; niu doctor reports an advisory 'agent skill' line.",
     ],
@@ -285,7 +290,7 @@ const skillSummary = [
         Once the shell is in, drop the official skill into your agent's skills directory — it
         tells the agent that <em>the session already is Niubash</em>, how paths are written, and
         which pitfalls to avoid. The flags come from the niubash doc advanced-usage.md, "AI Agent
-        Skill Bundle": named targets <code>claude</code> / <code>zcode</code> / <code>cursor</code>,
+        Skill Bundle": named targets <code>codex</code> / <code>claude</code> / <code>zcode</code> / <code>cursor</code>,
         the aggregate <code>all</code>, and any arbitrary directory.
       </p>
       <div class="codebox">
@@ -400,7 +405,7 @@ const skillSummary = [
         <strong>Highlights at a glance:</strong> zero fork (<code>( )</code> and <code>$( )</code>
         spawn no processes) · four path dialects (<code>C:\</code>, <code>/d/</code>,
         <code>/mnt/d</code>, <code>/cygdrive/d</code> — all fold correctly) · 83/83 GNU bash
-        suites passing · git startup ~14 ms (niu-git, Windows, same machine) · a 3.79 MB single binary — the numbers live in
+        suites passing · git startup ~14 ms (niu-git, Windows, same machine) · full installed family {facts.familySize} (WinuxCmd single binary is 3.79 MB) — the numbers live in
         <a href="/en/benchmarks/">/benchmarks/</a> and <a href="/en/docs/">/docs/</a>.
       </p>
     </Section>

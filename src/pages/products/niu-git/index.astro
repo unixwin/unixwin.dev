@@ -76,8 +76,8 @@ const features: Feature[] = [
     body: 'wpm flat 布局实测（Windows 同机）git --version 13.7 ms 均值 / 11.5 ms 最小值，git status 22.6 ms 均值——对照 Git Bash 侧 45–103 ms。v2.55.0.5 起根入口 launcher 退役：patch #3 让裸 git.exe 自己找到 payload，无包装 hop、无 winuxcmd 分发跳转。',
   },
   {
-    title: 'schannel TLS 与凭据不越权',
-    body: 'TLS 走 Windows 证书库；你自配的任何凭据 helper（host 级 credential.<url>.helper、Git Credential Manager、gh auth git-credential）照常生效。系统 gitconfig 刻意不设默认 helper（git 按 system→global→local 顺序咨询，系统默认会跑在你自选的 helper 之前）；自带 172 KB 的 wincred 小助手读 Windows 凭据管理器里现成的条目。',
+    title: 'schannel TLS 与凭据分工（独立 vs niubash 内）',
+    body: 'TLS 走 Windows 证书库。独立调用 niu-git（PowerShell / IDE 等）时，系统 gitconfig 刻意不设默认 helper（避免抢在用户配置之前），你自配的 ~/.gitconfig helper（manager / gh auth git-credential）照常生效，亦可用自带 172 KB wincred（git config --global credential.helper wincred）。在 niubash 会话内（#1069/#1112）：当有效 PATH 上的首枚 git 为随包 niu-git 且未设全局 helper 时，niu 自动通过 GIT_CONFIG_COUNT 播种——优先探测宿主 GCM（含 Git for Windows mingw64/ucrt64 前缀），回落随包 wincred。',
   },
   {
     title: '与 niubash sh 的分工',
@@ -88,8 +88,8 @@ const features: Feature[] = [
     body: '对 CMake 构建跑上游 t/ 套件（t0*、t1[0-4]* 子集）：curated subset 2861 ok / 14 例 # TODO known breakage / 0 硬失败；t0001-init 102/103（唯一失败是 includeIf.onbranch 重初始化边缘例）。',
   },
   {
-    title: '随 niubash 一起到货',
-    body: 'niubash 1.5.0 的 Windows 发行包经 wpm 预装 niu-git v2.56.0.3（同批 gawk 5.4.1、ripgrep 15.2.0、fd 10.4.2；ARM64 安装同样预装 niu-git / ripgrep / fd，仅 gawk 限 x64）——装完 niubash，PATH 上的 git 就是原生 git。',
+    title: '随 niubash 一起到货（x64 + ARM64）',
+    body: '自 niubash 1.5.0 起 Windows 发行包经 wpm 预装 niu-git v2.56.0.3（官方同时发布 x64 与 arm64 双架构 zip，niubash preinstall.json 在 x64 与 ARM64 两条构建腿均预装 niu-git / ripgrep / fd，仅 gawk 限 x64）——装完 niubash，PATH 上的 git 就是原生 git。',
   },
 ];
 
@@ -185,8 +185,8 @@ const productJsonLd = {
     </p>
     <div class="badges">
       <span class="p-badge">C（MSVC）</span>
-      <span class="p-badge">Windows</span>
-      <span class="p-badge">stable</span>
+      <span class="p-badge">Windows x64 · ARM64</span>
+      <span class="p-badge">stable {latestV}</span>
     </div>
     <p class="meta-line">
       <a href="https://github.com/unixwin/niu-git" target="_blank" rel="noopener noreferrer">github.com/unixwin/niu-git ↗</a>

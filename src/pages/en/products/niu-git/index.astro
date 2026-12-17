@@ -118,8 +118,8 @@ const productJsonLd = {
     </p>
     <div class="badges">
       <span class="p-badge">C (MSVC)</span>
-      <span class="p-badge">Windows</span>
-      <span class="p-badge">stable</span>
+      <span class="p-badge">Windows x64 · ARM64</span>
+      <span class="p-badge">stable {latestV}</span>
     </div>
     <p class="meta-line">
       <a href="https://github.com/unixwin/niu-git" target="_blank" rel="noopener noreferrer">github.com/unixwin/niu-git ↗</a>
@@ -153,9 +153,7 @@ const productJsonLd = {
   <section>
     <h2 id="features">Core features</h2>
     <p>
-      Real git C sources, natively built with MSVC; ~14 ms git startup (Windows, same machine); schannel TLS with credential
-      helpers untouched; a clean division of labor with niubash's sh; an upstream test baseline on
-      record; and it arrives together with niubash. Full six-point list (Chinese):
+      Real git C sources, natively built with MSVC; ~14 ms git startup (Windows, same machine); schannel TLS with clean credential handling (standalone sets no system helper so user config wins; inside <code>niubash</code>, #1069/#1112 auto-seeds host GCM or bundled <code>wincred</code> via <code>GIT_CONFIG_COUNT</code>); a clean division of labor with niubash's sh; an upstream test baseline on record; and it ships preinstalled with niubash on both x64 and ARM64 (v2.56.0.3 provides both x64 and arm64 zips). Full six-point list (Chinese):
     </p>
     <details class="zh-fold">
       <summary>中文原文 · Chinese original（六条特性全文）</summary>
@@ -163,10 +161,10 @@ const productJsonLd = {
         <ul>
           <li><strong>真 git C 源码，MSVC 原生构建</strong>——上游 git-for-windows 的 C 源码 + 仓内三枚补丁（#1 schannel 容忍 stale http.sslBackend；#2 POSIX 形路径参数 + 消息守卫；#3 system prefix 自定位），源码永不入仓，CI 拉上游 tarball 打补丁。</li>
           <li><strong>~14 ms 启动</strong>——wpm flat 布局实测（Windows 同机）git --version 13.7 ms 均值；v2.55.0.5 起根入口 launcher 退役，无包装 hop。</li>
-          <li><strong>schannel TLS 与凭据不越权</strong>——TLS 走 Windows 证书库；自配的任何凭据 helper 照常生效；系统 gitconfig 刻意不设默认 helper；自带 172 KB 的 wincred 小助手。</li>
+          <li><strong>schannel TLS 与凭据分工（独立 vs niubash 内）</strong>——TLS 走 Windows 证书库；独立调用时系统 gitconfig 刻意不设默认 helper（可自配 wincred / manager）；在 niubash 内（#1069/#1112）当有效 PATH 首枚 git 为随包 niu-git 且未设全局 helper 时，niu 通过 GIT_CONFIG_COUNT 自动探测宿主 GCM（含 ucrt64）或回落 wincred。</li>
           <li><strong>与 niubash sh 的分工</strong>——hooks、git bisect、git mergetool、git filter-branch、git submodule、git request-pull 跑在 niubash 提供的 sh 上。</li>
           <li><strong>上游测试基线在案</strong>——curated subset 2861 ok / 14 例 # TODO known breakage / 0 硬失败；t0001-init 102/103。</li>
-          <li><strong>随 niubash 一起到货</strong>——niubash 1.5.0 的 Windows 发行包经 wpm 预装 niu-git v2.56.0.3（ARM64 同样预装）。</li>
+          <li><strong>随 niubash 一起到货（x64 + ARM64）</strong>——niubash 1.5.0+ 的 Windows 发行包经 wpm 预装 niu-git v2.56.0.3（官方双架构 zip，ARM64 同样预装）。</li>
         </ul>
       </div>
     </details>
@@ -273,8 +271,7 @@ const productJsonLd = {
       </table>
     </div>
     <p class="src-line">
-      niu-git is outside changelogs.json's fetch scope (no releases page, no CHANGELOG — the tag is
-      the version, per the FACTS.json products ruling); the table above summarizes the in-repo README,
+      niu-git is outside changelogs.json's CHANGELOG scope (no CHANGELOG file — versions follow GitHub Releases and tags); the table above summarizes the in-repo README,
       wpm/niugit.json and portal repo-meta tag measurements. Other repos' full feed:
       <a href="/en/changelog/">changelog</a>.
     </p>

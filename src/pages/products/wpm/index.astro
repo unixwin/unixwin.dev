@@ -137,7 +137,8 @@ interface ChangelogRepo {
   versions?: ChangelogVersion[];
 }
 const wcRepo = ((changelogs as { repos: ChangelogRepo[] }).repos ?? []).find((r) => r.repo === 'WinuxCmd');
-const wcVersions = (wcRepo?.versions ?? []).slice(0, 3);
+const wcDate = (ver: string, fallback: string) => wcRepo?.versions?.find((v) => v.version === ver)?.date || fallback;
+const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';
 
 const productFaq = faqByIds(PRODUCT_FAQ_IDS['wpm']);
 
@@ -178,7 +179,7 @@ const productJsonLd = {
       <a href="https://github.com/unixwin/wpm-source" target="_blank" rel="noopener noreferrer">
         github.com/unixwin/wpm-source ↗
       </a>
-      <span class="src">（官方索引仓；star 数 repo-meta.json 实测 2026-10-19：
+      <span class="src">（官方索引仓；star 数 repo-meta.json{metaDate ? ` 实测 ${metaDate}` : ''}：
         {stars !== null ? `${stars} stars` : '—'}）</span>
     </p>
   </header>
@@ -351,20 +352,18 @@ const productJsonLd = {
     <h2>更新动态</h2>
     <p class="src-line">
       wpm 无独立版本号——<strong>随 winuxcmd.exe 发布</strong>，条目记在 WinuxCmd 的
-      changelog 里。以下为最新 3 版中的 wpm 相关内容（changelogs.json，抓取 2026-10-19；
+      changelog 里。以下为 wpm 相关里程碑（changelogs.json{metaDate ? `，抓取 ${metaDate}` : ''}；
       完整流水见 <a href="/changelog/">更新日志</a>）：
     </p>
     <ul class="changelog-list">
       <li>
-        <strong>{wcVersions[0]?.version ?? 'Unreleased'}（WinuxCmd 发布线）</strong>
+        <strong>WinuxCmd 1.2.4（{wcDate('1.2.4', '2026-12-02')}）</strong>
         <span>
-          WSL interop 路径：<code>/mnt/X/…</code> 操作数与 <code>/X/…</code>、<code>X:\…</code>
-          同形折叠（#1172）——所有走共享参数边界的工具（ls/du/sed/cp…）一次全收，wpm 装的
-          工具链同样受益。
+          新增 <code>wpm expose</code> / <code>wpm unexpose</code>（#1835，PR #2012）：无需重装即可对已安装包在 <code>winuxcmd\bin</code> 补建或收回入口硬链接（带所有权保护，不误删外部同名文件，支持 <code>--force</code>/<code>--dry-run</code>/<code>--json</code>）；<code>install</code> 与 <code>expose</code> 默认确保 <code>winuxcmd\bin</code> 在用户 <code>PATH</code> 上（#2013，PR #2014，<code>--no-path</code> 可关闭）。
         </span>
       </li>
       <li>
-        <strong>{wcVersions[1]?.version ?? 'v1.1.14'}（{wcVersions[1]?.date ?? '2026-10-17'}）</strong>
+        <strong>WinuxCmd v1.1.14（2026-10-17）</strong>
         <span>
           新增 <code>wpm links verify</code>（逐路径报告不运行当前 winuxcmd.exe 的链接）与
           <code>winuxcmd-shim.exe</code> 转发器（24.5 ms → 12.1 ms，旧安装经
@@ -374,7 +373,7 @@ const productJsonLd = {
         </span>
       </li>
       <li>
-        <strong>{wcVersions[2]?.version ?? 'v1.1.13'}（{wcVersions[2]?.date ?? '2026-10-17'}）</strong>
+        <strong>WinuxCmd v1.1.13（2026-10-17）</strong>
         <span>
           被运行中进程占用的文件以 rename-aside 升级：<code>wpm install --force</code> 在
           28 个 fsmonitor--daemon 持有载荷的真实安装上成功且包完整；升级要么完成、要么原样不动

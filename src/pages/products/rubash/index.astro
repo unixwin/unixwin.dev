@@ -11,6 +11,7 @@ import CopyButton from '../../../components/CopyButton.astro';
 import FaqSection from '../../../components/FaqSection.astro';
 import { PRODUCT_FAQ_IDS, faqByIds, faqJsonLd } from '../../../data/faq';
 import repoMeta from '../../../data/repo-meta.json';
+import changelogs from '../../../data/changelogs.json';
 
 interface Row {
   a: string;
@@ -32,9 +33,12 @@ interface News {
 
 const cargoAdd = 'cargo add rubash';
 const rbMeta = (repoMeta.repos as any)?.rubash;
-const latestV = rbMeta?.latest ?? 'v1.5.1';
-const starsN = rbMeta?.stars ?? 17;
+const latestV = rbMeta?.latest ?? 'v1.5.3';
+const latestNum = latestV.replace(/^v/, '');
+const starsN = rbMeta?.stars ?? 31;
 const metaDate = repoMeta.fetchedAt ? repoMeta.fetchedAt.slice(0, 10) : '';
+const rbRepo = ((changelogs as { repos: { repo: string; versions?: { version: string; date?: string }[] }[] }).repos ?? []).find((r) => r.repo === 'rubash');
+const rbDate = (ver: string, fallback: string) => rbRepo?.versions?.find((v) => v.version === ver)?.date || fallback;
 const buildFromSource = 'git clone https://github.com/unixwin/rubash.git && cd rubash && cargo build';
 const runScript = 'target/debug/rubash path/to/script.sh';
 
@@ -119,8 +123,26 @@ const bench: Row[] = [
 
 const news: News[] = [
   {
+    version: '1.5.3',
+    date: rbDate('1.5.3', '2026-12-02'),
+    summary:
+      '40 单 GNU Bash 5.3.20 差分修复波（fd/重定向 10、procsub 4 等，79 张 PR）：退出路径 detached procsub 收尾（#4296/#4298，niubash#1132 接线）；重定向行走算术错误与动态 fd 变量绑定修复（#4300–#4317）；wait 信号死亡收割对齐（#4288）；API 台账补齐 HistoryProvider 拼写（#4318，niubash#1130/#1134 Session 迁移）。',
+  },
+  {
+    version: '1.5.2',
+    date: rbDate('1.5.2', '2026-11-24'),
+    summary:
+      '40 单 GNU Bash 5.3.20 差分修复波（91 张 PR）：ConsoleLineDiscipline 状态机推广至进程内模拟 cat（#4149）；进程内 eval 输入侧重定向接入普通计划（#4158）；/dev/tty /dev/stdin 误建普通文件根修（#4151）；DISCARD 重定向算术 latch 结算（#4159）。',
+  },
+  {
+    version: '1.5.1',
+    date: rbDate('1.5.1', '2026-11-22'),
+    summary:
+      '深审修复波与 703 单 GNU Bash 5.3.20 差分修复波（fd/重定向 80、解析与诊断 68、执行与子进程 59 等）；API 台账与主机/引擎边界协同收口。',
+  },
+  {
     version: '1.5.0',
-    date: '2026-11-03',
+    date: rbDate('1.5.0', '2026-11-03'),
     summary:
       '公开 Session 嵌入契约（rubash::api）落地；函数级 profiler（#815）；fd 机制族审计收口；标量赋值快路径切片（#609）；set -E ERR-trap 嵌套语义与活动控制台 read 三面对齐（#720/#806）；多项热路径去分配优化。',
   },
@@ -154,7 +176,7 @@ const productJsonLd = {
 
 <DocsLayout
   title="rubash — 可嵌入的 GNU Bash 5.3 兼容引擎"
-  description="rubash 产品文档：从零用 Rust 写的可嵌入 bash 引擎。crates.io 1.5.1（cargo add rubash）、零 fork 三层执行、62 内建全覆盖、83/83 GNU 上游语料台账、vendored GNU 源码方法论与已落地的公开 Session 嵌入契约。"
+  description={`rubash 产品文档：从零用 Rust 写的可嵌入 bash 引擎。crates.io ${latestNum}（cargo add rubash）、零 fork 三层执行、62 内建全覆盖、83/83 GNU 上游语料台账、vendored GNU 源码方法论与公开 Session 嵌入契约。`}
   path="/products/rubash/"
   jsonLdExtra={[productJsonLd, faqJsonLd(productFaq, 'zh')]}
   ogImage="/og/rubash.png"
@@ -169,8 +191,8 @@ const productJsonLd = {
     <div class="badges">
       <span class="p-badge">Rust</span>
       <span class="p-badge">Windows · Linux · macOS</span>
-      <span class="p-badge">公开 Session 契约 · 1.5.0</span>
-      <span class="p-badge">crates.io 1.5.1</span>
+      <span class="p-badge">公开 Session 契约 · 1.5.0+</span>
+      <span class="p-badge">crates.io {latestNum}</span>
     </div>
     <p class="meta-line">
       <a href="https://github.com/unixwin/rubash" target="_blank" rel="noopener noreferrer">github.com/unixwin/rubash ↗</a>
@@ -215,7 +237,7 @@ const productJsonLd = {
 
   <section>
     <h2 id="install">安装与快速上手</h2>
-    <p>作为依赖嵌入（引擎即库；rubash 本体已发 1.5.1，niubash / niubash-runtime 两 crate 的 1.5.0 同日随 niubash 发布推进）：</p>
+    <p>作为依赖嵌入（引擎即库；crates.io 最新正式版为 {latestNum}，niubash / niubash-runtime 两 crate 随 niubash 发布线推进）：</p>
     <div class="cmd">
       <pre><code>{cargoAdd}</code></pre>
       <CopyButton copy={cargoAdd} />
@@ -238,16 +260,12 @@ const productJsonLd = {
 
   <section>
     <h2 id="deep">深入：嵌入、执行模型与兼容台账</h2>
-    <h3>嵌入方式：公开 Session 契约（1.5.0 已落地）</h3>
+    <h3>嵌入方式：公开 Session 契约（1.5.0 落地，1.5.x 持续迁移）</h3>
     <p>
-      今天，<code>cargo add rubash</code> 拿到的 1.5.0 已经把引擎当依赖用——niubash 就是第一个完整消费者，
+      今天，<code>cargo add rubash</code> 拿到的 {latestNum} 已经把引擎当依赖用——niubash 就是第一个完整消费者，
       driver 级 API（run_stdin_script 等）已在生产。1.5.0 把嵌入面正式化（设计稿 PR rubash#814）：
-      公开 Session 契约落在 <code>rubash::api</code>——Session、<code>complete_detailed</code> 等公开面，
-      候选标记由引擎产出、宿主只消费。仍在后续演进、不属于 1.5.0 的部分：四层 workspace 拆分
-      （<code>rubash-core</code> / <code>rubash-driver</code> / <code>rubash-interactive</code> / facade）
-      与 846 处 env-IPC 形态的引擎/宿主边界逐族替换为 typed bridges；niubash 宿主侧接线正按
-      niubash#863 在 1.5.1 周期迁往新 API。验收标准一句话：外部编辑器（oh-my-pi、Zed）能嵌入引擎而
-      不需要知道 Windows 的存在。
+      公开 Session 契约落在 <code>rubash::api</code>——<code>Session</code>、<code>HistoryProvider</code>、<code>complete_detailed</code> 等公开面，
+      候选标记由引擎产出、宿主只消费。后续在 1.5.1–1.5.3 周期中，niubash 宿主侧已将 alias、交互批处理、变量绑定、REPL hangup 探针与 HistoryProvider 陆续迁入 <code>rubash::api::Session</code>（niubash#1130/#1134、rubash#4318），并接入 <code>enable_detached_procsub_finish()</code> 游离收尾（rubash#4298、niubash#1132）；workspace 四层拆分与剩余 env-IPC 边界持续收口中。验收标准一句话：外部编辑器（oh-my-pi、Zed）能嵌入引擎而不需要知道 Windows 的存在。
     </p>
     <h3>三层执行模型</h3>
     <p>
@@ -330,7 +348,7 @@ const productJsonLd = {
     <ul>
       <li><a href="https://github.com/unixwin/rubash" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a> · <a href="https://github.com/unixwin/rubash/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a></li>
       <li><a href="https://crates.io/crates/rubash" target="_blank" rel="noopener noreferrer">crates.io/crates/rubash ↗</a></li>
-      <li><a href="https://github.com/unixwin/rubash/blob/main/docs/design/1.5.0-workspace-and-engine-api.md" target="_blank" rel="noopener noreferrer">1.5.0 workspace 与嵌入 API 设计稿 ↗</a> · <a href="https://github.com/unixwin/rubash/blob/main/docs/builtins.md" target="_blank" rel="noopener noreferrer">内建清单（单一事实来源）↗</a> · <a href="https://github.com/unixwin/rubash/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE ↗</a></li>
+      <li><a href="https://github.com/unixwin/rubash/blob/master/docs/design/1.5.0-workspace-and-engine-api.md" target="_blank" rel="noopener noreferrer">1.5.0 workspace 与嵌入 API 设计稿 ↗</a> · <a href="https://github.com/unixwin/rubash/blob/master/docs/builtins.md" target="_blank" rel="noopener noreferrer">内建清单（单一事实来源）↗</a> · <a href="https://github.com/unixwin/rubash/blob/master/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">PROVENANCE ↗</a></li>
     </ul>
   </section>
   <FaqSection items={productFaq} lang="zh" />

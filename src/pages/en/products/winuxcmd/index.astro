@@ -11,10 +11,13 @@ import CopyButton from '../../../../components/CopyButton.astro';
 import FaqSection from '../../../../components/FaqSection.astro';
 import { PRODUCT_FAQ_IDS, faqByIds, faqJsonLd } from '../../../../data/faq';
 import repoMeta from '../../../../data/repo-meta.json';
+import changelogs from '../../../../data/changelogs.json';
 
 const meta = repoMeta.repos.winuxcmd;
 const stars = typeof meta?.stars === 'number' ? meta.stars : null;
-const latest = typeof meta?.latest === 'string' ? meta.latest : '';
+const latest = typeof meta?.latest === 'string' ? meta.latest : 'v1.2.4';
+const wcRepo = ((changelogs as { repos: { repo: string; versions?: { version: string; date?: string }[] }[] }).repos ?? []).find((r) => r.repo === 'WinuxCmd');
+const wcDate = (ver: string, fallback: string) => wcRepo?.versions?.find((v) => v.version === ver)?.date || fallback;
 
 const updateSelf = 'wpm update winuxcmd';
 const firstRun = [
@@ -79,7 +82,7 @@ const productJsonLd = {
     <div class="badge-row">
       <Badge text="C++23" tone="accent" />
       <Badge text="Windows x64 · ARM64" tone="info" />
-      <Badge text={latest || 'v1.2.2'} tone="warn" />
+      <Badge text={latest || 'v1.2.4'} tone="warn" />
       <Badge text="MIT" tone="muted" />
     </div>
     <p class="repo-line">
@@ -236,26 +239,23 @@ const productJsonLd = {
     </p>
     <ul class="changelog-list">
       <li>
-        <strong>1.2.2 (2026-11-22)</strong>
+        <strong>1.2.4 ({wcDate('1.2.4', '2026-12-02')})</strong>
+        <span>
+          Added <code>wpm expose</code> / <code>wpm unexpose</code> (#1835, post-hoc bin/ entry link management) and ensured <code>install</code>/<code>expose</code> keep <code>winuxcmd\bin</code> on the user PATH (#2013, opt out with <code>--no-path</code>); ported <code>cat</code> and <code>uniq</code> to the rust2 library (#1488); fixed <code>mkdir -p</code> drive-absolute paths (#1870), <code>..</code> and literal-colon operands (#1872/#1874), <code>cp -n</code> GNU diagnostics (#1879), <code>ls</code> Unicode output &amp; <code>$'...'</code> merging (#1883/#1890), <code>realpath -m</code> (#1908), multi-range regex brackets (#1911), and <code>od -w</code> fallback (#1943).
+        </span>
+      </li>
+      <li>
+        <strong>1.2.3 ({wcDate('1.2.3', '2026-11-24')})</strong>
+        <span>
+          Fixed <code>env -i</code> failing to launch with an empty environment block (#1837, env suite 54/54 passing), <code>diff -r</code> spurious command echo (#1861), <code>ls</code> failing at a drive root (#1862), and <code>seq</code> infinite loop on huge equal arguments (#1860); updated CMake 4.5 build wiring (#1865).
+        </span>
+      </li>
+      <li>
+        <strong>1.2.2 ({wcDate('1.2.2', '2026-11-22')})</strong>
         <span>
           28 changes and fixes, headlined by the locale value-model rework (#1549: locale and
           date formats now project POSIX semantics from the Win32 NLS database); the 127 issues
           closed in the window are listed in full, grouped by command, in the changelog.
-        </span>
-      </li>
-      <li>
-        <strong>1.2.1 (2026-11-02)</strong>
-        <span>
-          29 fixes, headlined by the root fix for the sed nested-quantifier hang (#1495,
-          exponential blow-up in portable_regex repeated collection); full entries in the changelog.
-        </span>
-      </li>
-      <li>
-        <strong>1.2.0 (2026-11-01)</strong>
-        <span>
-          Edition split (#1438): the default edition no longer creates entry links for
-          <code>[</code> / env / false / kill / test / time / true (semantics belong to the host's
-          builtins); the release payload drops the PCRE2 SDK tree (~7.8 MB); 11 changes + 5 removals.
         </span>
       </li>
     </ul>

@@ -6,6 +6,10 @@
  * 口径纪律：每个答案里的数字与 facts.json / benchmarks.json 同源，不得写无出处数字。
  */
 
+import repoMeta from './repo-meta.json';
+
+const rubashLatest = (repoMeta.repos.rubash?.latest ?? 'v1.5.3').replace(/^v/, '');
+
 export interface FaqItem {
   id: string;
   q: string;
@@ -69,16 +73,16 @@ export const faqItems: FaqItem[] = [
   {
     id: 'what-is-rubash',
     q: 'rubash 和 niubash 是什么关系？',
-    a: 'rubash 是 niubash 的语言引擎——bash 语法由它执行；同时它可独立使用：已上架 crates.io（1.5.1，cargo add rubash），是一个可嵌入的 GNU Bash 5.3 兼容引擎。',
+    a: `rubash 是 niubash 的语言引擎——bash 语法由它执行；同时它可独立使用：已上架 crates.io（${rubashLatest}，cargo add rubash），是一个可嵌入的 GNU Bash 5.3 兼容引擎。`,
     qEn: 'What is the relation between rubash and niubash?',
-    aEn: 'rubash is the language engine of niubash — it is what executes the bash syntax. It also stands alone: published on crates.io (1.5.1, cargo add rubash) as an embeddable GNU Bash 5.3-compatible engine.',
+    aEn: `rubash is the language engine of niubash — it is what executes the bash syntax. It also stands alone: published on crates.io (${rubashLatest}, cargo add rubash) as an embeddable GNU Bash 5.3-compatible engine.`,
   },
   {
     id: 'embed-api',
     q: '怎么把 rubash 嵌入到自己的程序里？',
-    a: 'cargo add rubash（1.5.1）即作依赖使用。公开 Session 契约（rubash::api——Session、补全与能力 trait）已随 rubash 1.5.0 落地，宿主经公开面消费引擎；四层 workspace 拆分与 846 处 env-IPC 迁 typed bridges 是后续演进（设计稿 PR rubash#814），niubash 宿主侧接线正按 niubash#863 在 1.5.1 周期迁往新 API。',
+    a: `cargo add rubash（${rubashLatest}）即作依赖使用。公开 Session 契约（rubash::api——Session、补全与能力 trait）已随 rubash 1.5.0 落地，宿主经公开面消费引擎；四层 workspace 拆分与 846 处 env-IPC 迁 typed bridges 是后续演进（设计稿 PR rubash#814），niubash 宿主侧接线已在 1.5.1–1.5.3 周期陆续迁入 rubash::api::Session（niubash#1130/#1134）。`,
     qEn: 'How do I embed rubash in my own program?',
-    aEn: 'cargo add rubash (1.5.1) and use it as a library. The public Session contract (rubash::api — Session, completion and capability traits) shipped in rubash 1.5.0, so hosts consume the engine through the public surface; the four-tier workspace split and the move of 846 env-IPC sites to typed bridges remain follow-up work (design doc: rubash PR #814), and niubash is migrating its host wiring to the new API in the 1.5.1 cycle (niubash#863).',
+    aEn: `cargo add rubash (${rubashLatest}) and use it as a library. The public Session contract (rubash::api — Session, completion and capability traits) shipped in rubash 1.5.0, so hosts consume the engine through the public surface; the four-tier workspace split and the move of 846 env-IPC sites to typed bridges remain follow-up work (design doc: rubash PR #814), and niubash moved its host wiring onto rubash::api::Session across the 1.5.1–1.5.3 cycle (niubash#1130/#1134).`,
   },
   {
     id: 'builtins-62',

@@ -1,0 +1,68 @@
+﻿URL,请求方式,最终 HTTP,读取字节,重定向次数,范围
+https://api.github.com/repos/unixwin/niubash/releases/latest,GET,200,78119,0,发布 API
+https://github.com/unixwin,GET,200,269481,0,草稿静态外链
+https://github.com/unixwin/WinuxCmd,GET,200,394855,0,草稿静态外链
+https://github.com/unixwin/WinuxCmd/releases,GET,200,730229,0,草稿静态外链
+https://github.com/unixwin/WinuxCmd/releases/latest,GET,200,195047,1,草稿静态外链
+https://github.com/unixwin/niu-git,GET,200,265479,0,草稿静态外链
+https://github.com/unixwin/niu-git/issues/12,GET,200,208422,1,草稿静态外链
+https://github.com/unixwin/niu-git/releases,GET,200,314350,0,草稿静态外链
+https://github.com/unixwin/niu-git/releases/latest,GET,200,152392,1,草稿静态外链
+https://github.com/unixwin/niubash,GET,200,415754,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/advanced-usage.md,GET,200,405523,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/agents.md,GET,200,435021,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/architecture.md,GET,200,290269,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/builtins.md,GET,200,218810,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/configuration.md,GET,200,237852,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/installer.md,GET,200,308800,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/performance.md,GET,200,240439,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/platform-support.md,GET,200,380150,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/plugins.md,GET,200,251034,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/rubash-bash-compat-matrix.md,GET,200,233503,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/using-git.md,GET,200,229251,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/why-niubash.md,GET,200,246626,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/main/docs/src/windows-path-contract.md,GET,200,284354,0,草稿静态外链
+https://github.com/unixwin/niubash/blob/master/docs/src/installer.md,GET,200,308800,1,线上旧链接
+https://github.com/unixwin/niubash/blob/master/docs/src/platform-support.md,GET,200,380149,1,线上旧链接
+https://github.com/unixwin/niubash/blob/master/docs/src/using-git.md,GET,200,229254,1,线上旧链接
+https://github.com/unixwin/niubash/blob/master/docs/src/why-niubash.md,GET,200,246585,1,线上旧链接
+https://github.com/unixwin/niubash/blob/master/docs/src/windows-path-contract.md,GET,200,284353,1,线上旧链接
+https://github.com/unixwin/niubash/issues/351,GET,200,339439,0,草稿静态外链
+https://github.com/unixwin/niubash/issues/567,GET,200,571864,0,草稿静态外链
+https://github.com/unixwin/niubash/releases,GET,200,674732,0,草稿静态外链
+https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-android-aarch64.zip,GET bytes=0-63,206,64,1,动态匹配，实测地址
+https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-android-armv7.zip,GET bytes=0-63,206,64,1,动态匹配，实测地址
+https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-linux-aarch64.tar.gz,GET,200,7396984,1,动态匹配，实测地址，SHA256SUMS 一致
+https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-linux-x86_64.tar.gz,GET,200,7974198,1,动态匹配，实测地址，SHA256SUMS 一致
+https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-macos-aarch64.tar.gz,GET,200,6737633,1,动态匹配，实测地址，SHA256SUMS 一致
+https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-macos-x86_64.tar.gz,GET,200,7423421,1,动态匹配，实测地址，SHA256SUMS 一致
+https://github.com/unixwin/niubash/releases/latest,GET,200,238648,1,草稿静态外链
+https://github.com/unixwin/niubash/releases/latest/download/SHA256SUMS,GET,200,2268,2,草稿静态外链
+https://github.com/unixwin/niubash/releases/latest/download/niubash-win-arm64-setup.exe,GET bytes=0-63,206,64,2,草稿静态外链
+https://github.com/unixwin/niubash/releases/latest/download/niubash-win-arm64.7z,GET bytes=0-63,206,64,2,草稿静态外链
+https://github.com/unixwin/niubash/releases/latest/download/niubash-win-arm64.tar.gz,GET bytes=0-63,206,64,2,草稿静态外链
+https://github.com/unixwin/niubash/releases/latest/download/niubash-win-arm64.zip,GET bytes=0-63,206,64,2,草稿静态外链
+https://github.com/unixwin/niubash/releases/latest/download/niubash-win-x64-setup.exe,GET bytes=0-63,206,64,2,草稿静态外链
+https://github.com/unixwin/niubash/releases/latest/download/niubash-win-x64.7z,GET bytes=0-63,206,64,2,草稿静态外链
+https://github.com/unixwin/niubash/releases/latest/download/niubash-win-x64.tar.gz,GET bytes=0-63,206,64,2,草稿静态外链
+https://github.com/unixwin/niubash/releases/latest/download/niubash-win-x64.zip,GET bytes=0-63,206,64,2,草稿静态外链
+https://github.com/unixwin/oh-my-niu,GET,200,331562,0,草稿静态外链
+https://github.com/unixwin/oh-my-niu/releases,GET,200,232267,0,草稿静态外链
+https://github.com/unixwin/oh-my-niu/releases/latest,GET,200,158004,1,草稿静态外链
+https://github.com/unixwin/rubash,GET,200,517517,0,草稿静态外链
+https://github.com/unixwin/rubash/blob/main/docs/performance.md,GET,200,269169,0,草稿静态外链
+https://github.com/unixwin/rubash/pull/884,GET,200,338387,0,草稿静态外链
+https://github.com/unixwin/rubash/pull/913,GET,200,245204,0,草稿静态外链
+https://github.com/unixwin/rubash/releases,GET,200,845300,0,草稿静态外链
+https://github.com/unixwin/rubash/releases/latest,GET,200,274995,1,草稿静态外链
+https://github.com/unixwin/ruline,GET,200,259614,0,草稿静态外链
+https://github.com/unixwin/shellbench,GET,200,229462,0,草稿静态外链
+https://github.com/unixwin/unixwin.dev/tree/main/data/bench,GET,200,202323,0,草稿静态外链
+https://github.com/unixwin/wpm-source,GET,200,261396,0,草稿静态外链
+https://unixwin.dev/install.ps1,GET,200,5361,0,草稿静态外链
+https://unixwin.github.io/apt/,GET,200,3167,0,草稿静态外链
+https://unixwin.github.io/apt/KEY.gpg,GET,200,1355,0,APT
+https://unixwin.github.io/apt/dists/stable/InRelease,GET,200,2351,0,APT
+https://unixwin.github.io/apt/dists/stable/main/binary-amd64/Packages,GET,200,854,0,APT
+https://unixwin.github.io/apt/dists/stable/main/binary-arm64/Packages,GET,200,854,0,APT
+https://unixwin.github.io/niubash/,GET,200,18916,0,草稿静态外链

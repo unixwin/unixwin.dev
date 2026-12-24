@@ -1,0 +1,102 @@
+﻿生产路径,在 sitemap-0 中,最终 HTTP,实测类型,旧跳转目标,组件或旧模板,main 同路径产物,交付处理
+/404,否,200,同页双语组件,,,有,site/404.html
+/agents.md,否,200,接口或静态资源,,,有,保留
+/agents/,是,200,同页双语组件,,agents-directory,有,site/agents/index.html
+/agents/aider/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/amazon-q/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/amp/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/claude-code/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/cline/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/codex/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/continue/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/cursor/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/devin/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/dsh/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/gemini-cli/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/goose/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/junie/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/kilo-code/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/kiro/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/opencode/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/openhands/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/qwen-code/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/roo-code/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/trae/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/universal/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/vs-code/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/windsurf/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/zcode/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/agents/zed/,是,404,不存在,,,有,不新建路由，目录使用 /agents/ 的卡片锚点
+/ai/,是,200,同页双语组件,,ai-view,有,site/ai/index.html
+/apt/,否,200,接口或静态资源,https://unixwin.github.io/apt/,,无,保留
+/benchmarks/,是,200,同页双语组件,,benchmarks-view,有,site/benchmarks/index.html
+/changelog/,是,200,同页双语组件,,changelog-view,有,site/changelog/index.html
+/changelog/all/,是,200,旧版中文页面,,同路径模板存在，未证实为同一构建,有,optional/wrap-archive.py
+/docs/,是,200,同页双语组件,,docs-overview,有,site/docs/index.html
+/docs/cli/,是,200,旧版中文页面,,同路径模板存在，未证实为同一构建,有,site/docs/cli/index.html
+/docs/compatibility/,是,200,旧版中文页面,,同路径模板存在，未证实为同一构建,有,site/docs/compatibility/index.html
+/docs/execution-model/,是,200,旧版中文页面,,同路径模板存在，未证实为同一构建,有,site/docs/execution-model/index.html
+/docs/paths-and-msys/,是,200,旧版中文页面,,同路径模板存在，未证实为同一构建,有,site/docs/paths-and-msys/index.html
+/docs/performance-model/,是,200,旧版中文页面,,同路径模板存在，未证实为同一构建,有,site/docs/performance-model/index.html
+/docs/quickstart/,否,200,同页双语组件,,docs-quickstart,无,site/docs/quickstart/index.html
+/download,否,404,不存在,,,无,入口为 /#install 与 /docs/quickstart/#install
+/downloads,否,403,目录禁止访问,,,无,不作为页面入口
+/en/agents/,是,200,HTML 跳转,/agents,,有,保留
+/en/agents/aider/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#aider
+/en/agents/amazon-q/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#amazon-q
+/en/agents/amp/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#amp
+/en/agents/claude-code/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#claude-code
+/en/agents/cline/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#cline
+/en/agents/codex/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#codex
+/en/agents/continue/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#continue
+/en/agents/cursor/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#cursor
+/en/agents/devin/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#devin
+/en/agents/dsh/,是,200,HTML 跳转,/agents,,有,保留
+/en/agents/gemini-cli/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#gemini-cli
+/en/agents/goose/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#goose
+/en/agents/junie/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#junie
+/en/agents/kilo-code/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#kilo-code
+/en/agents/kiro/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#kiro
+/en/agents/opencode/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#opencode
+/en/agents/openhands/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#openhands
+/en/agents/qwen-code/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#qwen-code
+/en/agents/roo-code/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#roo-code
+/en/agents/trae/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#trae
+/en/agents/universal/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#discovery
+/en/agents/vs-code/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#vs-code
+/en/agents/windsurf/,是,200,HTML 跳转,/agents,,有,保留
+/en/agents/zcode/,是,200,HTML 跳转,/agents,,有,保留
+/en/agents/zed/,是,200,HTML 跳转,/agents,,有,可选 → /agents/#zed
+/en/ai/,是,200,HTML 跳转,/ai,,有,保留
+/en/benchmarks/,是,200,HTML 跳转,/benchmarks,,有,保留
+/en/changelog/,是,200,HTML 跳转,/changelog,,有,保留
+/en/changelog/all/,是,200,HTML 跳转,/changelog,,有,可选 → /changelog/all/
+/en/docs/,是,200,HTML 跳转,/docs,,有,保留
+/en/docs/cli/,是,200,HTML 跳转,/docs,,有,可选 → /docs/cli/
+/en/docs/compatibility/,是,200,HTML 跳转,/docs,,有,可选 → /docs/compatibility/
+/en/docs/execution-model/,是,200,HTML 跳转,/docs,,有,可选 → /docs/execution-model/
+/en/docs/paths-and-msys/,是,200,HTML 跳转,/docs,,有,可选 → /docs/paths-and-msys/
+/en/docs/performance-model/,是,200,HTML 跳转,/docs,,有,可选 → /docs/performance-model/
+/en/docs/quickstart/,否,404,不存在,,,无,保留
+/en/privacy/,是,200,HTML 跳转,/privacy,,有,保留
+/en/products/niu-git/,是,200,HTML 跳转,/products/niu-git,,有,保留
+/en/products/niubash/,是,200,HTML 跳转,/products/niubash,,有,保留
+/en/products/oh-my-niu/,是,200,HTML 跳转,/products/niubash,,有,可选 → /products/oh-my-niu/
+/en/products/rubash/,是,200,HTML 跳转,/products/rubash,,有,保留
+/en/products/ruline/,否,404,不存在,,,无,保留
+/en/products/winuxcmd/,是,200,HTML 跳转,/products/winuxcmd,,有,保留
+/en/products/wpm/,是,200,HTML 跳转,/products/wpm,,有,保留
+/install,否,404,不存在,,,无,入口为 /#install 与 /docs/quickstart/#install
+/install.ps1,否,200,接口或静态资源,,,有,保留
+/llms-full.txt,否,200,接口或静态资源,,,有,保留
+/llms.txt,否,200,接口或静态资源,,,有,保留
+/privacy/,是,200,同页双语组件,,privacy-view,有,optional/privacy.html
+/products/niu-git/,是,200,同页双语组件,,product-view,有,site/products/niu-git/index.html
+/products/niubash/,是,200,同页双语组件,,product-view,有,site/products/niubash/index.html
+/products/oh-my-niu/,是,200,旧版中文页面,,同路径模板存在，未证实为同一构建,有,site/products/oh-my-niu/index.html
+/products/rubash/,是,200,同页双语组件,,product-view,有,site/products/rubash/index.html
+/products/ruline/,否,200,同页双语组件,,product-view,无,site/products/ruline/index.html
+/products/winuxcmd/,是,200,同页双语组件,,product-view,有,site/products/winuxcmd/index.html
+/products/wpm/,是,200,同页双语组件,,product-view,有,site/products/wpm/index.html
+/sitemap-index.xml,否,200,接口或静态资源,,,有,保留
+/sitemap.xml,否,404,不存在,,,有,记录异常，保留服务器配置

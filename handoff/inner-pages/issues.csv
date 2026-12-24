@@ -1,0 +1,22 @@
+﻿编号,优先级,主题,位置,实际观察,处理建议及草稿,范围,文件,复核点
+UW-01,P1,渲染源,/docs/、/agents/、/benchmarks/ 等,线上英文默认、同页切换。main 以中文根路径和独立 /en/ 配对，直接覆盖 dist 会改变入口。,按线上 URL 交付独立静态页，源代码只作事实与路由参照。,草稿,site/,逐页叠加，禁止整站覆盖
+UW-02,P1,下载入口,/docs/quickstart/#install,首页安装指向 /#install。/download 和 /install 返回 404，/downloads/ 返回 403。main 文档安装按钮指向线上 404 的 /agents/universal/。,保留首页入口。文档、页脚下载和产品页改走快速上手，按平台提供入口。,草稿,site/docs/quickstart/index.html,点四个平台锚点和返回首页安装
+UW-03,P1,命令复制,/docs/quickstart/,Windows 同一复制块含两种安装命令。首次运行块混入提示符、输出和示例版本。,脚本、winget、检查命令和 shell 内命令分开，复制只取原文。,草稿,site/docs/quickstart/index.html,分别核对剪贴板，避免重复安装
+UW-04,P1,下载方式,/docs/quickstart/,macOS 使用宽泛通配符，可能同时命中两种架构。页面提到压缩包但未提供对应下载链接。,Windows 使用稳定别名。其余按官方最新发布的文件名和完整地址匹配。工具缺失或限流时仍可进发布页。,草稿,site/unixwin-guides/inner.js,命中、403、500、非官方 URL 与无脚本回退
+UW-05,P1,路径语义,/docs/paths-and-msys/、/docs/quickstart/,旧文称传参全都原样保留。旧快速上手的 Windows 路径缺少单引号，Bash 会解释反斜杠。,区分本机原生程序、cmd、ssh、wsl、模式和根路径，路径示例加单引号。,草稿,site/docs/paths-and-msys/index.html,对照 windows-path-contract.md
+UW-06,P1,英文深链,/docs/cli/ 等五篇、/changelog/all/,点击 EN 后进入旧英文过渡页，再跳总览，丢失文章或筛选。英文环境首次访问也可能自动跳走。,正文原地切换，原始 hash、查询参数和内容位置保留。旧英文别名单独修正。,草稿及可选,optional/aliases/en/docs/,验证 /en/docs/cli/?test=1#plugins
+UW-07,P1,跳错产品,/en/products/oh-my-niu/,HTML refresh 指向 /products/niubash，主题插件读者会看到 shell。,恢复产品对应关系，补充独立安装与初始化步骤。,草稿及可选,optional/aliases/en/products/oh-my-niu/index.html,跳到对应产品并保留语言
+UW-08,P1,旧助手链接,/agents/<slug>/、/en/agents/<slug>/,站点地图内 25 个非英文助手深页均为 404，英文别名均跳助手总览。,文档使用目录及卡片锚点。可选别名定向到同名卡片或通用说明。dsh、windsurf、zcode 无对应卡片，维持原跳转。,部分草稿,optional/aliases/en/agents/,不新建服务器路由，未处置线上 404
+UW-09,P1,文档来源,/docs/quickstart/、/products/ruline/,线上可访问，main 无同路径页面，生产组件名为 docs-quickstart 和 product-view。,单独制作原路径静态文件。,草稿,site/products/ruline/index.html,两页均核对中英文及入口
+UW-10,P2,命令行,/docs/cli/,main 中文模板两处 id 为 plugin。线上已有 plugin 与 plugins。帮助中 --install-wt-shortcuts 已是 no-op。,保留线上 10 个命令章节和 70 行用法，区分更新命令与旧参数。,草稿,site/docs/cli/index.html,检查无重复 ID，--help 对读
+UW-11,P2,元数据,/docs/、/agents/、/docs/quickstart/,切换到中文后，线上标题与摘要仍为英文。助手摘要写 24 个，实际目录有 31 张卡。,中英标题、摘要、OG、Twitter、lang 同步，规范地址不带查询参数，删除总数宣传。,草稿,site/unixwin-guides/inner.js,确认切换两次和刷新
+UW-12,P2,窄屏,/agents/,375px 视口两种语言 documentElement.scrollWidth 都为 394px。,卡片改为可展开布局，长路径换行，按钮可换行。,草稿,site/agents/index.html,验证 320 至 1440px 及全部展开
+UW-13,P2,接入依据,/agents/、/ai/,官网目录、上游 agents.md 与 main 的助手清单有出入，Devin 终端状态描述不一致。原设置示例含省略路径与永久环境变量。,保留官网锚点和分类。将试验配置限制在会话内，区分项目反馈和验证步骤。,待产品核验,site/agents/index.html,第三方应用逐项实机确认另计
+UW-14,P2,产品文案,/products/*、/changelog/,多页页脚写固定日期及版本，软件包数量、组件数量和版本标签可能失效。,用安装方式、调用场景、官方最新发布与历史链接替代。,草稿,site/products/,交叉点击产品页和 Releases
+UW-15,P2,基准口径,/benchmarks/、/docs/performance-model/,页面混用历史快照、当前宣传与弱项对比。,保留四类切换，给出测试方法、实测报告和原始数据入口，不在宣传区抄录过期倍率。,草稿,site/benchmarks/index.html,检查各面板和原始来源
+UW-16,P2,隐私,/privacy/,原文对后台联网与分析脚本作绝对陈述，旧深页可见外部 beacon 请求，下载草稿还需查询 GitHub。,提供偏好、本地命令、日志及第三方下载说明。日志范围与保留政策待负责人核对。,单独待审,optional/privacy.html,核实托管及政策后再采用
+UW-17,P2,历史归档,/changelog/all/?repo=…,旧页面语言切换丢失归档，历史条目含源语言正文和历史版本标识。,用本地备份生成双语外框，保留原始记录与项目筛选，不把历史版本当成当前版本。,可选工具,optional/wrap-archive.py,实测保留 40 项，按 niu-git 筛出 7 项
+UW-18,P2,404 文案,/404 和无效路径,点中文后仍显示 Page Not Found 和 prototype，/404 与 /404.html 的状态不同。,提供双语错误页、noindex、返回首页和文档入口。,映射待定,site/404.html,保留真实 HTTP 404 与原服务器配置
+UW-19,P2,索引,/sitemap-index.xml、/sitemap.xml,robots.txt 还指向返回 404 的 sitemap.xml。sitemap-0.xml 含旧助手深链及跳转页，漏快速上手和 ruline。,记录实测映射，待生产构建源确认后同步索引。,仅记录,routes.csv,未改 robots、sitemap 或服务器
+UW-20,P2,机器可读资料,/llms.txt、/llms-full.txt、/agents.md,仍有旧首页锚点、旧助手深链、历史统计或混语。,内容生成链需与实际生产源核对。此次仅记录，不覆盖文本端点。,仅记录,routes.csv,核对生成来源后再同步
+UW-21,P3,上游章节,/docs/、/docs/quickstart/,五个源码链接沿用 master，浏览器会重定向，GitHub API 查 master 提交返回 422。,改为上游实际 main 路径，保留原章节。,草稿,site/docs/index.html,五条 main 源码链接直接 200

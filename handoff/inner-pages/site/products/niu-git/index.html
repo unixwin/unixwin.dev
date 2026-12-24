@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="niu-git | UNIXWIN" data-zh="niu-git | UNIXWIN">niu-git | UNIXWIN</title>
+<meta name="description" content="Work with Git directly in your Windows shell." data-en="Work with Git directly in your Windows shell." data-zh="在 Windows 的 shell 中直接使用 Git。">
+<meta property="og:title" content="niu-git | UNIXWIN" data-en="niu-git | UNIXWIN" data-zh="niu-git | UNIXWIN">
+<meta property="og:description" content="Work with Git directly in your Windows shell." data-en="Work with Git directly in your Windows shell." data-zh="在 Windows 的 shell 中直接使用 Git。">
+<meta property="og:locale" content="en_US" data-en="en_US" data-zh="zh_CN">
+<meta name="twitter:title" content="niu-git | UNIXWIN" data-en="niu-git | UNIXWIN" data-zh="niu-git | UNIXWIN">
+<meta name="twitter:description" content="Work with Git directly in your Windows shell." data-en="Work with Git directly in your Windows shell." data-zh="在 Windows 的 shell 中直接使用 Git。">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNIXWIN">
+<meta property="og:url" content="https://unixwin.dev/products/niu-git/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://unixwin.dev/products/niu-git/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Ctext x='4' y='21' fill='white' font-family='monospace' font-size='16'%3E$_%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/unixwin-guides/inner.css">
+<script src="/unixwin-guides/inner.js" defer></script>
+<noscript><link rel="stylesheet" href="/unixwin-guides/noscript.css"></noscript>
+</head><body>
+<a class="skip" href="#main"><span class="en" lang="en">Skip to content</span><span class="zh" lang="zh-CN">跳至正文</span></a>
+<header><div class="bar">
+<a class="brand" href="/"><b>$_</b> UNIXWIN</a>
+<nav class="primary"><a href="/docs/"><span class="en" lang="en">Docs</span><span class="zh" lang="zh-CN">文档</span></a><a href="/agents/"><span class="en" lang="en">Agents</span><span class="zh" lang="zh-CN">助手</span></a><a href="/benchmarks/"><span class="en" lang="en">Benchmarks</span><span class="zh" lang="zh-CN">基准测试</span></a><a href="/#install"><span class="en" lang="en">Install</span><span class="zh" lang="zh-CN">安装</span></a><a href="https://github.com/unixwin">GitHub ↗</a></nav>
+<div class="locale"><button data-lang="en" aria-pressed="true" lang="en">EN</button><button data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button></div>
+<button id="theme" aria-label="Toggle theme" data-zh-label="切换主题" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button>
+<button id="menu" aria-expanded="false" aria-controls="directory"><span class="en" lang="en">Menu</span><span class="zh" lang="zh-CN">菜单</span></button>
+</div></header>
+<div class="layout">
+<nav class="rail" id="directory" aria-label="Site navigation" data-zh-label="站点导航"><div class="group"><strong><span class="en" lang="en">Documentation</span><span class="zh" lang="zh-CN">文档</span></strong><a href="/docs/"><span class="en" lang="en">Overview</span><span class="zh" lang="zh-CN">文档概览</span></a><a href="/docs/quickstart/"><span class="en" lang="en">Quickstart &amp; downloads</span><span class="zh" lang="zh-CN">快速上手与下载</span></a><a href="/docs/cli/"><span class="en" lang="en">CLI reference</span><span class="zh" lang="zh-CN">命令行参考</span></a><a href="/docs/compatibility/"><span class="en" lang="en">Bash compatibility</span><span class="zh" lang="zh-CN">Bash 兼容性</span></a><a href="/docs/paths-and-msys/"><span class="en" lang="en">Paths &amp; arguments</span><span class="zh" lang="zh-CN">路径与参数</span></a><a href="/docs/execution-model/"><span class="en" lang="en">Execution model</span><span class="zh" lang="zh-CN">执行模型</span></a><a href="/docs/performance-model/"><span class="en" lang="en">Performance model</span><span class="zh" lang="zh-CN">性能原理</span></a></div><div class="group"><strong><span class="en" lang="en">Integration</span><span class="zh" lang="zh-CN">集成</span></strong><a href="/agents/"><span class="en" lang="en">Agent directory</span><span class="zh" lang="zh-CN">助手接入目录</span></a><a href="/ai/"><span class="en" lang="en">Agent workflows</span><span class="zh" lang="zh-CN">助手工作流</span></a><a href="/benchmarks/"><span class="en" lang="en">Benchmarks</span><span class="zh" lang="zh-CN">基准测试</span></a></div><div class="group"><strong><span class="en" lang="en">Products</span><span class="zh" lang="zh-CN">产品</span></strong><a href="/products/niubash/">niubash</a><a href="/products/winuxcmd/">WinuxCmd</a><a href="/products/niu-git/" aria-current="page">niu-git</a><a href="/products/wpm/">wpm</a><a href="/products/rubash/">rubash</a><a href="/products/ruline/">ruline</a><a href="/products/oh-my-niu/">Oh My Niu</a></div><div class="group"><strong><span class="en" lang="en">Upstream</span><span class="zh" lang="zh-CN">上游手册</span></strong><a href="https://github.com/unixwin/niubash/blob/main/docs/src/why-niubash.md"><span class="en" lang="en">Why niubash</span><span class="zh" lang="zh-CN">为什么选择 niubash</span> ↗</a><a href="https://github.com/unixwin/niubash/blob/main/docs/src/windows-path-contract.md"><span class="en" lang="en">Windows paths</span><span class="zh" lang="zh-CN">Windows 路径契约</span> ↗</a><a href="https://github.com/unixwin/niubash/blob/main/docs/src/installer.md"><span class="en" lang="en">Install &amp; update</span><span class="zh" lang="zh-CN">安装与更新</span> ↗</a><a href="https://github.com/unixwin/niubash/blob/main/docs/src/using-git.md"><span class="en" lang="en">Working with Git</span><span class="zh" lang="zh-CN">使用 Git</span> ↗</a><a href="https://github.com/unixwin/niubash/blob/main/docs/src/platform-support.md"><span class="en" lang="en">Platform support</span><span class="zh" lang="zh-CN">平台支持</span> ↗</a></div><div class="group"><strong><span class="en" lang="en">Platform</span><span class="zh" lang="zh-CN">平台</span></strong><a href="/#philosophy"><span class="en" lang="en">Why UNIXWIN</span><span class="zh" lang="zh-CN">设计理念</span></a><a href="/#family"><span class="en" lang="en">Product family</span><span class="zh" lang="zh-CN">产品家族</span></a><a href="/#contrast"><span class="en" lang="en">Windows examples</span><span class="zh" lang="zh-CN">Windows 示例</span></a><a href="/#faq"><span class="en" lang="en">FAQ</span><span class="zh" lang="zh-CN">常见问题</span></a><a href="/changelog/"><span class="en" lang="en">Changelog</span><span class="zh" lang="zh-CN">更新日志</span></a><a href="/privacy/"><span class="en" lang="en">Privacy</span><span class="zh" lang="zh-CN">隐私政策</span></a><a href="https://github.com/unixwin">GitHub ↗</a></div></nav>
+<main id="main" tabindex="-1">
+<div class="eyebrow"><span class="en" lang="en">Products</span><span class="zh" lang="zh-CN">产品</span></div><h1>niu-git</h1>
+<div class="intro"><span class="en" lang="en">Work with Git directly in your Windows shell.</span><span class="zh" lang="zh-CN">在 Windows 的 shell 中直接使用 Git。</span></div>
+<div class="links"><a href="https://github.com/unixwin/niu-git">GitHub ↗</a><a href="/changelog/"><span class="en" lang="en">Changelog</span><span class="zh" lang="zh-CN">更新日志</span></a><a href="/docs/quickstart/#install"><span class="en" lang="en">Downloads</span><span class="zh" lang="zh-CN">下载</span></a></div>
+
+<details class="toc-mobile"><summary><span class="en" lang="en">On this page</span><span class="zh" lang="zh-CN">本页目录</span></summary><a href="#start"><span class="en" lang="en">Get started</span><span class="zh" lang="zh-CN">开始使用</span></a><a href="#related"><span class="en" lang="en">Related tools</span><span class="zh" lang="zh-CN">相关工具</span></a></details>
+<section id="start"><h2><span class="en" lang="en">Get started</span><span class="zh" lang="zh-CN">开始使用</span> <a href="#start" aria-label="Get started" data-zh-label="开始使用">#</a></h2>
+<p><span class="en" lang="en">The Windows niubash installer includes an MSVC build of Git. Open a repository in niu and check which Git executable is active.</span><span class="zh" lang="zh-CN">Windows 版 niubash 安装包包含用 MSVC 构建的 Git。在 niu 中进入仓库，查看当前使用的 Git 程序。</span></p>
+<div class="terminal"><div>Windows · winget<button type="button" data-copy><span class="en" lang="en">Copy</span><span class="zh" lang="zh-CN">复制</span></button></div><pre tabindex="0"><code>winget install --id Unixwin.Niubash --source winget</code></pre></div>
+<div class="terminal"><div>niu · Windows<button type="button" data-copy><span class="en" lang="en">Copy</span><span class="zh" lang="zh-CN">复制</span></button></div><pre tabindex="0"><code>command -v git
+git --version
+git status -s</code></pre></div>
+<div class="links"><a href="https://github.com/unixwin/niu-git/releases"><span class="en" lang="en">Project releases ↗</span><span class="zh" lang="zh-CN">项目发布页 ↗</span></a></div>
+</section>
+<section id="related"><h2><span class="en" lang="en">Related tools</span><span class="zh" lang="zh-CN">相关工具</span> <a href="#related" aria-label="Related tools" data-zh-label="相关工具">#</a></h2>
+<div class="cards">
+<a class="card" href="/products/niubash/"><strong>niubash</strong><span class="en" lang="en">Run Bash scripts and interactive commands on Windows, Linux and macOS.</span><span class="zh" lang="zh-CN">在 Windows、Linux 和 macOS 上运行 Bash 脚本和交互命令。</span></a>
+<a class="card" href="/products/winuxcmd/"><strong>WinuxCmd</strong><span class="en" lang="en">Use grep, sed and find as native Windows commands.</span><span class="zh" lang="zh-CN">在 Windows 上直接使用原生的 grep、sed 和 find。</span></a>
+<a class="card" href="/products/wpm/"><strong>wpm</strong><span class="en" lang="en">Find and install command-line tools from the WinuxCmd package index.</span><span class="zh" lang="zh-CN">从 WinuxCmd 软件包索引查找并安装命令行工具。</span></a>
+<a class="card" href="/products/rubash/"><strong>rubash</strong><span class="en" lang="en">Embed a Bash interpreter in a Rust application.</span><span class="zh" lang="zh-CN">在 Rust 应用中嵌入 Bash 解释器。</span></a>
+<a class="card" href="/products/ruline/"><strong>ruline</strong><span class="en" lang="en">Bring interactive line editing to a Rust shell.</span><span class="zh" lang="zh-CN">为 Rust shell 加入交互式行编辑。</span></a>
+<a class="card" href="/products/oh-my-niu/"><strong>Oh My Niu</strong><span class="en" lang="en">Customize the niu prompt with themes and plugins.</span><span class="zh" lang="zh-CN">用主题与插件定制 niu 提示符。</span></a>
+</div>
+</section>
+
+</main>
+<nav class="toc" aria-label="On this page" data-zh-label="本页目录"><div class="group"><strong><span class="en" lang="en">On this page</span><span class="zh" lang="zh-CN">本页目录</span></strong><a href="#start"><span class="en" lang="en">Get started</span><span class="zh" lang="zh-CN">开始使用</span></a><a href="#related"><span class="en" lang="en">Related tools</span><span class="zh" lang="zh-CN">相关工具</span></a></div></nav>
+</div>
+<footer><strong>UNIXWIN</strong><a href="/"><span class="en" lang="en">Home</span><span class="zh" lang="zh-CN">首页</span></a><a href="/docs/quickstart/#install"><span class="en" lang="en">Downloads</span><span class="zh" lang="zh-CN">下载</span></a><a href="/#install"><span class="en" lang="en">Install</span><span class="zh" lang="zh-CN">安装</span></a><a href="/#faq"><span class="en" lang="en">FAQ</span><span class="zh" lang="zh-CN">常见问题</span></a><a href="/changelog/"><span class="en" lang="en">Changelog</span><span class="zh" lang="zh-CN">更新日志</span></a><a href="/privacy/"><span class="en" lang="en">Privacy</span><span class="zh" lang="zh-CN">隐私政策</span></a><a href="https://github.com/unixwin/niubash/releases"><span class="en" lang="en">Releases ↗</span><span class="zh" lang="zh-CN">发布记录 ↗</span></a></footer>
+<div id="notice" role="status"></div></body></html>

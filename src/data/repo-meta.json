@@ -1,16 +1,16 @@
 {
   "repos": {
     "niubash": {
-      "stars": 294,
-      "latest": "v1.5.1"
+      "stars": 399,
+      "latest": "v1.5.9"
     },
     "winuxcmd": {
-      "stars": 275,
-      "latest": "v1.2.2"
+      "stars": 279,
+      "latest": "v1.2.10"
     },
     "rubash": {
-      "stars": 25,
-      "latest": "v1.5.1"
+      "stars": 43,
+      "latest": "v1.5.9"
     },
     "niu-git": {
       "stars": 3,
@@ -25,5 +25,5 @@
       "latest": "v2.1.0"
     }
   },
-  "fetchedAt": "2026-11-22T14:13:14.269Z"
+  "fetchedAt": "2026-12-29T07:07:06.361Z"
 }

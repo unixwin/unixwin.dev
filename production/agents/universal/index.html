@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="day"> <head><script>
+      (function () {
+        var root = document.documentElement;
+        var pageTheme = root.getAttribute('data-theme');
+        if (pageTheme !== 'day' && pageTheme !== 'night') return;
+        var saved = null;
+        try {
+          saved = localStorage.getItem('unixwin-theme');
+        } catch (e) {
+          /* 隐私模式等 localStorage 不可用：回落系统偏好 */
+        }
+        var theme =
+          saved === 'day' || saved === 'night'
+            ? saved
+            : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'night'
+              : 'day';
+        if (theme !== pageTheme) root.setAttribute('data-theme', theme);
+      })();
+    </script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>通用 Agent 接入指南 · UNIXWIN</title><meta name="description" content="四机制 × 三步决策流：把任意 AI agent（不限目录已列名单）的默认 shell 换成 niubash——$SHELL 约定、显式配置、Git for Windows 探针、裸名解析，附验证命令、可复制配置片段与已知陷阱。"><meta name="generator" content="Astro v5.18.2"><meta name="msvalidate.01" content="EE5280E1E3008B57B4EE4FF45EC7AA0F"><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;95e665bd60104278a91f0575552fab85&quot;}"></script><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/fraunces-latin-wght-normal.woff2"><link rel="canonical" href="https://unixwin.dev/agents/universal/"><link rel="alternate" hreflang="zh-CN" href="https://unixwin.dev/agents/universal/"><link rel="alternate" hreflang="en" href="https://unixwin.dev/en/agents/universal/"><link rel="alternate" hreflang="x-default" href="https://unixwin.dev/agents/universal/"><script>(function(){const enPath = "/en/agents/universal/";
+
+  (function () {
+    try {
+      if (sessionStorage.getItem('niu-lang-override')) return;
+      if (sessionStorage.getItem('niu-lang-auto')) return;
+      sessionStorage.setItem('niu-lang-auto', '1');
+    } catch (e) {
+      /* sessionStorage 不可用则只判定、不记标记（en 页不回跳，无循环） */
+    }
+    var lang = String(navigator.language || '').toLowerCase();
+    if (lang.indexOf('en') === 0) {
+      window.location.replace(enPath);
+    }
+  })();
+})();</script><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:site_name" content="UNIXWIN"><meta property="og:title" content="通用 Agent 接入指南 · UNIXWIN"><meta property="og:description" content="四机制 × 三步决策流：把任意 AI agent（不限目录已列名单）的默认 shell 换成 niubash——$SHELL 约定、显式配置、Git for Windows 探针、裸名解析，附验证命令、可复制配置片段与已知陷阱。"><meta property="og:url" content="https://unixwin.dev/agents/universal/"><meta property="og:image" content="https://unixwin.dev/og-image.png"><meta property="og:locale" content="zh_CN"><!-- Twitter --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="通用 Agent 接入指南 · UNIXWIN"><meta name="twitter:description" content="四机制 × 三步决策流：把任意 AI agent（不限目录已列名单）的默认 shell 换成 niubash——$SHELL 约定、显式配置、Git for Windows 探针、裸名解析，附验证命令、可复制配置片段与已知陷阱。"><meta name="twitter:image" content="https://unixwin.dev/og-image.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"UNIXWIN","url":"https://unixwin.dev","logo":"https://unixwin.dev/favicon.svg","description":"AI-native bash family — real bash syntax, real Unix commands, native Windows/Linux/macOS.","sameAs":["https://github.com/unixwin"]}</script><style>:root,[data-theme=day]{color-scheme:light;--bg: #f5f6f3;--bg-elev: #ffffff;--bg-code: #eceee9;--text: #121417;--muted: rgba(18, 20, 23, .62);--accent: #e2500e;--accent-2: #0f766e;--link: #b83e08;--border: rgba(18, 20, 23, .09);--danger: #dc2626;--warn: #d97706;--radius: 12px;--shadow: inset 0 0 0 1px rgba(18, 20, 23, .1);--font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, "SF Mono", Menlo, monospace;--font-display: "Fraunces", Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;--font-body: var(--font-sans);--glass-bg: rgba(251, 251, 249, .85);--glass-blur: 6px;--btn-bg: #121417;--btn-fg: #ffffff;--btn-hover: #000000;--shadow-float: 0 30px 80px -40px rgba(226, 80, 14, .3);--h1-grad-a: #0b0c0e;--h1-grad-b: rgba(18, 20, 23, .72)}[data-theme=night]{color-scheme:dark;--bg: #131417;--bg-elev: #1a1c20;--bg-code: #0f1013;--text: #ececea;--muted: rgba(236, 236, 234, .62);--accent: #ff6a2b;--accent-2: #2dd4bf;--link: #ff8a4d;--border: rgba(236, 236, 234, .09);--danger: #f87171;--warn: #fbbf24;--radius: 12px;--shadow: inset 0 0 0 1px rgba(236, 236, 234, .12);--font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, "SF Mono", Menlo, monospace;--font-display: "Fraunces", Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;--font-body: var(--font-sans);--glass-bg: rgba(19, 20, 23, .8);--glass-blur: 10px;--btn-bg: var(--accent);--btn-fg: #131417;--btn-hover: #ff814c;--shadow-float: 0 30px 80px -40px rgba(255, 106, 43, .28);--h1-grad-a: var(--accent);--h1-grad-b: var(--accent-2)}@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(/fonts/fraunces-latin-wght-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}*,*:before,*:after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}h1,h2,h3,h4{font-family:var(--font-body);line-height:1.25;color:var(--text);margin:0 0 .6em}p{margin:0 0 1em}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}code,pre,kbd{font-family:var(--font-mono);font-size:.92em}pre{margin:0;overflow-x:auto}::selection{background:var(--accent);color:var(--bg)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}img{max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}.container{width:min(1360px,calc(100% - 2.5rem));margin-inline:auto}.codeblock{background:var(--bg-code);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.1rem;color:var(--text)}.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.badge[data-astro-cid-w254wjdn]{display:inline-flex;align-items:center;border:1px solid;border-radius:calc(var(--radius) * .75);font-family:var(--font-mono);font-size:.7rem;line-height:1;letter-spacing:.03em;padding:.22rem .55rem;white-space:nowrap}.badge-accent[data-astro-cid-w254wjdn]{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}.badge-info[data-astro-cid-w254wjdn]{color:var(--accent-2);border-color:var(--accent-2);background:color-mix(in srgb,var(--accent-2) 12%,transparent)}.badge-warn[data-astro-cid-w254wjdn]{color:var(--warn);border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}.badge-danger[data-astro-cid-w254wjdn]{color:var(--danger);border-color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent)}.badge-muted[data-astro-cid-w254wjdn]{color:var(--muted);border-color:var(--border);background:transparent}
+</style>
+<link rel="stylesheet" href="/_astro/index.DQJPhYFM.css">
+<style>.copy-btn[data-astro-cid-74lkg7sv]{background:var(--bg-elev);color:var(--muted);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font-mono);font-size:.78rem;padding:.22rem .7rem;transition:color .15s,border-color .15s}.copy-btn[data-astro-cid-74lkg7sv]:hover{color:var(--text);border-color:var(--accent)}.copy-btn[data-astro-cid-74lkg7sv].is-copied{color:var(--accent);border-color:var(--accent)}
+</style>
+<link rel="stylesheet" href="/_astro/index.Dt4-GVuS.css"></head> <body>  <header class="site-header" data-astro-cid-ctg3m53h> <div class="container header-inner" data-astro-cid-ctg3m53h> <a class="brand" href="/" title="UNIXWIN 首页" data-astro-cid-ctg3m53h> <span class="brand-mark" data-astro-cid-ctg3m53h>$</span> <span class="brand-name" data-astro-cid-ctg3m53h>UNIXWIN</span> </a> <nav class="site-nav" aria-label="主导航" data-astro-cid-ctg3m53h> <a href="/#products" data-astro-cid-ctg3m53h> 产品 </a><a href="/agents/" data-astro-cid-ctg3m53h> Agents </a><a href="/docs/" data-astro-cid-ctg3m53h> 文档 </a><a href="/benchmarks/" data-astro-cid-ctg3m53h> 基准 </a><a href="/ai/" data-astro-cid-ctg3m53h> AI 门户 </a><a href="/changelog/" data-astro-cid-ctg3m53h> 更新日志 </a> <a class="github" href="https://github.com/unixwin" target="_blank" rel="noopener noreferrer" data-astro-cid-ctg3m53h>GitHub</a> <span class="lang-switch" role="group" aria-label="Language / 语言" data-astro-cid-r2b4e7hz> <span class="ls-btn is-current" aria-current="true" title="中文" data-astro-cid-r2b4e7hz>
+中
+</span> <button class="ls-btn" type="button" data-lang-go="/en/agents/universal/" data-lang-set="en" title="English" data-astro-cid-r2b4e7hz>
+EN
+</button> </span>  <script type="module">document.addEventListener("click",e=>{const t=e.target instanceof Element?e.target.closest("[data-lang-go]"):null;if(!t)return;const n=t.getAttribute("data-lang-go"),a=t.getAttribute("data-lang-set")??"";if(n){try{sessionStorage.setItem("niu-lang-override",a)}catch{}window.location.assign(n)}});</script> <button class="toggle-theme" type="button" data-theme-toggle aria-label="切换亮色 / 暗色主题（Toggle light / dark theme）" title="切换亮色 / 暗色主题（Toggle light / dark theme）" hidden data-astro-cid-cp4oi4cm>  <svg class="icon icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-cp4oi4cm> <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" data-astro-cid-cp4oi4cm></path> </svg>  <svg class="icon icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-cp4oi4cm> <circle cx="12" cy="12" r="4" data-astro-cid-cp4oi4cm></circle> <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" data-astro-cid-cp4oi4cm></path> </svg> </button>  <script type="module">const o=t=>t==="day"||t==="night";function a(){const t=document.querySelector("[data-theme-toggle]");t&&(t.hidden=!o(document.documentElement.getAttribute("data-theme")))}a();document.addEventListener("click",t=>{if(!(t.target instanceof Element?t.target.closest("[data-theme-toggle]"):null))return;const e=document.documentElement,n=e.getAttribute("data-theme");if(!o(n))return;const c=n==="day"?"night":"day";e.setAttribute("data-theme",c);try{localStorage.setItem("unixwin-theme",c)}catch{}});</script> </nav> </div> </header>  <main class="container narrow" data-astro-cid-veda6jwn> <p class="crumb" data-astro-cid-veda6jwn><a href="/agents/" data-astro-cid-veda6jwn>← Agent 目录</a><span data-astro-cid-veda6jwn> / 通用指南</span></p> <header class="head" data-astro-cid-veda6jwn> <h1 data-astro-cid-veda6jwn>给任意 Agent 接上 <span class="hl" data-astro-cid-veda6jwn>niubash</span></h1> <div class="badges" data-astro-cid-veda6jwn> <span class="badge badge-accent" data-astro-cid-w254wjdn>通用指南</span>  <span class="badge badge-info" data-astro-cid-w254wjdn>适用任意 agent</span>  <span class="badge badge-muted" data-astro-cid-w254wjdn>事实来源：agents.md</span>  </div> <p class="one" data-astro-cid-veda6jwn>
+agent 怎么选 shell 是有规律的——摸清它的探测机制，就能接线。
+        你的 agent 从不在「你正用的 shell」里跑命令：它自己挑一个，而在 Windows 上
+        这个挑选只由四种探测机制决定。下面把它们逐一拆开，再给一条三步决策流，
+        目录里没列过的 agent 也能照此接上。
+</p> </header> <!-- ============ 首屏 CTA + 三张直入卡 ============ --> <div class="hero-cta" data-astro-cid-veda6jwn> <a class="cta-main" href="/ai/" data-astro-cid-veda6jwn>让 AI 接入 niubash →</a> <p class="cta-note" data-astro-cid-veda6jwn>已适配 <strong data-astro-cid-veda6jwn>24</strong> 个 AI agent——<strong data-astro-cid-veda6jwn>15</strong> 个开箱即用，另有 <strong data-astro-cid-veda6jwn>38</strong> 个候选在<a href="/agents/#roadmap" data-astro-cid-veda6jwn>调研管道</a></p> </div> <section class="quick-cards" aria-label="快速直达" data-astro-cid-veda6jwn> <a class="quick-card" href="/agents/" data-astro-cid-veda6jwn> <h2 data-astro-cid-veda6jwn>① 我用 Claude Code / Codex / Cursor…</h2> <p data-astro-cid-veda6jwn>去目录挑你的 agent——开箱可换与 VSCode 家族都有换壳脚本、验证命令与回滚方法。</p> <span class="qc-go" data-astro-cid-veda6jwn>去目录挑 →</span> </a> <a class="quick-card" href="#mechanisms" data-astro-cid-veda6jwn> <h2 data-astro-cid-veda6jwn>② 我的 agent 不在列表</h2> <p data-astro-cid-veda6jwn>本页就是通用接线指南：四种探测机制 + 三步决策流，往下看即可。</p> <span class="qc-go" data-astro-cid-veda6jwn>开始接线 ↓</span> </a> <a class="quick-card" href="/ai/" data-astro-cid-veda6jwn> <h2 data-astro-cid-veda6jwn>③ 让 agent 自己装</h2> <p data-astro-cid-veda6jwn>AI 门户：把一键安装提示词粘给你的 agent，它自己完成安装与接线。</p> <span class="qc-go" data-astro-cid-veda6jwn>打开 AI 门户 →</span> </a> </section> <!-- ============ 2. 四机制 ============ --> <section class="sec" id="mechanisms" data-astro-cid-veda6jwn> <h2 data-astro-cid-veda6jwn>四种探测机制</h2> <p class="lead" data-astro-cid-veda6jwn>
+出自 agents.md「The four mechanisms」。前三种都能由你接线；
+        第四种是所有裸名调用的硬伤，也是另外三种存在的原因。
+        每行的「怎么接线」落到第 <a href="#flow" data-astro-cid-veda6jwn>3 步决策流</a> 里的对应可复制块。
+</p> <div class="table-wrap" data-astro-cid-veda6jwn> <table class="tbl" data-astro-cid-veda6jwn> <thead data-astro-cid-veda6jwn> <tr data-astro-cid-veda6jwn><th data-astro-cid-veda6jwn>机制</th><th data-astro-cid-veda6jwn>覆盖面</th><th data-astro-cid-veda6jwn>怎么接线</th></tr> </thead> <tbody data-astro-cid-veda6jwn> <tr data-astro-cid-veda6jwn> <td data-astro-cid-veda6jwn><span class="mname" data-astro-cid-veda6jwn>① $SHELL · POSIX 约定</span></td> <td data-astro-cid-veda6jwn>
+读进程环境的 agent——最大的一类，含所有 POSIX 风格 CLI
+                （opencode 是纯样本：二进制里 0 处 <code data-astro-cid-veda6jwn>niu</code>、无 shell 配置项，
+<code data-astro-cid-veda6jwn>$SHELL</code> 就是全部机制）。
+<span class="sub" data-astro-cid-veda6jwn>niu 会话内自动生效：niu 导出 <code data-astro-cid-veda6jwn>SHELL=&lt;niu.exe 路径&gt;</code>。
+                但 <code data-astro-cid-veda6jwn>$SHELL</code> 不持久化——从开始菜单 / Explorer 启动的同一个 agent 拿到的是空值。</span> </td> <td data-astro-cid-veda6jwn>在 niu 里启动 agent（第 3 步·第 1 步试跑），或把 <code data-astro-cid-veda6jwn>SHELL</code> 写入用户环境变量持久化（块 a）。</td> </tr> <tr data-astro-cid-veda6jwn> <td data-astro-cid-veda6jwn><span class="mname" data-astro-cid-veda6jwn>② per-agent 显式配置</span></td> <td data-astro-cid-veda6jwn>
+提供 shell 配置文件字段 / CLI 旗标的 agent：
+                Zed（<code data-astro-cid-veda6jwn>terminal.shell.program</code>）、Claude Code
+                （<code data-astro-cid-veda6jwn>CLAUDE_CODE_GIT_BASH_PATH</code>）、VS Code 家族
+                （<code data-astro-cid-veda6jwn>automationProfile</code>）、DSH（profile 插件）。
+<span class="sub" data-astro-cid-veda6jwn>读配置项的机制与启动方式无关——设一次，永久生效。</span> </td> <td data-astro-cid-veda6jwn>先按第 4 节自查法找到它的 shell 设置项，再指到 <code data-astro-cid-veda6jwn>niu.exe</code> 或安装器占位的 <code data-astro-cid-veda6jwn>bash.exe</code>（块 b 是 VS Code 家族的通用片段）。</td> </tr> <tr data-astro-cid-veda6jwn> <td data-astro-cid-veda6jwn><span class="mname" data-astro-cid-veda6jwn>③ Git for Windows 探针</span></td> <td data-astro-cid-veda6jwn>
+硬编码 Git 路径、或从 PATH 上的 <code data-astro-cid-veda6jwn>git</code> 反推的 agent：
+                Claude Code（先扫 <code data-astro-cid-veda6jwn>C:\Program Files\Git</code> 与 x86 目录，再从 <code data-astro-cid-veda6jwn>git</code> 反推）、
+                VS Code 全家（Copilot / Windsurf / Trae / ZCode + Cline、Roo Code、Kilo Code、Continue 等扩展）。
+<span class="sub" data-astro-cid-veda6jwn>探的是固定位置：<code data-astro-cid-veda6jwn>C:\Program Files\Git\bin\bash.exe</code> 等。</span> </td> <td data-astro-cid-veda6jwn>niubash 安装器已在该路径占位 <code data-astro-cid-veda6jwn>bash.exe</code>（含 x86 候选与 <code data-astro-cid-veda6jwn>sh.exe</code>），需管理员跑一次（块 c 验证）。</td> </tr> <tr data-astro-cid-veda6jwn> <td data-astro-cid-veda6jwn><span class="mname" data-astro-cid-veda6jwn>④ 裸名解析</span></td> <td data-astro-cid-veda6jwn>
+把 <code data-astro-cid-veda6jwn>bash</code> / <code data-astro-cid-veda6jwn>sh</code> 裸名丢给 <code data-astro-cid-veda6jwn>PATH</code> / <code data-astro-cid-veda6jwn>ComSpec</code> / <code data-astro-cid-veda6jwn>PATHEXT</code> 解析的调用方。
+<span class="sub" data-astro-cid-veda6jwn>硬伤：CreateProcess 的搜索序里系统目录（System32）排在 PATH 之前——裸 <code data-astro-cid-veda6jwn>bash</code> 永远先命中
+<code data-astro-cid-veda6jwn>C:\Windows\System32\bash.exe</code>（WSL）。详见 agents.md「Why PATH cannot win against System32」。</span> </td> <td data-astro-cid-veda6jwn>用户 PATH 抢不过 System32：要么给完整路径指到 Git 探针（并入③），要么让调用方改用 <code data-astro-cid-veda6jwn>sh</code>（System32 没有 <code data-astro-cid-veda6jwn>sh</code> 同名者）。</td> </tr> </tbody> </table> </div> </section> <!-- ============ 3. 接线决策流 ============ --> <section class="sec" id="flow" data-astro-cid-veda6jwn> <h2 data-astro-cid-veda6jwn>接线决策流（三步）</h2> <div class="step" data-astro-cid-veda6jwn> <div class="step-no" aria-hidden="true" data-astro-cid-veda6jwn>1</div> <div class="step-body" data-astro-cid-veda6jwn> <h3 data-astro-cid-veda6jwn>第一步 · 永远先试「在 niu 会话里启动」</h3> <p class="note" data-astro-cid-veda6jwn>
+这是唯一「通常直接就成」的做法：<strong data-astro-cid-veda6jwn>niu 导出 <code data-astro-cid-veda6jwn>SHELL=&lt;niu.exe 路径&gt;</code></strong>，
+            遵循 POSIX 约定的 agent 原样采用。agents.md 的作者就这么跑：
+            进程树 <code data-astro-cid-veda6jwn>powershell.exe ← niu.exe ← opencode.exe</code>，
+            而 opencode 的 shell 选择器就是
+<code data-astro-cid-veda6jwn>process.env.SHELL ?? which("bash") ?? "/bin/sh"</code>。
+            成本为零，先试它。
+</p> <div class="code-card" data-astro-cid-veda6jwn> <div class="code-head" data-astro-cid-veda6jwn> <span class="code-label" data-astro-cid-veda6jwn>niu 会话内启动 + 验证</span> <button class="copy-btn" type="button" data-copy="# 1) 进入 niu 会话（SHELL 在这里导出，指向 niu.exe）
+niu
+
+# 2) 在 niu 会话里启动你的 agent（示例）：
+opencode          # 或 codex / 任意 CLI agent
+
+# 3) 让 agent 跑下面这条验证命令，再按第 2 步对号入座
+#    echo &#34;SHELL=$SHELL&#34;; uname -s; uname -a" title="复制到剪贴板" data-astro-cid-74lkg7sv> <span class="copy-label" data-astro-cid-74lkg7sv>复制全部</span> </button> <script type="module">function r(o,e){o.classList.remove("is-copied");const t=o.querySelector(".copy-label");t&&(t.textContent=e)}async function i(o){try{return await navigator.clipboard.writeText(o),!0}catch{try{const e=document.createElement("textarea");e.value=o,e.style.position="fixed",e.style.opacity="0",document.body.appendChild(e),e.select();const t=document.execCommand("copy");return e.remove(),t}catch{return!1}}}document.addEventListener("click",o=>{const t=o.target?.closest(".copy-btn[data-copy]");if(!t)return;const c=t.querySelector(".copy-label"),n=c?.textContent??"复制";i(t.dataset.copy??"").then(a=>{!a||!c||(c.textContent="✓",t.classList.add("is-copied"),window.setTimeout(()=>r(t,n),1500))})});</script>  </div> <pre data-astro-cid-veda6jwn><code data-astro-cid-veda6jwn># 1) 进入 niu 会话（SHELL 在这里导出，指向 niu.exe）
+niu
+
+# 2) 在 niu 会话里启动你的 agent（示例）：
+opencode          # 或 codex / 任意 CLI agent
+
+# 3) 让 agent 跑下面这条验证命令，再按第 2 步对号入座
+#    echo &quot;SHELL=$SHELL&quot;; uname -s; uname -a</code></pre> </div> <div class="verify-row" data-astro-cid-veda6jwn> <span class="v-label" data-astro-cid-veda6jwn>让 agent 跑的验证命令：</span> <code data-astro-cid-veda6jwn>echo &quot;SHELL=$SHELL&quot;; uname -s; uname -a</code> <button class="copy-btn" type="button" data-copy="echo &#34;SHELL=$SHELL&#34;; uname -s; uname -a" title="复制到剪贴板" data-astro-cid-74lkg7sv> <span class="copy-label" data-astro-cid-74lkg7sv>复制</span> </button>   </div> <p class="note" data-astro-cid-veda6jwn>
+但 <code data-astro-cid-veda6jwn>$SHELL</code> <strong data-astro-cid-veda6jwn>不持久化</strong>：它只存在于 niu 会话的后代进程里。
+            从开始菜单 / Explorer 启动的同一个 agent 拿到空 <code data-astro-cid-veda6jwn>$SHELL</code>，
+            回落 <code data-astro-cid-veda6jwn>which("bash")</code>——在装了 WSL 的机器上解析到
+<code data-astro-cid-veda6jwn>C:\Windows\System32\bash.exe</code>，命令就跑在 Linux 里。
+            所以还需要下面两步把结果钉住。
+</p> </div> </div> <div class="step" data-astro-cid-veda6jwn> <div class="step-no" aria-hidden="true" data-astro-cid-veda6jwn>2</div> <div class="step-body" data-astro-cid-veda6jwn> <h3 data-astro-cid-veda6jwn>第二步 · 看结果对号入座</h3> <p class="note" data-astro-cid-veda6jwn>把 agent 跑出的三行输出对照下面的签名表（默认收起，点开「原理」即看）：</p> <details class="principle" data-astro-cid-veda6jwn> <summary data-astro-cid-veda6jwn>原理：它怎么选 shell——uname 签名表</summary> <p class="principle-plain" data-astro-cid-veda6jwn>
+签名表用人话读：看到 <code data-astro-cid-veda6jwn>MSYS_NT</code> 就是已经在 niu 里（成功）；
+<code data-astro-cid-veda6jwn>MINGW64</code> 是掉进了 Git Bash；<code data-astro-cid-veda6jwn>Linux</code> 是掉进了 WSL；
+              命令不存在、<code data-astro-cid-veda6jwn>$SHELL</code> 为空是还停在 PowerShell/cmd。
+</p> <div class="table-wrap" data-astro-cid-veda6jwn> <table class="tbl" data-astro-cid-veda6jwn> <thead data-astro-cid-veda6jwn> <tr data-astro-cid-veda6jwn><th data-astro-cid-veda6jwn>你看到</th><th data-astro-cid-veda6jwn>实际 shell</th><th data-astro-cid-veda6jwn>下一步</th></tr> </thead> <tbody data-astro-cid-veda6jwn> <tr data-astro-cid-veda6jwn> <td data-astro-cid-veda6jwn><code data-astro-cid-veda6jwn>uname -s</code> = <code data-astro-cid-veda6jwn>MSYS_NT-…</code>，且 <code data-astro-cid-veda6jwn>uname -a</code> 结尾 <code data-astro-cid-veda6jwn>x86_64 Msys</code></td> <td data-astro-cid-veda6jwn><strong data-astro-cid-veda6jwn>niu</strong>（winuxcmd shim）</td> <td data-astro-cid-veda6jwn> <span class="m-chip good" data-astro-cid-veda6jwn>成功</span> <code data-astro-cid-veda6jwn>$SHELL</code> 已指向 <code data-astro-cid-veda6jwn>niu.exe</code>；要跨启动方式钉住就补块 a。
+<span class="row-note" data-astro-cid-veda6jwn>
+MSYS_NT 是我们有意伪装的兼容人格（uname 报 MSYS 让老脚本以为在 MSYS 里），
+                        并非真的 MSYS 运行时——niu 内部没有 MSYS。
+</span> </td> </tr> <tr data-astro-cid-veda6jwn> <td data-astro-cid-veda6jwn><code data-astro-cid-veda6jwn>uname -s</code> = <code data-astro-cid-veda6jwn>MINGW64_NT-…</code>，<code data-astro-cid-veda6jwn>MSYSTEM=MINGW64</code></td> <td data-astro-cid-veda6jwn><strong data-astro-cid-veda6jwn>Git Bash</strong>（Git for Windows 自家运行时）</td> <td data-astro-cid-veda6jwn>被探针型机制抢了：走<span class="m-chip" data-astro-cid-veda6jwn>机制③</span>（占位路径生效后，探针改打 niubash 的 <code data-astro-cid-veda6jwn>bash.exe</code>）或<span class="m-chip" data-astro-cid-veda6jwn>机制②</span>（显式指定），也可持久化 <code data-astro-cid-veda6jwn>$SHELL</code> 兜底。</td> </tr> <tr data-astro-cid-veda6jwn> <td data-astro-cid-veda6jwn><code data-astro-cid-veda6jwn>uname -s</code> = <code data-astro-cid-veda6jwn>Linux</code></td> <td data-astro-cid-veda6jwn><strong data-astro-cid-veda6jwn>WSL</strong>——agent 回落 <code data-astro-cid-veda6jwn>which("bash")</code> 命中 <code data-astro-cid-veda6jwn>System32\bash.exe</code></td> <td data-astro-cid-veda6jwn>中招最深的静默错壳：走<span class="m-chip" data-astro-cid-veda6jwn>机制②</span>或<span class="m-chip" data-astro-cid-veda6jwn>机制③</span>，并用<span class="m-chip" data-astro-cid-veda6jwn>机制①</span>（块 a）防回落。</td> </tr> <tr data-astro-cid-veda6jwn> <td data-astro-cid-veda6jwn><code data-astro-cid-veda6jwn>uname</code> 不存在，<code data-astro-cid-veda6jwn>$SHELL</code> 为空</td> <td data-astro-cid-veda6jwn><strong data-astro-cid-veda6jwn>PowerShell 或 cmd</strong>（用 <code data-astro-cid-veda6jwn>$PSVersionTable.PSVersion</code> vs <code data-astro-cid-veda6jwn>%COMSPEC%</code> 区分）</td> <td data-astro-cid-veda6jwn>安全但不兼容 bash 语法：走<span class="m-chip" data-astro-cid-veda6jwn>机制②</span>（VS Code 家族即块 b）。</td> </tr> </tbody> </table> </div> </details> <p class="note" data-astro-cid-veda6jwn>
+这套签名检查同样出现在 Cursor 官方支持帖里：修复的判定就是
+<code data-astro-cid-veda6jwn>uname -a</code> 结尾从 <code data-astro-cid-veda6jwn>microsoft-standard-WSL2</code> 变成
+<code data-astro-cid-veda6jwn>MINGW64_NT-…</code>——换成 niu 的目标则是 <code data-astro-cid-veda6jwn>MSYS_NT-…</code>（结尾 <code data-astro-cid-veda6jwn>x86_64 Msys</code>）。
+</p> </div> </div> <div class="step" data-astro-cid-veda6jwn> <div class="step-no" aria-hidden="true" data-astro-cid-veda6jwn>3</div> <div class="step-body" data-astro-cid-veda6jwn> <h3 data-astro-cid-veda6jwn>第三步 · 按机制给配置（三段可复制块）</h3> <div class="code-card" data-astro-cid-veda6jwn> <div class="code-head" data-astro-cid-veda6jwn> <span class="code-label" data-astro-cid-veda6jwn>块 a · 持久化 $SHELL（机制① · PowerShell · 用户级 · 免管理员）</span> <button class="copy-btn" type="button" data-copy="# 把 SHELL 写入用户环境变量（安装器同款做法：一处注册表值，免提权）
+# 路径按实际安装位置调整；默认装在 %LOCALAPPDATA%\Programs\Niubash
+[Environment]::SetEnvironmentVariable('SHELL', &#34;$env:LOCALAPPDATA\Programs\Niubash\niu.exe&#34;, 'User')
+
+# 撤销（与安装器卸载语义一致）：
+# [Environment]::SetEnvironmentVariable('SHELL', $null, 'User')
+
+# 注意：只对之后新开的进程生效——写完请重开终端 / agent" title="复制到剪贴板" data-astro-cid-74lkg7sv> <span class="copy-label" data-astro-cid-74lkg7sv>复制</span> </button>   </div> <pre data-astro-cid-veda6jwn><code data-astro-cid-veda6jwn># 把 SHELL 写入用户环境变量（安装器同款做法：一处注册表值，免提权）
+# 路径按实际安装位置调整；默认装在 %LOCALAPPDATA%\Programs\Niubash
+[Environment]::SetEnvironmentVariable(&#39;SHELL&#39;, &quot;$env:LOCALAPPDATA\Programs\Niubash\niu.exe&quot;, &#39;User&#39;)
+
+# 撤销（与安装器卸载语义一致）：
+# [Environment]::SetEnvironmentVariable(&#39;SHELL&#39;, $null, &#39;User&#39;)
+
+# 注意：只对之后新开的进程生效——写完请重开终端 / agent</code></pre> </div> <p class="note" data-astro-cid-veda6jwn>
+安装器本身也会把 <code data-astro-cid-veda6jwn>SHELL</code> 写进用户环境（卸载时移除）——这是
+            agents.md「Recommended order of work」的第 1 项：一个注册表值、无需提权，
+            覆盖最大一类 agent（所有 POSIX 风格 CLI），并让 <code data-astro-cid-veda6jwn>$SHELL</code>
+不再依赖启动方式。上面命令是同款做法的手动版。
+</p> <div class="code-card" data-astro-cid-veda6jwn> <div class="code-head" data-astro-cid-veda6jwn> <span class="code-label" data-astro-cid-veda6jwn>块 b · settings.json automationProfile（机制② · VS Code 家族通用）</span> <button class="copy-btn" type="button" data-copy="// VS Code 家族 settings.json（VS Code / Windsurf / Trae / ZCode，以及走编辑器
+// 终端或 automation profile 的 Cline、Roo Code、Kilo Code、Continue 等扩展）
+// path 换成你的实际安装路径，默认 %LOCALAPPDATA%\Programs\Niubash\niu.exe：
+&#34;terminal.integrated.automationProfile.windows&#34;: {
+  &#34;path&#34;: &#34;C:\\Users\\<你的用户名>\\AppData\\Local\\Programs\\Niubash\\niu.exe&#34;,
+  &#34;args&#34;: []
+}" title="复制到剪贴板" data-astro-cid-74lkg7sv> <span class="copy-label" data-astro-cid-74lkg7sv>复制</span> </button>   </div> <pre data-astro-cid-veda6jwn><code data-astro-cid-veda6jwn>// VS Code 家族 settings.json（VS Code / Windsurf / Trae / ZCode，以及走编辑器
+// 终端或 automation profile 的 Cline、Roo Code、Kilo Code、Continue 等扩展）
+// path 换成你的实际安装路径，默认 %LOCALAPPDATA%\Programs\Niubash\niu.exe：
+&quot;terminal.integrated.automationProfile.windows&quot;: {
+  &quot;path&quot;: &quot;C:\\Users\\&lt;你的用户名&gt;\\AppData\\Local\\Programs\\Niubash\\niu.exe&quot;,
+  &quot;args&quot;: []
+}</code></pre> </div> <p class="note" data-astro-cid-veda6jwn>
+通过 automation profile 外呼命令的 agent 会继承该配置（VS Code 家族的显式控制法）。
+            占位路径之外，把 profile 指到 <code data-astro-cid-veda6jwn>niu.exe</code> 是跳过 <code data-astro-cid-veda6jwn>bash.exe</code> 启动器一跳的写法。
+</p> <p class="warn-note" data-astro-cid-veda6jwn> <strong data-astro-cid-veda6jwn>Cursor 例外：</strong>Cursor 的 IDE agent 无视
+<code data-astro-cid-veda6jwn>terminal.integrated.defaultProfile.windows</code> 与
+<code data-astro-cid-veda6jwn>automationProfile.windows</code>，仍跑 PowerShell（变通是开启
+            Legacy Terminal Tool 设置）；其 Agent CLI 更是硬编码 PowerShell。详见
+<a href="/agents/cursor/" data-astro-cid-veda6jwn>Cursor 详情页</a>。
+</p> <div class="code-card" data-astro-cid-veda6jwn> <div class="code-head" data-astro-cid-veda6jwn> <span class="code-label" data-astro-cid-veda6jwn>块 c · 验证安装器占位的 Git 探针路径（机制③）</span> <button class="copy-btn" type="button" data-copy="# 安装器的可选提权步骤（管理员跑一次）会放置机制③所需的占位：
+#   C:\Program Files\Git\bin\bash.exe         <- Claude Code / VS Code 家族硬编码探针 1
+#   C:\Program Files (x86)\Git\bin\bash.exe   <- 第二候选路径
+#   C:\Program Files\Git\bin\sh.exe           <- 要求 bash 旁边有 sh 的工具
+# 验证占位是否到位（第一行应输出 True；第二行应输出 MSYS_NT-...）：
+Test-Path 'C:\Program Files\Git\bin\bash.exe'
+&#38; 'C:\Program Files\Git\bin\bash.exe' -c 'uname -s'" title="复制到剪贴板" data-astro-cid-74lkg7sv> <span class="copy-label" data-astro-cid-74lkg7sv>复制</span> </button>   </div> <pre data-astro-cid-veda6jwn><code data-astro-cid-veda6jwn># 安装器的可选提权步骤（管理员跑一次）会放置机制③所需的占位：
+#   C:\Program Files\Git\bin\bash.exe         &lt;- Claude Code / VS Code 家族硬编码探针 1
+#   C:\Program Files (x86)\Git\bin\bash.exe   &lt;- 第二候选路径
+#   C:\Program Files\Git\bin\sh.exe           &lt;- 要求 bash 旁边有 sh 的工具
+# 验证占位是否到位（第一行应输出 True；第二行应输出 MSYS_NT-...）：
+Test-Path &#39;C:\Program Files\Git\bin\bash.exe&#39;
+&amp; &#39;C:\Program Files\Git\bin\bash.exe&#39; -c &#39;uname -s&#39;</code></pre> </div> <p class="note" data-astro-cid-veda6jwn>
+这几个文件由<strong data-astro-cid-veda6jwn>安装器的可选提权步骤</strong>放置——需要管理员权限跑一次
+            （<code data-astro-cid-veda6jwn>Program Files</code> 不是用户 PATH 能写的地方），属「一次成本、全家受益」：
+            Claude Code 与 VS Code 家族的硬编码探针从此都打到 niubash 的启动器上。
+            该 <code data-astro-cid-veda6jwn>bash.exe</code> 不是 niu 本体，而是启动 <code data-astro-cid-veda6jwn>niu.exe</code> 子进程的启动器
+            （<code data-astro-cid-veda6jwn>agent → bash.exe → niu.exe</code>）：多花约 <strong data-astro-cid-veda6jwn>17.6 ms</strong>/次 <code data-astro-cid-veda6jwn>-c</code>
+调用（niubash#377）；历史上的「每条命令闪一个 console 窗口」问题（niubash#379）
+            已在 rubash#668 修复，随下一次 rubash 升级发布——升级后可顺手验证闪窗消失。
+</p> </div> </div> </section> <!-- ============ 4. 自查指引 ============ --> <section class="sec" id="diy" data-astro-cid-veda6jwn> <h2 data-astro-cid-veda6jwn>目录没列的 agent？自查三问</h2> <p class="lead" data-astro-cid-veda6jwn>
+已核验名单只有九个，而 agent 生态远不止。大多数 agent 的 shell 探测
+        藏在三处之一——按顺序问：
+</p> <ul class="qa-list" data-astro-cid-veda6jwn> <li class="qa" data-astro-cid-veda6jwn> <h3 data-astro-cid-veda6jwn>一问设置</h3> <p data-astro-cid-veda6jwn>
+翻它的文档、设置界面、配置文件 schema，搜 <code data-astro-cid-veda6jwn>shell</code>、<code data-astro-cid-veda6jwn>terminal</code>、
+<code data-astro-cid-veda6jwn>bash</code>、<code data-astro-cid-veda6jwn>profile</code> 字样；<code data-astro-cid-veda6jwn>--help</code> 里找 <code data-astro-cid-veda6jwn>--shell</code> 类旗标。
+            已核验 agent 的可配置点长这样：Zed → <code data-astro-cid-veda6jwn>terminal.shell.program</code>；
+            Claude Code → settings.json 里的 <code data-astro-cid-veda6jwn>CLAUDE_CODE_GIT_BASH_PATH</code>；
+            VS Code 家族 → <code data-astro-cid-veda6jwn>terminal.integrated.automationProfile.windows</code>；
+            DSH → <code data-astro-cid-veda6jwn>dsh plugin --profile web add @cmx666/dsh-niu-bundle@&lt;版本&gt;</code>。
+            找到即归入<strong data-astro-cid-veda6jwn>机制②</strong>，指到 <code data-astro-cid-veda6jwn>niu.exe</code> 或占位的 <code data-astro-cid-veda6jwn>bash.exe</code>。
+</p> </li> <li class="qa" data-astro-cid-veda6jwn> <h3 data-astro-cid-veda6jwn>二问代码</h3> <p data-astro-cid-veda6jwn>
+读得到源码或二进制的话，搜 <code data-astro-cid-veda6jwn>detect</code> / <code data-astro-cid-veda6jwn>shell</code> 字样。真实样本：
+            Cursor 的 <code data-astro-cid-veda6jwn>detectShellType()</code>、Gemini CLI 的 <code data-astro-cid-veda6jwn>getShellConfiguration()</code>、
+            Codex 的 <code data-astro-cid-veda6jwn>codex-rs/shell-command/src/shell_detect.rs</code>、VS Code 家族藏在
+<code data-astro-cid-veda6jwn>app.asar</code> 里的探针数组（硬编码 <code data-astro-cid-veda6jwn>C:\Program Files\Git\bin\bash.exe</code>
+与 x86 候选，再从 <code data-astro-cid-veda6jwn>which("git")</code> 反推）。看它<strong data-astro-cid-veda6jwn>读什么</strong>——
+            环境变量→机制①；配置字段→机制②；硬编码 Git 路径 / git 反推→机制③；
+            PATH 裸名→机制④——然后回第 2 节的表格接线。
+</p> </li> <li class="qa" data-astro-cid-veda6jwn> <h3 data-astro-cid-veda6jwn>三问死活</h3> <p data-astro-cid-veda6jwn>
+如果它无条件返回 PowerShell（Gemini CLI 现状：<code data-astro-cid-veda6jwn>getShellConfiguration()</code>
+在 Windows 上无 bash 分支），或硬编码 PowerShell（Cursor CLI 现状：
+<code data-astro-cid-veda6jwn>$SHELL</code> / <code data-astro-cid-veda6jwn>$COMSPEC</code> 都被无视）——配置救不了，
+            归为「暂不支持」，等上游开放 shell 路径再接。
+</p> </li> </ul> <div class="pr-cta" data-astro-cid-veda6jwn> <p data-astro-cid-veda6jwn> <strong data-astro-cid-veda6jwn>查明白了？欢迎提 PR</strong>把结论补进 <a href="/agents/" data-astro-cid-veda6jwn>/agents/ 目录</a>
+（agent 名、机制归类、配置方法、验证输出四件套）：
+<a href="https://github.com/unixwin/unixwin.dev" target="_blank" rel="noopener noreferrer" data-astro-cid-veda6jwn>github.com/unixwin/unixwin.dev ↗</a>。
+          agents.md 的「未核验」名单还很长——Amazon Q Developer CLI、Goose、Amp、OpenHands、
+          Devin……每一份实测侦察都算贡献。
+</p> </div> <p class="warn-note" data-astro-cid-veda6jwn> <strong data-astro-cid-veda6jwn>接线时别干这两件事</strong>（agents.md「Two things not to do」）：
+        一是别把 <code data-astro-cid-veda6jwn>winuxcmd\usr\bin</code> 加进 PATH——几百个名字，其中不少与 System32 撞名；
+        二是别去替换 <code data-astro-cid-veda6jwn>C:\Windows\System32\bash.exe</code>。
+</p> </section> <!-- ============ 5. Known traps ============ --> <section class="sec" id="traps" data-astro-cid-veda6jwn> <h2 data-astro-cid-veda6jwn>Known traps · 四条</h2> <ul class="trap-list" data-astro-cid-veda6jwn> <li class="trap" data-astro-cid-veda6jwn> <h3 data-astro-cid-veda6jwn>MSYSTEM 为空</h3> <p data-astro-cid-veda6jwn>
+niu 会话里 <code data-astro-cid-veda6jwn>MSYSTEM</code> 是空的。想靠它嗅探 MSYS 的工具（例如 Gemini CLI
+            社区提案的修法）根本看不见 niu；自己动手设它属于实验性行为——没测过，
+            还会改变其他 MSYS 感知工具的行为。
+<span class="src" data-astro-cid-veda6jwn>来源：<a href="https://unixwin.github.io/niubash/agents.html" target="_blank" rel="noopener noreferrer" data-astro-cid-veda6jwn>agents.md · Known traps 第 1 条</a></span> </p> </li> <li class="trap" data-astro-cid-veda6jwn> <h3 data-astro-cid-veda6jwn>uname 报 MSYS_NT 是有意兼容</h3> <p data-astro-cid-veda6jwn>
+winuxcmd shim 的 <code data-astro-cid-veda6jwn>uname</code> 会报 <code data-astro-cid-veda6jwn>MSYS_NT-…</code>——这是为了兼容
+<strong data-astro-cid-veda6jwn>故意设计</strong>的：凡按 <code data-astro-cid-veda6jwn>uname</code> 分支的工具都会把宿主判成 MSYS，
+            autotools 一类工具能明确观察到这一点。别当 bug 修。
+            换言之：MSYS_NT 是我们有意伪装的兼容人格（uname 报 MSYS 让老脚本以为在 MSYS 里），
+            并非真的 MSYS 运行时——niu 内部没有 MSYS。
+<span class="src" data-astro-cid-veda6jwn>来源：<a href="https://unixwin.github.io/niubash/agents.html" target="_blank" rel="noopener noreferrer" data-astro-cid-veda6jwn>agents.md · Known traps 第 2 条</a></span> </p> </li> <li class="trap" data-astro-cid-veda6jwn> <h3 data-astro-cid-veda6jwn>WSL bash 静默跑 Linux</h3> <p data-astro-cid-veda6jwn>
+解析到 Windows 自带 WSL 启动器的 <code data-astro-cid-veda6jwn>bash</code> 会启动 Linux 里的 bash，
+<strong data-astro-cid-veda6jwn>全程没有任何报错</strong>——agent 只是安静地把你的命令跑在了另一个操作系统上。
+            这就是第二步里 <code data-astro-cid-veda6jwn>uname -s = Linux</code> 的由来。
+<span class="src" data-astro-cid-veda6jwn>来源：<a href="https://unixwin.github.io/niubash/agents.html" target="_blank" rel="noopener noreferrer" data-astro-cid-veda6jwn>agents.md · Known traps 第 4 条</a></span> </p> </li> <li class="trap" data-astro-cid-veda6jwn> <h3 data-astro-cid-veda6jwn>System32 搜索序</h3> <p data-astro-cid-veda6jwn>
+裸名 <code data-astro-cid-veda6jwn>bash</code> 交给 CreateProcess 时搜索序是：应用目录 → 当前目录 →
+            系统目录 → Windows 目录 → PATH。系统目录永远排在 PATH 前面，所以用户级
+            PATH 抢不过 <code data-astro-cid-veda6jwn>System32\bash.exe</code>——实测 <code data-astro-cid-veda6jwn>subprocess(['bash', ...])</code>
+就这样落进 WSL，而 <code data-astro-cid-veda6jwn>cmd /c bash</code> 与 PowerShell <code data-astro-cid-veda6jwn>&amp; bash</code>
+由 shell 自行解析、PATH 说了算。
+<span class="src" data-astro-cid-veda6jwn>来源：<a href="https://unixwin.github.io/niubash/agents.html" target="_blank" rel="noopener noreferrer" data-astro-cid-veda6jwn>agents.md · Why PATH cannot win against System32</a></span> </p> </li> </ul> </section> <!-- ============ 6. 来源 ============ --> <section class="sec" data-astro-cid-veda6jwn> <h2 data-astro-cid-veda6jwn>来源</h2> <ul class="sources" data-astro-cid-veda6jwn> <li data-astro-cid-veda6jwn>
+事实唯一来源：<a href="https://unixwin.github.io/niubash/agents.html" target="_blank" rel="noopener noreferrer" data-astro-cid-veda6jwn>Coding agents on Windows, and the shell they run ↗</a>
+（niubash 仓库 <code data-astro-cid-veda6jwn>docs/src/agents.md</code> 线上版）——本页四机制、验证签名表、
+          路径归属与全部陷阱均出自该文。
+</li> <li data-astro-cid-veda6jwn>该文核验环境：niu 1.4.0、niu-git 2.55.0.5（flat 布局）、Git for Windows 2.50.1、装有 WSL2 发行版；核验日期 2026-10-16。</li> <li class="back" data-astro-cid-veda6jwn> <a href="/agents/" data-astro-cid-veda6jwn>← 返回 Agent 目录</a>：opencode、Claude Code、Codex、VS Code 家族、
+          Zed、DSH、Cursor、Gemini CLI、Aider 各有专用换壳页。
+</li> </ul> </section> </main> <footer class="site-footer" data-astro-cid-gcn2mc3v> <div class="container footer-grid" data-astro-cid-gcn2mc3v> <div class="footer-col about" data-astro-cid-gcn2mc3v> <p class="brand" data-astro-cid-gcn2mc3v>UNIXWIN</p> <p class="blurb" data-astro-cid-gcn2mc3v>AI-native bash 家族 —— 真 bash 语法、真 Unix 命令、原生 Windows / Linux / macOS。</p> <p class="lang-line" data-astro-cid-gcn2mc3v> <span class="lang-label" data-astro-cid-gcn2mc3v>语言</span> <span class="lang-switch" role="group" aria-label="Language / 语言" data-astro-cid-r2b4e7hz> <span class="ls-btn is-current" aria-current="true" title="中文" data-astro-cid-r2b4e7hz>
+中
+</span> <button class="ls-btn" type="button" data-lang-go="/en/agents/universal/" data-lang-set="en" title="English" data-astro-cid-r2b4e7hz>
+EN
+</button> </span>   </p> </div> <nav class="footer-col" aria-label="产品" data-astro-cid-gcn2mc3v> <h3 data-astro-cid-gcn2mc3v>产品</h3> <a href="/#niubash" data-astro-cid-gcn2mc3v>niubash</a><a href="/#winuxcmd" data-astro-cid-gcn2mc3v>WinuxCmd</a><a href="/#rubash" data-astro-cid-gcn2mc3v>rubash</a><a href="/#niu-git" data-astro-cid-gcn2mc3v>niu-git</a><a href="/#wpm" data-astro-cid-gcn2mc3v>wpm</a><a href="/#oh-my-niu" data-astro-cid-gcn2mc3v>oh-my-niu</a> </nav> <nav class="footer-col" aria-label="资源" data-astro-cid-gcn2mc3v> <h3 data-astro-cid-gcn2mc3v>资源</h3> <a href="https://github.com/unixwin" target="_blank" rel="noopener noreferrer" data-astro-cid-gcn2mc3v>GitHub 组织</a> <a href="https://unixwin.github.io/niubash/" target="_blank" rel="noopener noreferrer" data-astro-cid-gcn2mc3v>文档</a> <a href="/changelog/" data-astro-cid-gcn2mc3v>更新日志</a> <a href="/llms.txt" data-astro-cid-gcn2mc3v>llms.txt</a> <a href="/privacy/" data-astro-cid-gcn2mc3v>隐私政策</a> </nav> </div> <div class="container footer-bottom" data-astro-cid-gcn2mc3v> <span data-astro-cid-gcn2mc3v>© 2026 UNIXWIN · MIT License</span> <span class="divider" data-astro-cid-gcn2mc3v>·</span> <a href="https://github.com/unixwin/unixwin.dev" target="_blank" rel="noopener noreferrer" data-astro-cid-gcn2mc3v>本站源码</a> </div> </footer>   </body></html> 

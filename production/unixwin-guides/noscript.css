@@ -1,0 +1,7 @@
+/* Keep the English articles, release links, all status groups and benchmark panels available. */
+.locale, #theme, #menu, [data-copy], .choices { display:none }
+@media(max-width:860px) {
+  .layout { display:flex; flex-direction:column; gap:0 }
+  main { order:-1; width:100% }
+  .rail { display:block; position:static; max-height:none; width:100%; border-top:1px solid var(--line) }
+}

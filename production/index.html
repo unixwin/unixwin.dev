@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow"><meta name="referrer" content="no-referrer">
+<title>UNIXWIN — Native Bash for Windows, Linux and macOS</title>
+<link rel="canonical" href="https://unixwin.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UNIXWIN">
+<meta property="og:url" content="https://unixwin.dev/">
+<meta property="og:title" content="UNIXWIN — Native Bash for Windows, Linux and macOS">
+<meta property="og:description" content="Meet niubash, a native Bash shell for Windows, Linux and macOS. Explore Git, pipelines and AI coding tools.">
+<meta name="description" content="Meet niubash, a native Bash shell for Windows, Linux and macOS. Explore Git, pipelines and AI coding tools.">
+<link rel="icon" href="./unixwin-home-d3f5f5c941/favicon.svg">
+<!-- DM Sans / SIL Open Font License. See unixwin-home-d3f5f5c941/OFL.txt -->
+<link rel="stylesheet" href="./unixwin-home-d3f5f5c941/style.css">
+<noscript><link rel="stylesheet" href="./unixwin-home-d3f5f5c941/noscript.css"></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+<header>
+<div class="wrap bar"><a class="logo" href="#top" aria-label="UNIXWIN home" data-en="UNIXWIN home" data-zh="UNIXWIN 首页"><i aria-hidden="true">$_</i>UNIXWIN</a>
+<nav id="menu" aria-label="Main" data-en="Main" data-zh="主导航"><a href="#workflow"><span class="en">Workflow</span><span class="zh">使用体验</span></a><a href="#install"><span class="en">Install</span><span class="zh">安装</span></a><a href="https://unixwin.dev/agents/"><span class="en">AI agents</span><span class="zh">AI 助手</span></a><a href="https://unixwin.dev/docs/"><span class="en">Docs</span><span class="zh">文档</span></a><a href="https://unixwin.dev/benchmarks/"><span class="en">Benchmarks</span><span class="zh">基准测试</span></a><a href="https://github.com/unixwin" class="mobileRepo"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.7 1.4 3.4 1.1.1-.8.4-1.4.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.2 2.8.1 3.1.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></svg>GitHub</a></nav>
+<div class="prefs">
+<div class="langs" role="group" aria-label="Language" data-en="Language" data-zh="语言">
+<button lang="en" aria-pressed="true" data-lang="en" aria-label="English">EN</button>
+<button lang="zh-CN" aria-pressed="false" data-lang="zh-CN" aria-label="简体中文">中文</button></div>
+<button class="icon" type="button" id="theme" aria-pressed="false" aria-label="Dark theme" data-en="Dark theme" data-zh="深色主题"><svg aria-hidden="true" viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="moon"><path d="M21 13a9.2 9.2 0 1 1-10-10A7.5 7.5 0 0 0 21 13Z"/></svg></button>
+<a class="repo" href="https://github.com/unixwin" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.7 1.4 3.4 1.1.1-.8.4-1.4.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.2 2.8.1 3.1.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6"/></svg><span>GitHub</span></a></div>
+<button class="icon hamburger" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-en="Menu" data-zh="菜单"><svg aria-hidden="true" viewBox="0 0 24 24" class="lines"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="close"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="scene" aria-hidden="true"><img alt="" class="day" src="./unixwin-home-d3f5f5c941/day.png"><img alt="" class="stars" src="./unixwin-home-d3f5f5c941/night.png"></div>
+<div class="wrap intro">
+<h1 id="hero-title"><span class="en">Bash that feels<br><em>like home.</em></span><span class="zh">换个系统，<br><em>还是熟悉的 Bash。</em></span></h1>
+<p class="lead"><span class="en">niubash runs natively on Windows, Linux, and macOS. Turn your everyday Bash commands into scripts you can share with teammates and AI coding agents.</span><span class="zh">niubash 在 Windows、Linux 和 macOS 上原生运行。把每天敲的 Bash 命令写成脚本，和队友及 AI 编程助手共享。</span></p>
+<div class="ctas"><a class="bt main" href="#install"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg><span class="en">Install niubash</span><span class="zh">安装 niubash</span></a><a class="bt" href="https://unixwin.dev/docs/quickstart/"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14"/></svg><span class="en">Quickstart</span><span class="zh">快速上手</span></a></div>
+<div class="platform" role="group" aria-label="Installation by platform" data-en="Installation by platform" data-zh="按平台安装"><a href="#install-windows" data-jump="0" aria-label="Install for Windows" data-en="Install for Windows" data-zh="Windows 安装方式"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path stroke="none" fill="currentColor" d="M1 2h10v9H1zM13 2h10v9H13zM1 13h10v9H1zM13 13h10v9H13z"/></svg>Windows</a><a href="#install-linux" data-jump="1" aria-label="Install for Linux" data-en="Install for Linux" data-zh="Linux 安装方式"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path fill="currentColor" stroke="none" d="M12 1C7 1 7.7 5.4 7 9c-.4 2.3-3.5 4.2-3.5 8.1L2 19q-1 2 1 2.2L8.2 23l2-.9h3.6l2.1.9 5.2-1.8q2-.5 1-2.2l-1.5-1.8c0-3.6-3-6-3.5-8.5C16.5 5.2 17 1 12 1Z"/><path stroke="var(--paper)" fill="var(--paper)" stroke-width=".6" d="M9.1 10.7q3 2.8 5.7 0c0 1.6 3.2 3.8 2.2 6q-1.8.2-2.5 3.3h-5Q8.6 17 7 16.7c-.7-2.1 2-4.3 2.1-6Z"/><g stroke="none" fill="var(--paper)"><ellipse cx="10.1" cy="6" rx="1.2" ry="1.7"/><ellipse cx="13.9" cy="6" rx="1.2" ry="1.7"/><path d="m9 9 3-1.6L15 9l-3 1.6Z"/></g></svg>Linux</a><a href="#install-macos" data-jump="2" aria-label="Install for macOS" data-en="Install for macOS" data-zh="macOS 安装方式"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path fill="currentColor" stroke="none" d="M17.1.8c.2 1.7-1 4.4-4.7 4.8-.4-2.2 2.5-4.8 4.7-4.8M20.7 7.9a5.55 5.55 0 0 0-4.35-2.3c-1.9-.12-3.3 1-4.4 1s-2.53-1-4.18-.95C4.5 5.8 2.2 8.75 2.2 12.4c0 4.6 3.7 10.9 6.2 10.9 1.43-.05 2.23-.94 3.9-.94 1.6 0 2.6.94 4 .94 1.95-.1 4-3.5 5.05-6.3-4.98-1.81-5.4-6.8-.65-9.1Z"/></svg>macOS</a></div>
+</div></section>
+<section class="pad" id="workflow" aria-labelledby="work-title">
+<div class="split wrap">
+<div>
+<div class="kicker"><span class="en">Inside niubash</span><span class="zh">使用体验</span></div>
+<h2 id="work-title"><span class="en">Your tools, in one shell.</span><span class="zh">把常用工具串起来。</span></h2>
+<div class="ideas" role="group" aria-label="Choose an example" data-en="Choose an example" data-zh="选择示例">
+<button class="idea" aria-pressed="true" data-example="0" aria-controls="sample-0"><strong><svg aria-hidden="true" viewBox="0 0 24 24" class=""><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 3v12m0 0c0-6 12-1 12-6"/></svg><span class="en">See your branch as you work</span><span class="zh">随时看见当前分支</span></strong><span class="desc"><span class="en">Open a Git project in niu. The prompt shows your branch, and a star marks changes in the working tree.</span><span class="zh">用 niu 打开 Git 项目，提示符里就能看到当前分支。工作区有改动时，分支名旁会亮起星号。</span></span></button>
+<button class="idea" aria-pressed="false" data-example="1" aria-controls="sample-1"><strong><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg><span class="en">Chain commands with a pipe</span><span class="zh">用管道串起熟悉的命令</span></strong><span class="desc"><span class="en">Send a list to sort -u to see each entry once. Use WinuxCmd on Windows and system tools on Linux and macOS.</span><span class="zh">把列表交给 sort 排序去重。Windows 版自带 WinuxCmd 命令集，Linux 和 macOS 直接调用系统工具。</span></span></button>
+<button class="idea" aria-pressed="false" data-example="2" aria-controls="sample-2"><strong><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-13-2 16"/></svg><span class="en">Call Windows tools from Bash</span><span class="zh">在 Bash 中调用 Windows 程序</span></strong><span class="desc"><span class="en">Pass a switch like /c to cmd.exe and keep a route like /api/users intact. Try the example in niu on Windows.</span><span class="zh">在 Windows 版 niu 中直接调用 cmd.exe。程序能识别 /c 开关，也能原样收到 /api/users 这样的路由。</span></span></button>
+<button class="idea" aria-pressed="false" data-example="3" aria-controls="sample-3"><strong><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M10 4c1.5 6 2.2 7 8 8.7-5.8 1.6-6.5 2.4-8 8.3-1.6-5.9-2.4-6.7-8-8.3C7.6 11 8.4 10 10 4ZM19 2v6m-3-3h6"/></svg><span class="en">Share your shell with a coding agent</span><span class="zh">让编程助手找到你的 Shell</span></strong><span class="desc"><span class="en">Start OpenCode inside niu. It reads $SHELL to find the shell you’re using.</span><span class="zh">在 niu 里启动 OpenCode，它会读取 $SHELL，找到你正在用的 Shell。</span></span></button></div>
+</div>
+<div aria-live="polite">
+<figure id="sample-0" class="sample" >
+<div class="terminal">
+<div class="row termbar">
+<div class="lights"></div><span>niu&nbsp; / &nbsp;atlas</span><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></div>
+<pre><code><b>~/atlas</b> <u>(main*)</u>
+<b>$</b> git status <i>--short</i>
+<span class="muted"> M src/main.rs
+?? notes.md</span>
+
+<b>~/atlas</b> <u>(main*)</u>
+<b>$</b> <span class="cursor" aria-hidden="true"></span></code></pre>
+<div class="termfoot row"><span class="en">Example session</span><span class="zh">会话示例</span>
+<button class="copy" data-copy="git status --short" aria-label="Copy command" data-en="Copy command" data-zh="复制命令"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg><span><span class="en">Copy</span><span class="zh">复制</span></span></button></div>
+</div>
+<figcaption><a class="inline" href="https://unixwin.dev/docs/quickstart/#git-prompt"><span class="en">Read the Git prompt guide</span><span class="zh">了解 Git 提示符</span></a></figcaption></figure>
+<figure id="sample-1" class="sample" hidden>
+<div class="terminal">
+<div class="row termbar">
+<div class="lights"></div><span>niu&nbsp; / &nbsp;atlas</span><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></div>
+<pre><code><b>~/atlas</b> <u>(main)</u>
+<b>$</b> printf <i>'%s\n'</i> test build test <u>|</u> sort <i>-u</i>
+<span class="muted">build
+test</span>
+
+<b>~/atlas</b> <u>(main)</u>
+<b>$</b> <span class="cursor" aria-hidden="true"></span></code></pre>
+<div class="termfoot row"><span class="en">Example session</span><span class="zh">会话示例</span>
+<button class="copy" data-copy="printf &#x27;%s\n&#x27; test build test | sort -u" aria-label="Copy command" data-en="Copy command" data-zh="复制命令"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg><span><span class="en">Copy</span><span class="zh">复制</span></span></button></div>
+</div>
+<figcaption><a class="inline" href="https://unixwin.dev/docs/#what-ships"><span class="en">Explore the bundled tools</span><span class="zh">查看随包工具</span></a></figcaption></figure>
+<figure id="sample-2" class="sample" hidden>
+<div class="terminal">
+<div class="row termbar">
+<div class="lights"></div><span>niu&nbsp; / &nbsp;atlas</span><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></div>
+<pre><code><b>~/atlas</b> <u>(main)</u>
+<b>$</b> cmd <i>/c</i> echo /api/users
+<span class="muted">/api/users</span>
+
+<b>~/atlas</b> <u>(main)</u>
+<b>$</b> <span class="cursor" aria-hidden="true"></span></code></pre>
+<div class="termfoot row"><span class="en">Example session</span><span class="zh">会话示例</span>
+<button class="copy" data-copy="cmd /c echo /api/users" aria-label="Copy command" data-en="Copy command" data-zh="复制命令"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg><span><span class="en">Copy</span><span class="zh">复制</span></span></button></div>
+</div>
+<figcaption><a class="inline" href="https://unixwin.dev/docs/quickstart/#paths"><span class="en">Explore Windows paths</span><span class="zh">了解 Windows 路径规则</span></a></figcaption></figure>
+<figure id="sample-3" class="sample" hidden>
+<div class="terminal">
+<div class="row termbar">
+<div class="lights"></div><span>niu&nbsp; / &nbsp;atlas</span><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></div>
+<pre><code><b>~/atlas</b> <u>(main)</u>
+<b>$</b> echo <i>"$SHELL"</i>
+<span class="muted">/home/aria/niubash/bin/niu</span>
+
+<b>~/atlas</b> <u>(main)</u>
+<b>$</b> <span class="cursor" aria-hidden="true"></span></code></pre>
+<div class="termfoot row"><span class="en">Example session</span><span class="zh">会话示例</span>
+<button class="copy" data-copy="echo &quot;$SHELL&quot;" aria-label="Copy command" data-en="Copy command" data-zh="复制命令"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg><span><span class="en">Copy</span><span class="zh">复制</span></span></button></div>
+</div>
+<figcaption><a class="inline" href="https://unixwin.dev/agents/"><span class="en">Find your agent’s setup guide</span><span class="zh">查看 AI 助手接入目录</span></a></figcaption></figure></div></div>
+</section>
+<section class="pad" id="install" tabindex="-1" aria-labelledby="install-title">
+<div class="wrap">
+<div class="row insthead">
+<div>
+<div class="kicker"><span class="en">Get started</span><span class="zh">开始使用</span></div>
+<h2 id="install-title"><span class="en">Install niubash</span><span class="zh">安装 niubash</span></h2></div>
+<div class="osTabs" role="group" aria-label="Operating system" data-en="Operating system" data-zh="操作系统">
+<button data-os="0" aria-pressed="true" aria-controls="package-0"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path stroke="none" fill="currentColor" d="M1 2h10v9H1zM13 2h10v9H13zM1 13h10v9H1zM13 13h10v9H13z"/></svg>Windows</button>
+<button data-os="1" aria-pressed="false" aria-controls="package-1"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path fill="currentColor" stroke="none" d="M12 1C7 1 7.7 5.4 7 9c-.4 2.3-3.5 4.2-3.5 8.1L2 19q-1 2 1 2.2L8.2 23l2-.9h3.6l2.1.9 5.2-1.8q2-.5 1-2.2l-1.5-1.8c0-3.6-3-6-3.5-8.5C16.5 5.2 17 1 12 1Z"/><path stroke="var(--paper)" fill="var(--paper)" stroke-width=".6" d="M9.1 10.7q3 2.8 5.7 0c0 1.6 3.2 3.8 2.2 6q-1.8.2-2.5 3.3h-5Q8.6 17 7 16.7c-.7-2.1 2-4.3 2.1-6Z"/><g stroke="none" fill="var(--paper)"><ellipse cx="10.1" cy="6" rx="1.2" ry="1.7"/><ellipse cx="13.9" cy="6" rx="1.2" ry="1.7"/><path d="m9 9 3-1.6L15 9l-3 1.6Z"/></g></svg>Linux</button>
+<button data-os="2" aria-pressed="false" aria-controls="package-2"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path fill="currentColor" stroke="none" d="M17.1.8c.2 1.7-1 4.4-4.7 4.8-.4-2.2 2.5-4.8 4.7-4.8M20.7 7.9a5.55 5.55 0 0 0-4.35-2.3c-1.9-.12-3.3 1-4.4 1s-2.53-1-4.18-.95C4.5 5.8 2.2 8.75 2.2 12.4c0 4.6 3.7 10.9 6.2 10.9 1.43-.05 2.23-.94 3.9-.94 1.6 0 2.6.94 4 .94 1.95-.1 4-3.5 5.05-6.3-4.98-1.81-5.4-6.8-.65-9.1Z"/></svg>macOS</button></div></div>
+<div class="instbox">
+<div aria-live="polite">
+<div class="inst" id="package-0" >
+<div id="install-windows">
+<h3><span class="en">Windows with WinGet</span><span class="zh">用 WinGet 安装 Windows 版</span></h3><p><span class="en">Run this command in PowerShell. WinuxCmd and niu-git come with the Windows package.</span><span class="zh">在 PowerShell 中运行下方命令。Windows 版随包带有 Unix 命令集 WinuxCmd 和原生 Git 工具 niu-git。</span></p>
+<div class="command"><code>winget install --id Unixwin.Niubash</code>
+<button class="copy" data-copy="winget install --id Unixwin.Niubash" aria-label="Copy command" data-en="Copy command" data-zh="复制命令"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg><span><span class="en">Copy</span><span class="zh">复制</span></span></button></div><a class="inline" href="https://unixwin.dev/docs/quickstart/#install"><span class="en">PowerShell installer guide</span><span class="zh">查看 PowerShell 安装指南</span></a></div>
+<div>
+<h3><span class="en">Portable builds</span><span class="zh">便携版下载</span> · v1.5.8</h3><p><span class="en">Choose a ZIP for your processor. Extract it and launch niu.exe.</span><span class="zh">按处理器架构下载 ZIP 文件，解压后运行 niu.exe。</span></p>
+<div class="download"><a href="https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-win-x64.zip" aria-label="Download Windows x64" data-en="Download Windows x64" data-zh="下载 Windows x64"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>x64</a><a href="https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-win-arm64.zip" aria-label="Download Windows ARM64" data-en="Download Windows ARM64" data-zh="下载 Windows ARM64"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>ARM64</a></div></div></div>
+<div class="inst" id="package-1" hidden>
+<div id="install-linux">
+<h3><span class="en">Linux with APT</span><span class="zh">用 APT 安装 Linux 版</span></h3><p><span class="en">For Ubuntu 22.04+ or Debian 12+, add the signed UNIXWIN repository and update the package index. Then install niubash.</span><span class="zh">使用 Ubuntu 22.04+ 或 Debian 12+ 时，先按指南添加 UNIXWIN 的签名软件源并更新软件包索引，再安装 niubash。</span></p><a class="inline" href="https://unixwin.dev/docs/quickstart/#install"><span class="en">Set up the APT repository</span><span class="zh">查看 APT 软件源配置</span></a>
+<div class="command"><code>sudo apt install niubash</code>
+<button class="copy" data-copy="sudo apt install niubash" aria-label="Copy command" data-en="Copy command" data-zh="复制命令"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg><span><span class="en">Copy</span><span class="zh">复制</span></span></button></div></div>
+<div>
+<h3><span class="en">Portable builds</span><span class="zh">便携版下载</span> · v1.5.8</h3><p><span class="en">For Linux with glibc 2.35+, extract the .tar.gz archive and add the folder containing niu to PATH.</span><span class="zh">在配有 glibc 2.35+ 的 Linux 系统上，解压 .tar.gz 文件，把 niu 所在目录加入 PATH。</span></p>
+<div class="download"><a href="https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-linux-x86_64.tar.gz" aria-label="Download Linux x86_64" data-en="Download Linux x86_64" data-zh="下载 Linux x86_64"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>x86_64</a><a href="https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-linux-aarch64.tar.gz" aria-label="Download Linux aarch64" data-en="Download Linux aarch64" data-zh="下载 Linux aarch64"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>aarch64</a></div></div></div>
+<div class="inst" id="package-2" hidden>
+<div id="install-macos">
+<h3><span class="en">Choose your Mac chip</span><span class="zh">在 Mac 上确认芯片类型</span></h3><p><span class="en">Open About This Mac from the Apple menu. Choose Apple Silicon for an M-series chip, or Intel for an Intel processor.</span><span class="zh">在苹果菜单中打开“关于本机”。M 系列芯片请选择 Apple Silicon，英特尔处理器请选择 Intel。</span></p><a class="inline" href="https://unixwin.dev/docs/quickstart/#install"><span class="en">Read the macOS setup guide</span><span class="zh">查看 macOS 安装指南</span></a></div>
+<div>
+<h3><span class="en">Portable builds</span><span class="zh">便携版下载</span> · v1.5.8</h3><p><span class="en">Extract the .tar.gz archive. Add the directory containing niu to PATH so you can open it from your terminal.</span><span class="zh">解压 .tar.gz 文件，把 niu 所在目录加入 PATH，就能在终端里直接启动它。</span></p>
+<div class="download"><a href="https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-macos-aarch64.tar.gz" aria-label="Download macOS Apple Silicon" data-en="Download macOS Apple Silicon" data-zh="下载 macOS Apple Silicon"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>Apple Silicon</a><a href="https://github.com/unixwin/niubash/releases/download/v1.5.8/niubash-v1.5.8-macos-x86_64.tar.gz" aria-label="Download macOS Intel" data-en="Download macOS Intel" data-zh="下载 macOS Intel"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></svg>Intel</a></div></div></div></div>
+<div class="verify"><p><span class="en">Check your version in a new terminal, then run <code>niu</code> to start a session.</span><span class="zh">打开新终端查看版本，再运行 <code>niu</code> 开始会话。</span></p>
+<div class="command"><code>niu --version</code>
+<button class="copy" data-copy="niu --version" aria-label="Copy command" data-en="Copy command" data-zh="复制命令"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg><span><span class="en">Copy</span><span class="zh">复制</span></span></button></div></div></div>
+<div class="resources"><a class="inline" href="https://github.com/unixwin/niubash/releases/latest"><span class="en">Latest release</span><span class="zh">最新发布</span></a><a class="inline" href="https://github.com/unixwin/niubash/releases/download/v1.5.8/SHA256SUMS"><span class="en">v1.5.8 checksums</span><span class="zh">v1.5.8 校验清单</span></a><a class="inline" href="https://unixwin.dev/docs/quickstart/#first-run"><span class="en">First run guide</span><span class="zh">首次运行指南</span></a></div>
+</div></section>
+<section class="pad" id="faq" aria-labelledby="faq-title">
+<div class="wrap faq">
+<div>
+<div class="kicker"><span class="en">FAQ</span><span class="zh">常见问题</span></div>
+<h2 id="faq-title"><span class="en">A closer look</span><span class="zh">进一步了解</span></h2><a class="inline" href="https://unixwin.dev/docs/"><span class="en">Browse the docs</span><span class="zh">浏览文档</span></a></div>
+<div>
+<details><summary><span class="en">How do niubash, niu and rubash fit together?</span><span class="zh">niubash、niu 和 rubash 有什么关系？</span></summary><p><span class="en">niubash is the shell you install. Type <code>niu</code> to open it. Under the hood, rubash implements Bash syntax in Rust and can also power programs that embed a shell.</span><span class="zh">niubash 是你安装的 Shell，输入 <code>niu</code> 就能启动。底层的 rubash 用 Rust 实现 Bash 语法，也能嵌入其他程序。</span></p><a class="inline" href="https://unixwin.dev/docs/"><span class="en">Read the architecture overview</span><span class="zh">了解各组件的分工</span></a></details>
+<details><summary><span class="en">Which tools come with Windows?</span><span class="zh">Windows 版带有哪些工具？</span></summary><p><span class="en">WinuxCmd brings commands like grep, sed and awk to Windows. Use niu-git for your repository and the built-in wpm package manager to add more command-line tools.</span><span class="zh">WinuxCmd 提供 grep、sed 和 awk 等命令。你可以用 niu-git 管理代码仓库，用内置的 wpm 包管理器安装更多命令行工具。</span></p><a class="inline" href="https://unixwin.dev/docs/quickstart/#paths"><span class="en">See Windows path examples</span><span class="zh">查看 Windows 路径示例</span></a></details>
+<details><summary><span class="en">How can I make the prompt my own?</span><span class="zh">怎样定制自己的终端？</span></summary><p><span class="en">Save aliases like <code>alias gst='git status'</code> in <code>~/.niubashrc</code>. Each interactive session loads them. Explore oh-my-niu for themes and plugins.</span><span class="zh">把 <code>alias gst='git status'</code> 这样的别名写进 <code>~/.niubashrc</code>，每次进入交互会话时就会自动加载。还可以用 oh-my-niu 设置主题和插件。</span></p><a class="inline" href="https://unixwin.dev/docs/quickstart/#config"><span class="en">Customize your shell</span><span class="zh">查看配置示例</span></a></details>
+<details><summary><span class="en">How do I connect my AI coding tools?</span><span class="zh">怎样接入 AI 编程工具？</span></summary><p><span class="en">Each tool has its own setup. OpenCode reads <code>$SHELL</code>. On Windows, Claude Code can use the path to the bundled <code>bash.exe</code>. The directory covers each tool’s settings and verification steps.</span><span class="zh">每款工具都有对应的接入方法。OpenCode 读取 <code>$SHELL</code>。在 Windows 上，Claude Code 可以配置随包提供的 <code>bash.exe</code> 路径。接入目录列出了各工具的设置与验证步骤。</span></p><a class="inline" href="https://unixwin.dev/agents/#claude-code"><span class="en">Explore the agent directory</span><span class="zh">浏览 AI 助手目录</span></a></details></div></div></section></main>
+<footer>
+<div class="wrap row">
+<div><a class="logo" href="#top" aria-label="UNIXWIN home" data-en="UNIXWIN home" data-zh="UNIXWIN 首页"><i aria-hidden="true">$_</i>UNIXWIN</a><p class="license"><span class="en">Open source under the MIT License</span><span class="zh">基于 MIT 协议开源</span></p></div>
+<div class="footlinks"><a href="https://unixwin.dev/docs/"><span class="en">Docs</span><span class="zh">文档</span></a><a href="https://unixwin.dev/agents/"><span class="en">AI agents</span><span class="zh">AI 助手</span></a><a href="https://unixwin.dev/benchmarks/"><span class="en">Benchmarks</span><span class="zh">基准测试</span></a><a href="#install"><span class="en">Install</span><span class="zh">安装</span></a><a href="#faq"><span class="en">FAQ</span><span class="zh">常见问题</span></a><a href="https://github.com/unixwin/niubash/releases"><span class="en">Releases</span><span class="zh">版本记录</span></a><a href="https://github.com/unixwin/niubash"><span class="en">GitHub</span><span class="zh">GitHub</span></a></div>
+</div></footer>
+<div role="status" id="toast"></div>
+<script src="./unixwin-home-d3f5f5c941/app.js"></script>
+</body></html>

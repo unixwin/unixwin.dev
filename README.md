@@ -1,5 +1,11 @@
 # unixwin.dev — UNIXWIN 官网
 
+> **⚠ 当前线上版本不在 src/ 里。** 线上新版（2026-12-25 上线）的完整静态站已落仓在
+> [`production/`](production/)，那是线上版本的单一事实源；部署与回滚规则见
+> [`production/README.md`](production/README.md)。在新版设计移植回 Astro 源码之前，
+> **禁止用 `npm run build` 的产物整站部署**——2026-12-29 已经这样把新版盖回过一次旧版。
+
+
 [UNIXWIN](https://github.com/unixwin) 的官网工程，开源地址：
 <https://github.com/unixwin/unixwin.dev>，线上地址 <https://unixwin.dev>。
 

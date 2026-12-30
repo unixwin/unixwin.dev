@@ -1,0 +1,1 @@
+import{j as t,c as o}from"./i18n.B_eIDUlB.js";import"./index.DhY--VwN.js";function e({className:a,...r}){return t.jsx("div",{"data-slot":"card",className:o("bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",a),...r})}function n({className:a,...r}){return t.jsx("div",{"data-slot":"card-content",className:o("px-6",a),...r})}export{e as C,n as a};

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <title>Niuling — niubash Character Key Art</title>
+  <defs>
+    <path id="torso-silhouette" d="M 500,332 C 572,332 612,374 614,442 C 616,508 644,565 642,630 C 640,682 595,702 500,702 C 405,702 360,682 358,630 C 356,565 384,508 386,442 C 388,374 428,332 500,332 Z" />
+    <clipPath id="torso-clip">
+      <use href="#torso-silhouette" />
+    </clipPath>
+  </defs>
+
+  <!-- 1. Abyssal Ground -->
+  <rect x="0" y="0" width="1000" height="1000" fill="#0e1230" />
+
+  <!-- 2. Architectural Specimen Framing (Kinetic Totem) -->
+  <g id="specimen-frame" fill="none">
+    <!-- Corner registration L-brackets -->
+    <path d="M 48,88 L 48,48 L 88,48" stroke="#f4d078" stroke-width="1.5" />
+    <path d="M 912,48 L 952,48 L 952,88" stroke="#f4d078" stroke-width="1.5" />
+    <path d="M 48,912 L 48,952 L 88,952" stroke="#f4d078" stroke-width="1.5" />
+    <path d="M 912,952 L 952,952 L 952,912" stroke="#f4d078" stroke-width="1.5" />
+
+    <!-- Subtle orbital reference arcs behind figure (cx=500, cy=510, r=295) -->
+    <path d="M 232.6,385.3 A 295,295 0 0,0 232.6,634.7" stroke="#08f8f8" stroke-width="1.2" stroke-dasharray="3 7" />
+    <path d="M 767.4,385.3 A 295,295 0 0,1 767.4,634.7" stroke="#08f8f8" stroke-width="1.2" stroke-dasharray="3 7" />
+
+    <!-- Architectural datum baseline beneath hooves -->
+    <line x1="220" y1="784" x2="780" y2="784" stroke="#f4d078" stroke-width="2" />
+    <line x1="500" y1="778" x2="500" y2="794" stroke="#08f8f8" stroke-width="2" />
+    <line x1="220" y1="779" x2="220" y2="789" stroke="#f4d078" stroke-width="1.5" />
+    <line x1="780" y1="779" x2="780" y2="789" stroke="#f4d078" stroke-width="1.5" />
+  </g>
+
+  <!-- 3. Sparse Specimen Annotations -->
+  <g id="specimen-labels" font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', 'Consolas', monospace">
+    <text x="76" y="84" fill="#f4d078" font-size="16" font-weight="700" letter-spacing="4">NIULING</text>
+    <text x="76" y="104" fill="#08f8f8" font-size="11" letter-spacing="2.5">SPECIMEN 01 // PROMPT-OX</text>
+
+    <text x="924" y="84" text-anchor="end" fill="#f4d078" font-size="13" font-weight="600" letter-spacing="3">NIUBASH · BASH 5.3</text>
+    <text x="924" y="104" text-anchor="end" fill="#08f8f8" font-size="11" letter-spacing="2.5">NATIVE RUST ENGINE</text>
+
+    <text x="76" y="924" fill="#f4d078" font-size="11" letter-spacing="2.5">SCALE 1:1 · ZERO-FORK ANATOMY</text>
+    <text x="924" y="924" text-anchor="end" fill="#08f8f8" font-size="11" letter-spacing="2.5">KINETIC TOTEM · #0E1230 / #F4D078 / #08F8F8</text>
+  </g>
+
+  <!-- 4. Character: Niuling (Hero Turnaround) -->
+  <g id="niuling-hero">
+    <!-- Cursor Tail -->
+    <g id="tail">
+      <path d="M 622,626 C 674,626 704,600 714,554" fill="none" stroke="#f4d078" stroke-width="14" stroke-linecap="round" />
+      <!-- Cyan terminal block-cursor tuft separated cleanly by negative space -->
+      <rect x="706" y="502" width="22" height="34" rx="5" transform="rotate(11 717 519)" fill="#08f8f8" />
+    </g>
+
+    <!-- Floppy Bovine Ears -->
+    <g id="ears">
+      <!-- Left Ear -->
+      <path d="M 402,374 C 362,364 316,382 308,414 C 336,426 376,418 400,400 Z" fill="#f4d078" />
+      <path d="M 386,386 C 362,382 334,392 326,408 C 348,412 372,406 386,396 Z" fill="#0e1230" />
+      <!-- Right Ear -->
+      <path d="M 598,374 C 638,364 684,382 692,414 C 664,426 624,418 600,400 Z" fill="#f4d078" />
+      <path d="M 614,386 C 638,382 666,392 674,408 C 652,412 628,406 614,396 Z" fill="#0e1230" />
+    </g>
+
+    <!-- Crescent Prompt-Horns -->
+    <g id="horns">
+      <!-- Left Horn -->
+      <path d="M 414,358 C 354,330 330,264 374,214 C 379,208 386,211 384,219 C 374,264 398,306 442,338 Z" fill="#f4d078" />
+      <path d="M 406,348 Q 422,336 440,334" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <!-- Right Horn -->
+      <path d="M 586,358 C 646,330 670,264 626,214 C 621,208 614,211 616,219 C 626,264 602,306 558,338 Z" fill="#f4d078" />
+      <path d="M 594,348 Q 578,336 560,334" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Legs & Cloven Hooves -->
+    <g id="legs">
+      <!-- Left Leg & Cloven Hoof -->
+      <path d="M 408,676 L 402,756 C 402,768 410,774 420,774 L 428,774 L 434,755 L 440,774 L 448,774 C 458,774 466,768 466,756 L 460,676 Z" fill="#f4d078" />
+      <path d="M 401,738 Q 434,743 467,738" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <!-- Right Leg & Cloven Hoof -->
+      <path d="M 540,676 L 534,756 C 534,768 542,774 552,774 L 560,774 L 566,755 L 572,774 L 580,774 C 590,774 598,768 598,756 L 592,676 Z" fill="#f4d078" />
+      <path d="M 533,738 Q 566,743 599,738" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Arms (Friendly Ready Stance) -->
+    <g id="arms">
+      <!-- Left Arm: Cheerful slight wave -->
+      <path d="M 380,520 C 348,518 326,496 314,468 C 306,450 326,438 342,452 C 356,464 366,482 384,486 Z" fill="#f4d078" />
+      <!-- Right Arm: Relaxed grounded posture -->
+      <path d="M 620,502 C 652,510 676,544 676,578 C 676,596 654,600 644,584 C 634,568 628,554 616,544 Z" fill="#f4d078" />
+    </g>
+
+    <!-- Monolithic Bell-Dome Body -->
+    <use href="#torso-silhouette" fill="#f4d078" />
+
+    <!-- Negative-Space Arm & Hip Incisions -->
+    <g id="body-incisions" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round">
+      <!-- Left shoulder carve -->
+      <path d="M 378,484 C 382,498 382,512 376,524" />
+      <!-- Right shoulder carve -->
+      <path d="M 621,500 C 618,516 618,532 622,546" />
+      <!-- Left & right arm cuff notches -->
+      <path d="M 326,474 Q 338,465 348,472" />
+      <path d="M 648,568 Q 662,566 672,572" />
+      <!-- Hip crease cuts above legs -->
+      <path d="M 398,684 Q 434,696 468,690" />
+      <path d="M 532,690 Q 566,696 602,684" />
+    </g>
+
+    <!-- Collar Strap (Clipped cleanly to torso silhouette) -->
+    <g clip-path="url(#torso-clip)">
+      <path d="M 350,545 Q 500,577 650,545 L 650,561 Q 500,593 350,561 Z" fill="#0e1230" />
+    </g>
+
+    <!-- Expressive Face -->
+    <g id="face">
+      <!-- Deep Eye Wells -->
+      <ellipse cx="448" cy="434" rx="23" ry="29" fill="#0e1230" />
+      <ellipse cx="552" cy="434" rx="23" ry="29" fill="#0e1230" />
+      <!-- Luminous Cyan Eyes -->
+      <rect x="436" y="416" width="24" height="36" rx="12" fill="#08f8f8" />
+      <rect x="540" y="416" width="24" height="36" rx="12" fill="#08f8f8" />
+
+      <!-- Bovine Muzzle Arch -->
+      <path d="M 426,484 Q 500,466 574,484" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <!-- Wide Cow Nostrils -->
+      <ellipse cx="468" cy="499" rx="8.5" ry="5" transform="rotate(-18 468 499)" fill="#0e1230" />
+      <ellipse cx="532" cy="499" rx="8.5" ry="5" transform="rotate(18 532 499)" fill="#0e1230" />
+      <!-- Confident Smile -->
+      <path d="M 476,518 Q 500,535 524,518" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Prompt Cowbell [>_] -->
+    <g id="cowbell">
+      <!-- Clasp loop -->
+      <circle cx="500" cy="576" r="8" fill="#f4d078" stroke="#0e1230" stroke-width="5" />
+      <!-- Clapper bead (protruding below bell) -->
+      <circle cx="500" cy="653" r="8" fill="#08f8f8" stroke="#0e1230" stroke-width="4.5" />
+      <!-- Bell trapezoid housing -->
+      <path d="M 468,582 L 532,582 C 538,582 541,586 542,591 L 548,638 C 549,644 545,648 539,648 L 461,648 C 455,648 451,644 452,638 L 458,591 C 459,586 462,582 468,582 Z" fill="#f4d078" stroke="#0e1230" stroke-width="6" stroke-linejoin="round" />
+      <!-- Inner bell terminal well -->
+      <rect x="468" y="592" width="64" height="44" rx="7" fill="#0e1230" />
+      <!-- Cyan >_ prompt inside cowbell -->
+      <path d="M 480,605 L 495,614 L 480,623" fill="none" stroke="#08f8f8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="502" y1="623" x2="520" y2="623" stroke="#08f8f8" stroke-width="5" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

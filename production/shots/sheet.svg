@@ -1,0 +1,449 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <title>Niuling — niubash Character Model Sheet</title>
+  <defs>
+    <!-- Reusable Bust Silhouette (Centered around local 0,0 = face center; y: -200 to +165) -->
+    <path id="bust-body" d="M 0,-118 C 72,-118 112,-76 114,-8 C 115,34 128,72 135,112 C 138,128 126,140 104,145 Q 0,162 -104,145 C -126,140 -138,128 -135,112 C -128,72 -115,34 -114,-8 C -112,-76 -72,-118 0,-118 Z" />
+    <clipPath id="bust-clip">
+      <use href="#bust-body" />
+    </clipPath>
+
+    <!-- Reusable Standing Torso (Local center 0,0 = body center; y: -185 to +185) -->
+    <path id="pose-torso" d="M 0,-185 C 72,-185 112,-143 114,-75 C 116,-9 144,48 142,113 C 140,165 95,185 0,185 C -95,185 -140,165 -142,113 C -144,48 -116,-9 -114,-75 C -112,-143 -72,-185 0,-185 Z" />
+    <clipPath id="pose-torso-clip">
+      <use href="#pose-torso" />
+    </clipPath>
+
+    <!-- Reusable Horns (Local to bust/pose head top) -->
+    <g id="head-horns">
+      <path d="M -86,-92 C -146,-120 -170,-186 -126,-236 C -121,-242 -114,-239 -116,-231 C -126,-186 -102,-144 -58,-112 Z" fill="#f4d078" />
+      <path d="M -94,-102 Q -78,-114 -60,-116" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 86,-92 C 146,-120 170,-186 126,-236 C 121,-242 114,-239 116,-231 C 126,-186 102,-144 58,-112 Z" fill="#f4d078" />
+      <path d="M 94,-102 Q 78,-114 60,-116" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Reusable Bust Collar + [>_] Cowbell -->
+    <g id="bust-collar-bell">
+      <g clip-path="url(#bust-clip)">
+        <path d="M -150,95 Q 0,127 150,95 L 150,111 Q 0,143 -150,111 Z" fill="#0e1230" />
+      </g>
+      <circle cx="0" cy="126" r="8" fill="#f4d078" stroke="#0e1230" stroke-width="5" />
+      <circle cx="0" cy="198" r="7.5" fill="#08f8f8" stroke="#0e1230" stroke-width="4.5" />
+      <path d="M -30,131 L 30,131 C 36,131 39,135 40,140 L 45,184 C 46,190 42,194 36,194 L -36,194 C -42,194 -46,190 -45,184 L -40,140 C -39,135 -36,131 -30,131 Z" fill="#f4d078" stroke="#0e1230" stroke-width="6" stroke-linejoin="round" />
+      <rect x="-30" y="140" width="60" height="42" rx="6" fill="#0e1230" />
+      <path d="M -19,153 L -5,161 L -19,169" fill="none" stroke="#08f8f8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="2" y1="169" x2="19" y2="169" stroke="#08f8f8" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Reusable Pose Collar + [>_] Cowbell (in pose-torso local coords) -->
+    <g id="pose-collar-bell">
+      <g clip-path="url(#pose-torso-clip)">
+        <path d="M -150,28 Q 0,60 150,28 L 150,44 Q 0,76 -150,44 Z" fill="#0e1230" />
+      </g>
+      <circle cx="0" cy="59" r="8" fill="#f4d078" stroke="#0e1230" stroke-width="5" />
+      <circle cx="0" cy="134" r="7.5" fill="#08f8f8" stroke="#0e1230" stroke-width="4.5" />
+      <path d="M -31,64 L 31,64 C 37,64 40,68 41,73 L 46,119 C 47,125 43,129 37,129 L -37,129 C -43,129 -47,125 -46,119 L -41,73 C -40,68 -37,64 -31,64 Z" fill="#f4d078" stroke="#0e1230" stroke-width="6" stroke-linejoin="round" />
+      <rect x="-31" y="73" width="62" height="44" rx="7" fill="#0e1230" />
+      <path d="M -20,86 L -5,95 L -20,104" fill="none" stroke="#08f8f8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="2" y1="104" x2="20" y2="104" stroke="#08f8f8" stroke-width="5" stroke-linecap="round" />
+    </g>
+  </defs>
+
+  <!-- 1. Abyssal Ground -->
+  <rect x="0" y="0" width="1600" height="1000" fill="#0e1230" />
+
+  <!-- 2. Architectural Grid & Registration Frame -->
+  <g id="sheet-architecture" fill="none">
+    <!-- Corner L-brackets -->
+    <path d="M 40,76 L 40,40 L 76,40" stroke="#f4d078" stroke-width="1.5" />
+    <path d="M 1524,40 L 1560,40 L 1560,76" stroke="#f4d078" stroke-width="1.5" />
+    <path d="M 40,924 L 40,960 L 76,960" stroke="#f4d078" stroke-width="1.5" />
+    <path d="M 1524,960 L 1560,960 L 1560,924" stroke="#f4d078" stroke-width="1.5" />
+
+    <!-- Header & Section Rules -->
+    <line x1="72" y1="118" x2="1528" y2="118" stroke="#f4d078" stroke-width="1" />
+    <line x1="72" y1="468" x2="1528" y2="468" stroke="#f4d078" stroke-width="1" />
+
+    <!-- Subtle vertical column axis ticks -->
+    <line x1="550" y1="168" x2="550" y2="440" stroke="#08f8f8" stroke-width="1" stroke-dasharray="2 8" />
+    <line x1="1050" y1="168" x2="1050" y2="440" stroke="#08f8f8" stroke-width="1" stroke-dasharray="2 8" />
+    <line x1="550" y1="530" x2="550" y2="858" stroke="#08f8f8" stroke-width="1" stroke-dasharray="2 8" />
+    <line x1="1050" y1="530" x2="1050" y2="858" stroke="#08f8f8" stroke-width="1" stroke-dasharray="2 8" />
+
+    <!-- Expression baseline ticks -->
+    <line x1="190" y1="414" x2="410" y2="414" stroke="#f4d078" stroke-width="1.2" />
+    <line x1="690" y1="414" x2="910" y2="414" stroke="#f4d078" stroke-width="1.2" />
+    <line x1="1190" y1="414" x2="1410" y2="414" stroke="#f4d078" stroke-width="1.2" />
+
+    <!-- Pose Ground Datum Baseline -->
+    <line x1="96" y1="876" x2="1504" y2="876" stroke="#f4d078" stroke-width="2" />
+    <line x1="300" y1="870" x2="300" y2="884" stroke="#08f8f8" stroke-width="2" />
+    <line x1="800" y1="870" x2="800" y2="884" stroke="#08f8f8" stroke-width="2" />
+    <line x1="1300" y1="870" x2="1300" y2="884" stroke="#08f8f8" stroke-width="2" />
+  </g>
+
+  <!-- 3. Clinical Typography -->
+  <g id="sheet-typography" font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', 'Consolas', monospace">
+    <!-- Header -->
+    <text x="72" y="78" fill="#f4d078" font-size="18" font-weight="700" letter-spacing="4">NIULING · MODEL SHEET</text>
+    <text x="72" y="100" fill="#08f8f8" font-size="11" letter-spacing="2.5">OCULAR EXPRESSIONS &amp; SHELL FIELD POSES</text>
+    <text x="1528" y="78" text-anchor="end" fill="#f4d078" font-size="14" font-weight="600" letter-spacing="3">NIUBASH // BASH 5.3</text>
+    <text x="1528" y="100" text-anchor="end" fill="#08f8f8" font-size="11" letter-spacing="2.5">03 EXPRESSIONS · 03 PROPS</text>
+
+    <!-- Section Tags -->
+    <text x="72" y="148" fill="#08f8f8" font-size="11" font-weight="600" letter-spacing="3">01 / EXPRESSION GRAMMAR</text>
+    <text x="72" y="496" fill="#08f8f8" font-size="11" font-weight="600" letter-spacing="3">02 / FIELD POSES &amp; SHELL PROPS</text>
+
+    <!-- Expression Labels -->
+    <text x="300" y="438" text-anchor="middle" fill="#f4d078" font-size="12" font-weight="700" letter-spacing="2.5">EXPR 01 · EXIT 0 // JOY</text>
+    <text x="800" y="438" text-anchor="middle" fill="#f4d078" font-size="12" font-weight="700" letter-spacing="2.5">EXPR 02 · EXEC // FOCUS</text>
+    <text x="1300" y="438" text-anchor="middle" fill="#f4d078" font-size="12" font-weight="700" letter-spacing="2.5">EXPR 03 · EXIT 1 // STARTLED</text>
+
+    <!-- Pose Labels -->
+    <text x="300" y="910" text-anchor="middle" fill="#f4d078" font-size="12" font-weight="700" letter-spacing="2.5">POSE 01 · TERMINAL WINDOW</text>
+    <text x="300" y="928" text-anchor="middle" fill="#08f8f8" font-size="10" letter-spacing="2">INTERACTIVE PROMPT SLATE</text>
+
+    <text x="800" y="910" text-anchor="middle" fill="#f4d078" font-size="12" font-weight="700" letter-spacing="2.5">POSE 02 · IN-PROCESS PIPE</text>
+    <text x="800" y="928" text-anchor="middle" fill="#08f8f8" font-size="10" letter-spacing="2">0.05x ZERO-FORK SPRINT</text>
+
+    <text x="1300" y="910" text-anchor="middle" fill="#f4d078" font-size="12" font-weight="700" letter-spacing="2.5">POSE 03 · CURSOR STAFF</text>
+    <text x="1300" y="928" text-anchor="middle" fill="#08f8f8" font-size="10" letter-spacing="2">BLINKING EXECUTION LANCE</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 1: THREE EXPRESSIONS (Scaled 0.49 around y=294, horn-to-bell=176..392) -->
+  <!-- ===================================================================== -->
+
+  <!-- EXPRESSION 1: EXIT 0 // JOY (Perked ears, ^ ^ happy eyes, wide joyful grin, sparks) -->
+  <g id="expr-joy" transform="translate(300, 286) scale(0.49)">
+    <!-- Perked Ears (+12 deg upward) -->
+    <g transform="rotate(12 -106 -55)">
+      <path d="M -98,-76 C -138,-86 -184,-68 -192,-36 C -164,-24 -124,-32 -100,-50 Z" fill="#f4d078" />
+      <path d="M -114,-64 C -138,-68 -166,-58 -174,-42 C -152,-38 -128,-44 -114,-54 Z" fill="#0e1230" />
+    </g>
+    <g transform="rotate(-12 106 -55)">
+      <path d="M 98,-76 C 138,-86 184,-68 192,-36 C 164,-24 124,-32 100,-50 Z" fill="#f4d078" />
+      <path d="M 114,-64 C 138,-68 166,-58 174,-42 C 152,-38 128,-44 114,-54 Z" fill="#0e1230" />
+    </g>
+    <!-- Horns (shifted to match bust crown) -->
+    <g transform="translate(0, 67)">
+      <use href="#head-horns" />
+    </g>
+    <!-- Bust Body -->
+    <use href="#bust-body" fill="#f4d078" />
+    <!-- Joyful Arched Eyes (^ ^) -->
+    <ellipse cx="-52" cy="-16" rx="25" ry="27" fill="#0e1230" />
+    <ellipse cx="52" cy="-16" rx="25" ry="27" fill="#0e1230" />
+    <path d="M -68,-10 Q -52,-32 -36,-10" fill="none" stroke="#08f8f8" stroke-width="8" stroke-linecap="round" />
+    <path d="M 36,-10 Q 52,-32 68,-10" fill="none" stroke="#08f8f8" stroke-width="8" stroke-linecap="round" />
+    <!-- Bovine Muzzle & Wide Open Happy Smile -->
+    <path d="M -74,30 Q 0,12 74,30" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+    <ellipse cx="-32" cy="43" rx="8.5" ry="5" transform="rotate(-18 -32 43)" fill="#0e1230" />
+    <ellipse cx="32" cy="43" rx="8.5" ry="5" transform="rotate(18 32 43)" fill="#0e1230" />
+    <path d="M -32,60 Q 0,94 32,60 Z" fill="#0e1230" />
+    <path d="M -14,74 Q 0,83 14,74" fill="none" stroke="#08f8f8" stroke-width="5" stroke-linecap="round" />
+    <!-- Collar & Bell -->
+    <use href="#bust-collar-bell" />
+    <!-- Kinetic Victory Sparks -->
+    <path d="M -168,-164 L -168,-140 M -180,-152 L -156,-152" stroke="#08f8f8" stroke-width="5" stroke-linecap="round" />
+    <path d="M 168,-164 L 168,-140 M 156,-152 L 180,-152" stroke="#08f8f8" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- EXPRESSION 2: EXEC // FOCUS (> _ living prompt eyes, alert ears, confident smirk) -->
+  <g id="expr-focus" transform="translate(800, 286) scale(0.49)">
+    <!-- Alert Slightly Swept Ears (-6 deg) -->
+    <g transform="rotate(-6 -106 -55)">
+      <path d="M -98,-76 C -138,-86 -184,-68 -192,-36 C -164,-24 -124,-32 -100,-50 Z" fill="#f4d078" />
+      <path d="M -114,-64 C -138,-68 -166,-58 -174,-42 C -152,-38 -128,-44 -114,-54 Z" fill="#0e1230" />
+    </g>
+    <g transform="rotate(6 106 -55)">
+      <path d="M 98,-76 C 138,-86 184,-68 192,-36 C 164,-24 124,-32 100,-50 Z" fill="#f4d078" />
+      <path d="M 114,-64 C 138,-68 166,-58 174,-42 C 152,-38 128,-44 114,-54 Z" fill="#0e1230" />
+    </g>
+    <!-- Horns -->
+    <g transform="translate(0, 67)">
+      <use href="#head-horns" />
+    </g>
+    <!-- Bust Body -->
+    <use href="#bust-body" fill="#f4d078" />
+    <!-- Focused Shell Prompt Eyes: > and _ -->
+    <ellipse cx="-52" cy="-16" rx="24" ry="28" fill="#0e1230" />
+    <ellipse cx="52" cy="-16" rx="24" ry="28" fill="#0e1230" />
+    <!-- Left Eye: sharp '>' chevron -->
+    <path d="M -62,-28 L -40,-16 L -62,-4" fill="none" stroke="#08f8f8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Right Eye: calm focused '_' bar -->
+    <line x1="36" y1="-12" x2="68" y2="-12" stroke="#08f8f8" stroke-width="8" stroke-linecap="round" />
+    <!-- Muzzle & Knowing Half-Smirk -->
+    <path d="M -74,30 Q 0,12 74,30" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+    <ellipse cx="-32" cy="44" rx="8.5" ry="5" transform="rotate(-18 -32 44)" fill="#0e1230" />
+    <ellipse cx="32" cy="44" rx="8.5" ry="5" transform="rotate(18 32 44)" fill="#0e1230" />
+    <path d="M -22,68 Q 8,72 30,58" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+    <!-- Collar & Bell -->
+    <use href="#bust-collar-bell" />
+  </g>
+
+  <!-- EXPRESSION 3: EXIT 1 // STARTLED (Flared ears, O O ring eyes, tiny o mouth, ! alert) -->
+  <g id="expr-startled" transform="translate(1300, 286) scale(0.49)">
+    <!-- Flared Wide Ears -->
+    <g transform="rotate(16 -106 -55)">
+      <path d="M -98,-76 C -138,-86 -184,-68 -192,-36 C -164,-24 -124,-32 -100,-50 Z" fill="#f4d078" />
+      <path d="M -114,-64 C -138,-68 -166,-58 -174,-42 C -152,-38 -128,-44 -114,-54 Z" fill="#0e1230" />
+    </g>
+    <g transform="rotate(-16 106 -55)">
+      <path d="M 98,-76 C 138,-86 184,-68 192,-36 C 164,-24 124,-32 100,-50 Z" fill="#f4d078" />
+      <path d="M 114,-64 C 138,-68 166,-58 174,-42 C 152,-38 128,-44 114,-54 Z" fill="#0e1230" />
+    </g>
+    <!-- Horns -->
+    <g transform="translate(0, 67)">
+      <use href="#head-horns" />
+    </g>
+    <!-- Bust Body -->
+    <use href="#bust-body" fill="#f4d078" />
+    <!-- Wide Concentric Startled Eyes (O O) -->
+    <circle cx="-52" cy="-18" r="28" fill="#0e1230" />
+    <circle cx="52" cy="-18" r="28" fill="#0e1230" />
+    <circle cx="-52" cy="-18" r="18" fill="#08f8f8" />
+    <circle cx="52" cy="-18" r="18" fill="#08f8f8" />
+    <circle cx="-52" cy="-18" r="7" fill="#0e1230" />
+    <circle cx="52" cy="-18" r="7" fill="#0e1230" />
+    <!-- Muzzle & Startled 'o' Mouth -->
+    <path d="M -74,30 Q 0,14 74,30" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+    <ellipse cx="-32" cy="43" rx="8" ry="5" transform="rotate(-18 -32 43)" fill="#0e1230" />
+    <ellipse cx="32" cy="43" rx="8" ry="5" transform="rotate(18 32 43)" fill="#0e1230" />
+    <ellipse cx="0" cy="69" rx="10" ry="13" fill="#0e1230" />
+    <!-- Collar & Bell -->
+    <use href="#bust-collar-bell" />
+    <!-- Alert Exclamation Glyph -->
+    <line x1="170" y1="-195" x2="170" y2="-155" stroke="#08f8f8" stroke-width="7.5" stroke-linecap="round" />
+    <circle cx="170" cy="-136" r="4.5" fill="#08f8f8" />
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- ROW 2: THREE FIELD POSES WITH PRODUCT PROPS (Standing at y=870)       -->
+  <!-- ===================================================================== -->
+
+  <!-- POSE 1 (cx=300): Leaning Cheerfully on a Terminal Window -->
+  <g id="pose-terminal">
+    <!-- Character shifted left (cx=238, cy=695 at scale 0.56 so hoof sole hits 870) -->
+    <g transform="translate(238, 695) scale(0.56)">
+      <!-- Tail curling out left -->
+      <path d="M -122,110 C -174,110 -204,84 -214,38" fill="none" stroke="#f4d078" stroke-width="14" stroke-linecap="round" />
+      <rect x="-228" y="-14" width="22" height="34" rx="5" transform="rotate(-11 -217 3)" fill="#08f8f8" />
+
+      <!-- Left & Right Ears -->
+      <path d="M -98,-143 C -138,-153 -184,-135 -192,-103 C -164,-91 -124,-99 -100,-117 Z" fill="#f4d078" />
+      <path d="M -114,-131 C -138,-135 -166,-125 -174,-109 C -152,-105 -128,-111 -114,-121 Z" fill="#0e1230" />
+      <path d="M 98,-143 C 138,-153 184,-135 192,-103 C 164,-91 124,-99 100,-117 Z" fill="#f4d078" />
+      <path d="M 114,-131 C 138,-135 166,-125 174,-109 C 152,-105 128,-111 114,-121 Z" fill="#0e1230" />
+
+      <!-- Horns -->
+      <use href="#head-horns" />
+
+      <!-- Legs (Left grounded flat; Right crossed forward casually) -->
+      <path d="M -92,159 L -98,295 C -98,307 -90,313 -80,313 L -72,313 L -66,294 L -60,313 L -52,313 C -42,313 -34,307 -34,295 L -40,159 Z" fill="#f4d078" />
+      <path d="M -99,277 Q -66,282 -33,277" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+
+      <path d="M 38,159 L 44,295 C 44,307 52,313 62,313 L 70,313 L 76,294 L 82,313 L 90,313 C 100,313 108,307 108,295 L 92,159 Z" fill="#f4d078" />
+      <path d="M 43,277 Q 76,282 109,277" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+
+      <!-- Left Arm: Friendly wave out left -->
+      <path d="M -120,3 C -154,1 -178,-22 -188,-50 C -196,-68 -176,-80 -160,-66 C -146,-54 -134,-34 -116,-30 Z" fill="#f4d078" />
+
+      <!-- Torso -->
+      <use href="#pose-torso" fill="#f4d078" />
+
+      <!-- Body Incisions -->
+      <path d="M -122,-32 C -118,-18 -118,-4 -124,8" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M -102,167 Q -66,179 -32,173" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 32,173 Q 66,179 102,167" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+
+      <!-- Face looking warmly toward terminal -->
+      <ellipse cx="-48" cy="-83" rx="23" ry="29" fill="#0e1230" />
+      <ellipse cx="56" cy="-83" rx="23" ry="29" fill="#0e1230" />
+      <rect x="-56" y="-101" width="24" height="36" rx="12" fill="#08f8f8" />
+      <rect x="48" y="-101" width="24" height="36" rx="12" fill="#08f8f8" />
+      <path d="M -70,-33 Q 4,-51 78,-33" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <ellipse cx="-28" cy="-18" rx="8.5" ry="5" transform="rotate(-18 -28 -18)" fill="#0e1230" />
+      <ellipse cx="36" cy="-18" rx="8.5" ry="5" transform="rotate(18 36 -18)" fill="#0e1230" />
+      <path d="M -20,1 Q 4,18 28,1" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+
+      <!-- Collar & Bell -->
+      <use href="#pose-collar-bell" />
+    </g>
+
+    <!-- Terminal Window Prop (Right side of Pose 1, resting neatly above baseline) -->
+    <g id="prop-terminal-window">
+      <rect x="316" y="692" width="152" height="146" rx="12" fill="#0e1230" stroke="#08f8f8" stroke-width="3.5" />
+      <!-- Title bar -->
+      <line x1="316" y1="722" x2="468" y2="722" stroke="#08f8f8" stroke-width="2" />
+      <circle cx="336" cy="707" r="4" fill="#f4d078" />
+      <circle cx="352" cy="707" r="4" fill="#f4d078" />
+      <circle cx="368" cy="707" r="4" fill="#f4d078" />
+      <!-- Prompt & Code Lines -->
+      <path d="M 334,744 L 344,750 L 334,756" fill="none" stroke="#08f8f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="354" y="746" width="56" height="8" rx="4" fill="#f4d078" />
+      <rect x="334" y="770" width="104" height="7" rx="3.5" fill="#f4d078" />
+      <rect x="334" y="788" width="82" height="7" rx="3.5" fill="#08f8f8" />
+      <path d="M 334,808 L 344,814 L 334,820" fill="none" stroke="#08f8f8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="352" y="805" width="11" height="17" rx="2" fill="#08f8f8" />
+    </g>
+
+    <!-- Niuling's Right Arm resting comfortably on the Terminal Window top-left bezel -->
+    <path d="M 301,683 C 322,681 344,680 347,692 C 349,701 334,705 322,703 C 312,701 305,705 300,709 Z" fill="#f4d078" stroke="#0e1230" stroke-width="3" stroke-linejoin="round" />
+    <path d="M 301,683 C 302,692 302,701 300,709" fill="none" stroke="#0e1230" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M 326,686 Q 331,694 326,701" fill="none" stroke="#0e1230" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+
+  <!-- POSE 2 (cx=800): Sprinting Mid-Stride Hoisting the In-Process Pipe (|) -->
+  <g id="pose-pipe">
+    <!-- Kinetic Slipstream Motion Lines cleanly behind runner -->
+    <line x1="580" y1="686" x2="634" y2="686" stroke="#08f8f8" stroke-width="3" stroke-linecap="round" />
+    <line x1="564" y1="718" x2="622" y2="718" stroke="#f4d078" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="588" y1="750" x2="636" y2="750" stroke="#08f8f8" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Tilted Sprinting Character -->
+    <g transform="translate(792, 692) rotate(11) scale(0.55)">
+      <!-- Streaming Cursor Tail -->
+      <path d="M -126,95 C -182,82 -218,54 -238,14" fill="none" stroke="#f4d078" stroke-width="14" stroke-linecap="round" />
+      <rect x="-266" y="-26" width="22" height="34" rx="5" transform="rotate(-38 -255 -9)" fill="#08f8f8" />
+
+      <!-- Swept-back Ears -->
+      <g transform="rotate(-18 -106 -125)">
+        <path d="M -98,-143 C -138,-153 -184,-135 -192,-103 C -164,-91 -124,-99 -100,-117 Z" fill="#f4d078" />
+        <path d="M -114,-131 C -138,-135 -166,-125 -174,-109 C -152,-105 -128,-111 -114,-121 Z" fill="#0e1230" />
+      </g>
+      <g transform="rotate(-8 106 -125)">
+        <path d="M 98,-143 C 138,-153 184,-135 192,-103 C 164,-91 124,-99 100,-117 Z" fill="#f4d078" />
+        <path d="M 114,-131 C 138,-135 166,-125 174,-109 C 152,-105 128,-111 114,-121 Z" fill="#0e1230" />
+      </g>
+
+      <!-- Horns -->
+      <use href="#head-horns" />
+
+      <!-- Dynamic Sprint Legs -->
+      <!-- Back leg pushing off diagonally backward -->
+      <g transform="rotate(28 -66 165)">
+        <path d="M -92,155 L -98,286 C -98,298 -90,304 -80,304 L -72,304 L -66,286 L -60,304 L -52,304 C -42,304 -34,298 -34,286 L -40,155 Z" fill="#f4d078" />
+        <path d="M -99,268 Q -66,273 -33,268" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      </g>
+      <!-- Front leg striding forward onto ground -->
+      <g transform="rotate(-24 66 165)">
+        <path d="M 40,155 L 34,296 C 34,308 42,314 52,314 L 60,314 L 66,296 L 72,314 L 80,314 C 90,314 98,308 98,296 L 92,155 Z" fill="#f4d078" />
+        <path d="M 33,278 Q 66,283 99,278" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      </g>
+
+      <!-- Torso -->
+      <use href="#pose-torso" fill="#f4d078" />
+
+      <!-- Determined Turbo Face (> < eyes) -->
+      <ellipse cx="-44" cy="-83" rx="23" ry="27" fill="#0e1230" />
+      <ellipse cx="60" cy="-83" rx="23" ry="27" fill="#0e1230" />
+      <path d="M -54,-95 L -34,-83 L -54,-71" fill="none" stroke="#08f8f8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 70,-95 L 50,-83 L 70,-71" fill="none" stroke="#08f8f8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M -66,-33 Q 8,-51 82,-33" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <ellipse cx="-24" cy="-18" rx="8.5" ry="5" transform="rotate(-18 -24 -18)" fill="#0e1230" />
+      <ellipse cx="40" cy="-18" rx="8.5" ry="5" transform="rotate(18 40 -18)" fill="#0e1230" />
+      <path d="M -14,2 Q 10,16 34,-2" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+
+      <!-- Collar & Bell -->
+      <use href="#pose-collar-bell" />
+    </g>
+
+    <!-- Prop: In-Process Pipe Conduit (|) carried energetically across waist -->
+    <g id="prop-pipe-conduit" transform="translate(806, 742) rotate(-16)">
+      <!-- Main cyan pipe barrel -->
+      <rect x="-132" y="-12" width="264" height="24" rx="5" fill="#08f8f8" stroke="#0e1230" stroke-width="4" />
+      <!-- Center flow channel -->
+      <line x1="-112" y1="0" x2="112" y2="0" stroke="#0e1230" stroke-width="5" stroke-dasharray="18 10" stroke-linecap="round" />
+      <!-- Brass pipe flanges at both ends -->
+      <rect x="-144" y="-21" width="18" height="42" rx="5" fill="#f4d078" stroke="#0e1230" stroke-width="4" />
+      <rect x="126" y="-21" width="18" height="42" rx="5" fill="#f4d078" stroke="#0e1230" stroke-width="4" />
+    </g>
+
+    <!-- Arms & Gripping Hands connecting shoulders cleanly to the Pipe -->
+    <g id="pose-pipe-hands">
+      <!-- Left arm reaching down-left to pipe -->
+      <path d="M 720,692 C 714,724 726,752 748,759" fill="none" stroke="#f4d078" stroke-width="18" stroke-linecap="round" />
+      <path d="M 720,692 C 718,708 720,722 724,734" fill="none" stroke="#0e1230" stroke-width="3" stroke-linecap="round" />
+      <rect x="734" y="747" width="28" height="22" rx="11" transform="rotate(-16 748 758)" fill="#f4d078" stroke="#0e1230" stroke-width="4" />
+      <!-- Right arm reaching down-forward to pipe -->
+      <path d="M 856,706 C 864,716 862,724 854,728" fill="none" stroke="#f4d078" stroke-width="18" stroke-linecap="round" />
+      <rect x="840" y="717" width="28" height="22" rx="11" transform="rotate(-16 854 728)" fill="#f4d078" stroke="#0e1230" stroke-width="4" />
+    </g>
+  </g>
+
+  <!-- POSE 3 (cx=1300): Wielding / Planting the Giant Blinking Cursor Staff -->
+  <g id="pose-cursor">
+    <!-- Character standing proudly slightly left of staff (cx=1258, cy=695 at scale 0.56) -->
+    <g transform="translate(1258, 695) scale(0.56)">
+      <!-- Energetic Tail curled left -->
+      <path d="M -122,112 C -174,110 -204,80 -212,32" fill="none" stroke="#f4d078" stroke-width="14" stroke-linecap="round" />
+      <rect x="-226" y="-20" width="22" height="34" rx="5" transform="rotate(-12 -215 -3)" fill="#08f8f8" />
+
+      <!-- Ears -->
+      <path d="M -98,-143 C -138,-153 -184,-135 -192,-103 C -164,-91 -124,-99 -100,-117 Z" fill="#f4d078" />
+      <path d="M -114,-131 C -138,-135 -166,-125 -174,-109 C -152,-105 -128,-111 -114,-121 Z" fill="#0e1230" />
+      <path d="M 98,-143 C 138,-153 184,-135 192,-103 C 164,-91 124,-99 100,-117 Z" fill="#f4d078" />
+      <path d="M 114,-131 C 138,-135 166,-125 174,-109 C 152,-105 128,-111 114,-121 Z" fill="#0e1230" />
+
+      <!-- Horns -->
+      <use href="#head-horns" />
+
+      <!-- Grounded Heroic Stance Legs -->
+      <path d="M -92,159 L -98,295 C -98,307 -90,313 -80,313 L -72,313 L -66,294 L -60,313 L -52,313 C -42,313 -34,307 -34,295 L -40,159 Z" fill="#f4d078" />
+      <path d="M -99,277 Q -66,282 -33,277" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 40,159 L 34,295 C 34,307 42,313 52,313 L 60,313 L 66,294 L 72,313 L 80,313 C 90,313 98,307 98,295 L 92,159 Z" fill="#f4d078" />
+      <path d="M 33,277 Q 66,282 99,277" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+
+      <!-- Left Arm: Confident fist on hip -->
+      <path d="M -118,-10 C -160,-4 -176,34 -154,68 C -144,82 -124,74 -124,56 C -124,42 -124,32 -114,26 Z" fill="#f4d078" />
+      <!-- Right Arm: Reaching forward to hold the Cursor Staff -->
+      <path d="M 116,-8 C 166,-6 218,-2 248,-4 C 266,-4 268,20 248,22 C 206,24 158,28 116,28 Z" fill="#f4d078" />
+
+      <!-- Torso -->
+      <use href="#pose-torso" fill="#f4d078" />
+
+      <!-- Incisions -->
+      <path d="M -120,-12 C -116,2 -116,16 -122,28" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 118,-10 C 115,4 115,18 120,30" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M -102,167 Q -66,179 -32,173" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <path d="M 32,173 Q 66,179 102,167" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+
+      <!-- Heroic Face -->
+      <ellipse cx="-48" cy="-83" rx="23" ry="29" fill="#0e1230" />
+      <ellipse cx="56" cy="-83" rx="23" ry="29" fill="#0e1230" />
+      <rect x="-56" y="-101" width="24" height="36" rx="12" fill="#08f8f8" />
+      <rect x="48" y="-101" width="24" height="36" rx="12" fill="#08f8f8" />
+      <path d="M -70,-33 Q 4,-51 78,-33" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+      <ellipse cx="-28" cy="-18" rx="8.5" ry="5" transform="rotate(-18 -28 -18)" fill="#0e1230" />
+      <ellipse cx="36" cy="-18" rx="8.5" ry="5" transform="rotate(18 36 -18)" fill="#0e1230" />
+      <path d="M -20,1 Q 4,18 28,1" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" />
+
+      <!-- Collar & Bell -->
+      <use href="#pose-collar-bell" />
+    </g>
+
+    <!-- Prop: Giant Blinking Cursor Staff (planted cleanly on baseline at x=1398, y=870) -->
+    <g id="prop-cursor-staff">
+      <!-- Shaft -->
+      <rect x="1393" y="604" width="10" height="266" rx="4" fill="#f4d078" />
+      <!-- Ground ferrule -->
+      <rect x="1387" y="860" width="22" height="10" rx="4" fill="#f4d078" />
+      <!-- Collar below cursor head -->
+      <rect x="1385" y="596" width="26" height="12" rx="4" fill="#f4d078" stroke="#0e1230" stroke-width="3" />
+      <!-- Giant Cyan Block Cursor Finial -->
+      <rect x="1376" y="528" width="44" height="66" rx="8" fill="#08f8f8" stroke="#0e1230" stroke-width="3.5" />
+      <!-- Cut-out '>' inside cursor finial -->
+      <path d="M 1390,548 L 1408,561 L 1390,574" fill="none" stroke="#0e1230" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Blinking pulse ticks -->
+      <line x1="1358" y1="552" x2="1366" y2="552" stroke="#08f8f8" stroke-width="3" stroke-linecap="round" />
+      <line x1="1356" y1="569" x2="1366" y2="569" stroke="#08f8f8" stroke-width="3" stroke-linecap="round" />
+      <line x1="1430" y1="552" x2="1438" y2="552" stroke="#08f8f8" stroke-width="3" stroke-linecap="round" />
+      <line x1="1430" y1="569" x2="1440" y2="569" stroke="#08f8f8" stroke-width="3" stroke-linecap="round" />
+      <!-- Hand grip overlapping staff shaft cleanly -->
+      <rect x="1384" y="688" width="26" height="20" rx="10" fill="#f4d078" stroke="#0e1230" stroke-width="3.5" />
+    </g>
+  </g>
+
+  <!-- 4. Footer Colophon -->
+  <text x="800" y="968" text-anchor="middle" fill="#08f8f8" font-family="'JetBrains Mono', 'Fira Code', 'SF Mono', 'Consolas', monospace" font-size="10.5" letter-spacing="3">KINETIC TOTEM · TRIADIC PLATE · #0E1230 / #F4D078 / #08F8F8</text>
+</svg>
